@@ -2,14 +2,14 @@
 
 앱 스탄푸의 소개 페이지와 이용약관, 개인정보처리방침, 문의, 계정 삭제 페이지입니다.
 
-- https://sossost.github.io/sutanpu-site/ (첫 화면: 내 공항에서 직항으로 가는 일본 소도시)
-- https://sossost.github.io/sutanpu-site/terms.html
-- https://sossost.github.io/sutanpu-site/privacy.html
-- https://sossost.github.io/sutanpu-site/support.html
-- https://sossost.github.io/sutanpu-site/delete-account.html
-- https://sossost.github.io/sutanpu-site/direct-icn.html · direct-pus.html · direct-cjj.html (공항별 직항 소도시)
+- https://sutanpu.app/ (첫 화면: 내 공항에서 직항으로 가는 일본 소도시)
+- https://sutanpu.app/terms.html
+- https://sutanpu.app/privacy.html
+- https://sutanpu.app/support.html
+- https://sutanpu.app/delete-account.html
+- https://sutanpu.app/direct-icn.html · direct-pus.html · direct-cjj.html (공항별 직항 소도시)
 
-같은 내용을 Vercel(`https://sutanpu-site.vercel.app/`, 팀 `sossost-s-team`의 프로젝트 `sutanpu-site`)에도 냅니다. 이 레포에 연결돼 있어 `main`에 push하면 두 곳이 같이 바뀝니다. 다른 브랜치 push는 Vercel 프리뷰 배포가 됩니다. 이미 쓰는 주소(광고, 프로필, 스토어, `canonical`)는 github.io입니다.
+같은 내용을 Vercel(`https://sutanpu-site.vercel.app/`, 팀 `sossost-s-team`의 프로젝트 `sutanpu-site`)에도 냅니다. 이 레포에 연결돼 있어 `main`에 push하면 두 곳이 같이 바뀝니다. 다른 브랜치 push는 Vercel 프리뷰 배포가 됩니다. 대표 주소(`canonical`)는 `https://sutanpu.app/`입니다(2026-11-30, 가비아에서 산 도메인을 GitHub Pages에 연결). 옛 `sossost.github.io/sutanpu-site/…` 주소는 GitHub가 같은 경로로 301을 보냅니다. 도메인은 레포의 `CNAME` 파일이 정합니다 — 지우지 마세요.
 
 `terms`·`privacy`·`support`·`delete-account.html`은 앱 레포의 약관에서 생성합니다(`pnpm gen:legal-site`). 여기서 직접 고치지 않습니다.
 
