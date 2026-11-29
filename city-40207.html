@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -168,8 +172,28 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>후쿠오카에서 <small>지하철 공항선·니시테쓰 덴진오무타선, 덴진 환승</small></h3>
+    <h3>후쿠오카에서</h3>
+    <h4>하카타역에서</h4>
+    <p class="mode">지하철 공항선·니시테쓰 덴진오무타선, 덴진 환승</p>
     <ol class="steps"><li class="stop">하카타역</li><li class="leg">지하철 공항선 5분</li><li class="stop">덴진역</li><li class="leg">니시테쓰 덴진오무타선 49분</li><li class="stop">니시테쓰 야나가와역</li></ol>
+
+    <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
+    <p class="note">2026년 11월 15일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>규슈 신칸센·JR·노선버스 · 니시테쓰 야나가와역까지, 두 번 갈아타요</li>
+    </ul>
+    <h4>덴진에서</h4>
+    <p class="mode">니시테쓰 덴진오무타선</p>
+    <ol class="steps"><li class="stop">니시테쓰 후쿠오카(덴진)역</li><li class="leg">니시테쓰 덴진오무타선 49분</li><li class="stop">니시테쓰 야나가와역</li></ol>
+    <dl class="tiles">
+      <div><dt>니시테쓰 야나가와역까지</dt><dd>49분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 15일 확인</p>
+    <h4>공항에서</h4>
+    <p class="mode">지하철 공항선·니시테쓰 덴진오무타선, 덴진 환승</p>
+    <ol class="steps"><li class="stop">후쿠오카공항역</li><li class="leg">지하철 공항선 10분</li><li class="stop">덴진역</li><li class="leg">니시테쓰 덴진오무타선 49분</li><li class="stop">니시테쓰 야나가와역</li></ol>
 
     <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
     <p class="note">2026년 11월 15일 확인</p>

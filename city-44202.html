@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -198,7 +202,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>후쿠오카에서 <small>JR 특급 소닉</small></h3>
+    <h3>후쿠오카에서</h3>
+    <p class="mode">JR 특급 소닉</p>
     <ol class="steps"><li class="stop">하카타역</li><li class="leg">JR 특급 소닉 2시간 12분</li><li class="stop">벳푸역</li></ol>
     <dl class="tiles">
       <div><dt>벳푸역까지</dt><dd>2시간 12분</dd></div>
@@ -207,6 +212,10 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     </dl>
     <p class="note">첫차는 하카타역, 돌아오는 막차는 벳푸역 출발</p>
     <p class="note">2026년 11월 19일 확인 · <a href="https://www.jrkyushu-timetable.jp/sp/2611/0001/00013201.html?t=2828301e&amp;d=20261118" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 특급 유후·유후인노모리 · 벳푸역까지 3시간 32분, 하루 3편 · 돌아오는 막차 18:09 벳푸역 출발</li>
+    </ul>
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>인천에서 오이타 공항</dt><dd>대한항공, 제주항공</dd></div>

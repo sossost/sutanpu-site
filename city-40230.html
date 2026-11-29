@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -179,9 +183,17 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>후쿠오카에서</h3>
+    <h4>하카타역에서</h4>
     <ol class="steps"><li class="stop">하카타역</li><li class="leg">지하철 공항선·JR 지쿠히선 42분</li><li class="stop">지쿠젠마에바루역</li></ol>
     <dl class="tiles">
       <div><dt>지쿠젠마에바루역까지</dt><dd>42분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 15일 확인</p>
+    <h4>공항에서</h4>
+    <ol class="steps"><li class="stop">후쿠오카공항역</li><li class="leg">지하철 공항선·JR 지쿠히선 48분</li><li class="stop">지쿠젠마에바루역</li></ol>
+    <dl class="tiles">
+      <div><dt>지쿠젠마에바루역까지</dt><dd>48분</dd></div>
     </dl>
 
     <p class="note">2026년 11월 15일 확인</p>

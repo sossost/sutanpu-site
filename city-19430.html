@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -200,7 +204,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>도쿄에서 <small>고속버스</small></h3>
+    <h3>도쿄에서</h3>
+    <h4>도쿄역에서</h4>
+    <p class="mode">고속버스</p>
     <ol class="steps"><li class="stop">도쿄역 야에스 남쪽 출구</li><li class="leg">고속버스 2시간 2분</li><li class="stop">가와구치코역</li></ol>
     <dl class="tiles">
       <div><dt>가와구치코역까지</dt><dd>2시간 2분</dd></div>
@@ -210,6 +216,21 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <p class="note">첫차는 도쿄역 야에스 남쪽 출구, 돌아오는 막차는 가와구치코역 출발</p>
     <p class="note">좌석은 타는 날 한 달 전 같은 날부터 예약해요.</p>
     <p class="note">2026년 11월 15일 확인 · <a href="https://bus.fujikyu.co.jp/highway/fujisan/tokyo/" rel="nofollow">시간표 원문</a></p>
+    <h4>신주쿠역에서</h4>
+    <p class="mode">고속버스 신주쿠~후지 5호선</p>
+    <ol class="steps"><li class="stop">바스타 신주쿠 남쪽 출구</li><li class="leg">고속버스 1시간 45분</li><li class="stop">가와구치코역</li></ol>
+    <dl class="tiles">
+      <div><dt>가와구치코역까지</dt><dd>1시간 45분</dd></div>
+      <div><dt>어른, 가장 싼 값</dt><dd>2,200엔</dd></div>
+      <div><dt>하루 56편</dt><dd>첫차 06:45 · 막차 20:15</dd></div>
+    </dl>
+    <p class="note">첫차는 바스타 신주쿠 남쪽 출구, 돌아오는 막차는 가와구치코역 출발</p>
+    <p class="note">역에서 오이시 공원까지는 순환 버스 레드 라인으로 약 30분 더 가요.</p>
+    <p class="note">2026년 11월 15일 확인 · <a href="https://bus.fujikyu.co.jp/highway/fujisan/shinjuku-kawaguchiko/" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>특급 후지카이유, 직통 · 가와구치코역까지 1시간 57분, 하루 5편 · 4,200엔(편도, 어른). 돌아오는 막차 17:41 가와구치코역 출발</li>
+    </ul>
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>도쿄(나리타·하네다)</dt><dd>인천·김해·청주·대구에서 직항</dd></div>

@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -249,7 +253,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>삿포로에서 <small>JR 특급·후라노선, 아사히카와역 환승</small></h3>
+    <h3>삿포로에서</h3>
+    <p class="mode">JR 특급·후라노선, 아사히카와역 환승</p>
     <ol class="steps"><li class="stop">삿포로역</li><li class="leg">JR 특급 1시간 25분</li><li class="stop">아사히카와역</li><li class="leg">JR 후라노선 보통 33분</li><li class="stop">비에이역</li></ol>
     <dl class="tiles">
       <div><dt>참고 · 비에이역까지</dt><dd>2시간 12분</dd></div>

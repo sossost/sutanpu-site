@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -264,12 +268,54 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>오사카에서</h3>
+    <h4>우메다에서</h4>
     <ol class="steps"><li class="stop">오사카역</li><li class="leg">JR 야마토지 쾌속 52분</li><li class="stop">JR 나라역</li></ol>
     <dl class="tiles">
       <div><dt>JR 나라역까지</dt><dd>52분</dd></div>
     </dl>
 
     <p class="note">2026년 11월 15일 확인</p>
+    <h4>난바에서</h4>
+    <p class="mode">긴테쓰 나라선 쾌속급행 등</p>
+    <ol class="steps"><li class="stop">오사카난바역</li><li class="leg">긴테쓰 나라선 38분</li><li class="stop">긴테쓰 나라역</li></ol>
+    <dl class="tiles">
+      <div><dt>긴테쓰 나라역까지</dt><dd>38분</dd></div>
+    </dl>
+
+
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 나라역까지 48분</li>
+      <li>긴테쓰 특급 · 긴테쓰 나라역까지 34분</li>
+    </ul>
+    <h4>신오사카에서</h4>
+    <ol class="steps"><li class="stop">신오사카역</li><li class="leg">JR 교토선 4분</li><li class="stop">오사카역</li><li class="leg">JR 야마토지 쾌속 52분</li><li class="stop">JR 나라역</li></ol>
+
+    <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
+    <p class="note">2026년 11월 15일 확인</p>
+    <h4>덴노지에서</h4>
+    <ol class="steps"><li class="stop">덴노지역</li><li class="leg">JR 야마토지선 35분</li><li class="stop">JR 나라역</li></ol>
+    <dl class="tiles">
+      <div><dt>JR 나라역까지</dt><dd>35분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 15일 확인</p>
+    <h4>간사이공항에서</h4>
+    <ol class="steps"><li class="stop">간사이공항역</li><li class="leg">JR 간쿠 쾌속 53분</li><li class="stop">덴노지역</li><li class="leg">JR 야마토지선 35분</li><li class="stop">JR 나라역</li></ol>
+
+    <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
+    <p class="note">2026년 11월 15일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 나라역 동쪽 출구까지 1시간 40분</li>
+    </ul>
+    <h4>이타미공항에서</h4>
+    <ol class="steps"><li class="stop">이타미공항 13번 승차장</li><li class="leg">공항 리무진 버스 1시간 17분</li><li class="stop">JR 나라역 동쪽 출구</li></ol>
+    <dl class="tiles">
+      <div><dt>JR 나라역 동쪽 출구까지</dt><dd>1시간 17분</dd></div>
+    </dl>
+
+
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>간사이 공항</dt><dd>인천·김해·청주·대구에서 직항</dd></div>

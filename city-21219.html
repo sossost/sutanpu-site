@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -179,7 +183,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>나고야에서 <small>메이테쓰, 기후에서 고속버스</small></h3>
+    <h3>나고야에서</h3>
+    <p class="mode">메이테쓰, 기후에서 고속버스</p>
     <ol class="steps"><li class="stop">메이테쓰 나고야역</li><li class="leg">메이테쓰 특급 30분</li><li class="stop">메이테쓰 기후역</li><li class="leg">걸어서 10분</li><li class="stop">기후역</li><li class="leg">고속버스 1시간 7분</li><li class="stop">구조하치만 조카마치 플라자</li></ol>
     <dl class="tiles">
       <div><dt>구조하치만 조카마치 플라자까지</dt><dd>1시간 51분</dd></div>

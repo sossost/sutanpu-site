@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -196,7 +200,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>후쿠오카에서 <small>고속버스</small></h3>
+    <h3>후쿠오카에서</h3>
+    <h4>하카타역에서</h4>
+    <p class="mode">고속버스</p>
     <ol class="steps"><li class="stop">하카타 버스터미널</li><li class="leg">고속버스 2시간 36분</li><li class="stop">구로카와 온천</li></ol>
     <dl class="tiles">
       <div><dt>구로카와 온천까지</dt><dd>2시간 36분</dd></div>
@@ -204,6 +210,26 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <div><dt>하루 3편</dt><dd>첫차 09:53 · 막차 14:00</dd></div>
     </dl>
     <p class="note">첫차는 하카타 버스터미널, 돌아오는 막차는 구로카와 온천 출발</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/kurokawa/" rel="nofollow">시간표 원문</a></p>
+    <h4>덴진에서</h4>
+    <p class="mode">고속버스</p>
+    <ol class="steps"><li class="stop">니시테쓰 덴진 고속버스터미널</li><li class="leg">고속버스 2시간 59분</li><li class="stop">구로카와 온천</li></ol>
+    <dl class="tiles">
+      <div><dt>구로카와 온천까지</dt><dd>2시간 59분</dd></div>
+      <div><dt>편도, 어른</dt><dd>4,000엔</dd></div>
+      <div><dt>하루 3편</dt><dd>첫차 09:30 · 막차 14:00</dd></div>
+    </dl>
+    <p class="note">첫차는 니시테쓰 덴진 고속버스터미널, 돌아오는 막차는 구로카와 온천 출발</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/kurokawa/" rel="nofollow">시간표 원문</a></p>
+    <h4>공항에서</h4>
+    <p class="mode">고속버스</p>
+    <ol class="steps"><li class="stop">후쿠오카공항 국제선</li><li class="leg">고속버스 2시간 16분</li><li class="stop">구로카와 온천</li></ol>
+    <dl class="tiles">
+      <div><dt>구로카와 온천까지</dt><dd>2시간 16분</dd></div>
+      <div><dt>편도, 어른</dt><dd>4,000엔</dd></div>
+      <div><dt>하루 3편</dt><dd>첫차 10:13 · 막차 14:00</dd></div>
+    </dl>
+    <p class="note">첫차는 후쿠오카공항 국제선, 돌아오는 막차는 구로카와 온천 출발</p>
     <p class="note">2026년 11월 16일 확인 · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/kurokawa/" rel="nofollow">시간표 원문</a></p>
     <h3>한국에서 직항</h3>
     <dl class="rows">

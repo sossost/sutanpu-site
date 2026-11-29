@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -221,11 +225,26 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>나고야에서</h3>
+    <h4>나고야역에서</h4>
     <ol class="steps"><li class="stop">나고야역</li><li class="leg">JR 도카이도선 20분</li><li class="stop">기후역</li></ol>
     <dl class="tiles">
       <div><dt>기후역까지</dt><dd>20분</dd></div>
     </dl>
 
+    <p class="note">2026년 11월 17일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>메이테쓰 기후역까지 30분</li>
+    </ul>
+    <h4>주부국제공항에서</h4>
+    <p class="mode">메이테쓰 공항선, 메이테쓰 나고야역에서 나고야 본선</p>
+    <ol class="steps"><li class="stop">주부국제공항</li><li class="leg">메이테쓰 공항선 38분</li><li class="stop">메이테쓰 나고야역</li><li class="leg">메이테쓰 나고야 본선 30분</li><li class="stop">메이테쓰 기후역</li></ol>
+    <dl class="tiles">
+      <div><dt>메이테쓰 기후역까지</dt><dd>1시간 17분</dd></div>
+      <div><dt>편도, 어른</dt><dd>1,510엔</dd></div>
+      <div><dt>하루 99편</dt><dd>첫차 05:24</dd></div>
+    </dl>
+    <p class="note">첫차는 주부국제공항 출발</p>
     <p class="note">2026년 11월 17일 확인</p>
   </section>
 

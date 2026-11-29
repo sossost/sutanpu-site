@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -195,7 +199,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>삿포로에서 <small>JR 특급·네무로선, 다키카와역 환승</small></h3>
+    <h3>삿포로에서</h3>
+    <h4>삿포로역에서</h4>
+    <p class="mode">JR 특급·네무로선, 다키카와역 환승</p>
     <ol class="steps"><li class="stop">삿포로역</li><li class="leg">JR 특급 52분</li><li class="stop">다키카와역</li><li class="leg">JR 네무로선 보통 59분</li><li class="stop">후라노역</li></ol>
     <dl class="tiles">
       <div><dt>참고 · 후라노역까지</dt><dd>2시간 1분</dd></div>
@@ -204,6 +210,18 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     </dl>
     <p class="note">첫차는 삿포로역, 돌아오는 막차는 후라노역 출발. 갈아타고 와요</p>
     <p class="note">2026년 11월 16일 확인 · <a href="https://jrhokkaidonorikae.com/vtime/vtime.php?s=110" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 특급·후라노선, 아사히카와역 환승 · 후라노역까지 2시간 52분, 하루 9편 · 6,760엔(편도, 어른, 특급 지정석). 돌아오는 막차 20:47 후라노역 출발, 갈아타요</li>
+    </ul>
+    <h4>신치토세공항에서</h4>
+    <p class="mode">공항 직행 버스, 겨울에만</p>
+    <ol class="steps"><li class="stop">신치토세공항</li><li class="leg">공항 직행 버스 2시간 30분</li><li class="stop">후라노역 앞</li></ol>
+    <dl class="tiles">
+      <div><dt>후라노역 앞까지</dt><dd>2시간 30분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 16일 확인</p>
   </section>
 
   <section class="block" aria-labelledby="know">

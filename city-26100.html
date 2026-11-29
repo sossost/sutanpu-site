@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -310,9 +314,55 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>오사카에서</h3>
+    <h4>우메다에서</h4>
     <ol class="steps"><li class="stop">오사카역</li><li class="leg">JR 교토선 29분</li><li class="stop">교토역</li></ol>
     <dl class="tiles">
       <div><dt>교토역까지</dt><dd>29분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 17일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>교토가와라마치역까지 46분</li>
+    </ul>
+    <h4>난바에서</h4>
+    <ol class="steps"><li class="stop">난바역</li><li class="leg">지하철 미도스지선 6분</li><li class="stop">요도야바시역</li><li class="leg">게이한 본선 50분</li><li class="stop">기온시조역</li></ol>
+
+    <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
+    <p class="note">2026년 11월 17일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>교토역까지, 한 번 갈아타요</li>
+    </ul>
+    <h4>신오사카에서</h4>
+    <ol class="steps"><li class="stop">신오사카역</li><li class="leg">JR 교토선 24분</li><li class="stop">교토역</li></ol>
+    <dl class="tiles">
+      <div><dt>교토역까지</dt><dd>24분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 17일 확인</p>
+    <h4>덴노지에서</h4>
+    <ol class="steps"><li class="stop">덴노지역</li><li class="leg">JR 오사카 순환선·교토선 55분</li><li class="stop">교토역</li></ol>
+    <dl class="tiles">
+      <div><dt>교토역까지</dt><dd>55분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 17일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>교토역까지 44분</li>
+    </ul>
+    <h4>간사이공항에서</h4>
+    <ol class="steps"><li class="stop">간사이공항역</li><li class="leg">특급 하루카 1시간 20분</li><li class="stop">교토역</li></ol>
+    <dl class="tiles">
+      <div><dt>교토역까지</dt><dd>1시간 20분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 17일 확인</p>
+    <h4>이타미공항에서</h4>
+    <ol class="steps"><li class="stop">이타미공항</li><li class="leg">공항 리무진 버스 50분</li><li class="stop">교토역 하치조 출구</li></ol>
+    <dl class="tiles">
+      <div><dt>교토역 하치조 출구까지</dt><dd>50분</dd></div>
     </dl>
 
     <p class="note">2026년 11월 17일 확인</p>

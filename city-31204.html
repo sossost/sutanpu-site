@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -195,13 +199,26 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>요나고 공항에서 <small>JR 사카이선</small></h3>
+    <h3>요나고 공항에서</h3>
+    <h4>요나고역에서</h4>
+    <p class="mode">JR 사카이선</p>
     <ol class="steps"><li class="stop">요나고역</li><li class="leg">JR 사카이선 보통 49분</li><li class="stop">사카이미나토역</li></ol>
     <dl class="tiles">
       <div><dt>사카이미나토역까지</dt><dd>49분</dd></div>
       <div><dt>하루 17편</dt><dd>첫차 05:17 · 막차 22:36</dd></div>
     </dl>
     <p class="note">첫차는 요나고역, 돌아오는 막차는 사카이미나토역 출발</p>
+    <p class="note">2026년 11월 17일 확인 · <a href="https://timetable.jr-odekake.net/line-timetable/2412?year=2026&amp;month=11&amp;day=18" rel="nofollow">시간표 원문</a></p>
+    <h4>공항에서</h4>
+    <p class="mode">JR 사카이선</p>
+    <ol class="steps"><li class="stop">요나고공항역</li><li class="leg">JR 사카이선 보통 16분</li><li class="stop">사카이미나토역</li></ol>
+    <dl class="tiles">
+      <div><dt>사카이미나토역까지</dt><dd>16분</dd></div>
+      <div><dt>기차 편도, 어른</dt><dd>190엔</dd></div>
+      <div><dt>하루 17편</dt><dd>첫차 05:49 · 막차 23:15</dd></div>
+    </dl>
+    <p class="note">첫차는 요나고공항역, 돌아오는 막차는 요나고공항역 출발</p>
+    <p class="note">요나고공항역에서 타는 시간이에요. 공항 건물에서 역까지 걷는 시간은 확인 못 했어요.</p>
     <p class="note">2026년 11월 17일 확인 · <a href="https://timetable.jr-odekake.net/line-timetable/2412?year=2026&amp;month=11&amp;day=18" rel="nofollow">시간표 원문</a></p>
   </section>
 

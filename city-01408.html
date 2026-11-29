@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -199,7 +203,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>삿포로에서 <small>JR 열차, 오타루역 환승</small></h3>
+    <h3>삿포로에서</h3>
+    <p class="mode">JR 열차, 오타루역 환승</p>
     <ol class="steps"><li class="stop">삿포로역</li><li class="leg">JR 쾌속 에어포트·보통 46분</li><li class="stop">오타루역</li><li class="leg">JR 하코다테 본선 보통 26분</li><li class="stop">요이치역</li></ol>
 
     <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>

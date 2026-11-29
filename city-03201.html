@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -257,7 +261,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>센다이에서 <small>도호쿠 신칸센</small></h3>
+    <h3>센다이에서</h3>
+    <h4>센다이역에서</h4>
+    <p class="mode">도호쿠 신칸센</p>
     <ol class="steps"><li class="stop">센다이역</li><li class="leg">도호쿠 신칸센 42분</li><li class="stop">모리오카역</li></ol>
     <dl class="tiles">
       <div><dt>모리오카역까지</dt><dd>42분</dd></div>
@@ -267,6 +273,16 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <p class="note">첫차는 센다이역, 돌아오는 막차는 모리오카역 출발</p>
     <p class="note">토·일·공휴일엔 임시 열차가 더 다니는 날이 있어요.</p>
     <p class="note">2026년 11월 17일 확인 · <a href="https://timetables.jreast.co.jp/2611/timetable/tt0913/0913010.html" rel="nofollow">시간표 원문</a></p>
+    <h4>공항에서</h4>
+    <p class="mode">공항선, 센다이역에서 도호쿠 신칸센</p>
+    <ol class="steps"><li class="stop">센다이 공항</li><li class="leg">센다이 공항선 25분</li><li class="stop">센다이역</li><li class="leg">도호쿠 신칸센 42분</li><li class="stop">모리오카역</li></ol>
+    <dl class="tiles">
+      <div><dt>모리오카역까지</dt><dd>1시간 48분</dd></div>
+      <div><dt>참고 · 지정석 편도, 어른</dt><dd>7,120엔</dd></div>
+      <div><dt>하루 40편</dt><dd>첫차 05:31 · 막차 20:50</dd></div>
+    </dl>
+    <p class="note">첫차는 센다이 공항, 돌아오는 막차는 모리오카역 출발. 갈아타고 와요</p>
+    <p class="note">2026년 11월 17일 확인 · <a href="https://www.senat.co.jp/timetable/sendaiair/" rel="nofollow">시간표 원문</a></p>
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>인천에서 센다이 공항</dt><dd>아시아나항공 12⁠월 16⁠일까지, 대한항공 12⁠월 18⁠일부터 하루 1⁠편, 제주항공 1⁠월 8⁠일부터 주 3⁠편</dd></div>

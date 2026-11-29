@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -218,7 +222,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>다카마쓰에서 <small>페리</small></h3>
+    <h3>다카마쓰에서</h3>
+    <h4>다카마쓰항에서</h4>
+    <p class="mode">페리</p>
     <ol class="steps"><li class="stop">다카마쓰항</li><li class="leg">쇼도시마 페리 1시간</li><li class="stop">도노쇼항</li></ol>
     <dl class="tiles">
       <div><dt>도노쇼항까지</dt><dd>1시간</dd></div>
@@ -227,6 +233,24 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     </dl>
     <p class="note">첫차는 다카마쓰항, 돌아오는 막차는 도노쇼항 출발</p>
     <p class="note">2026년 11월 16일 확인 · <a href="https://www.shikokuferry.com/route2" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>고속선 · 도노쇼항까지 35분, 하루 8편 · 1,400엔(고속선 편도, 어른). 돌아오는 막차 17:50 도노쇼항 출발</li>
+    </ul>
+    <h4>다카마쓰공항에서</h4>
+    <p class="mode">공항버스·페리, 다카마쓰항 환승</p>
+    <ol class="steps"><li class="stop">다카마쓰공항</li><li class="leg">공항 리무진버스 53분</li><li class="stop">페리 타는 곳 정류장</li><li class="leg">걸어서</li><li class="stop">다카마쓰항</li><li class="leg">쇼도시마 페리 1시간</li><li class="stop">도노쇼항</li></ol>
+    <dl class="tiles">
+      <div><dt>도노쇼항까지</dt><dd>2시간 25분</dd></div>
+      <div><dt>버스와 배 편도, 어른</dt><dd>2,000엔</dd></div>
+      <div><dt>하루 8편</dt><dd>첫차 08:30 · 막차 17:30</dd></div>
+    </dl>
+    <p class="note">첫차는 다카마쓰공항, 돌아오는 막차는 도노쇼항 출발. 갈아타고 와요</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.kotoden.co.jp/publichtm/bus/limousine/2012/pdf/20261025nobori.pdf" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>공항버스·고속선, 다카마쓰항 환승 · 도노쇼항까지 1시간 57분, 하루 6편 · 2,700엔(버스와 배 편도, 어른). 돌아오는 막차 17:50 도노쇼항 출발, 갈아타요</li>
+    </ul>
   </section>
 
   <section class="block" aria-labelledby="know">

@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -214,9 +218,29 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>도쿄에서</h3>
+    <h4>도쿄역에서</h4>
     <ol class="steps"><li class="stop">도쿄역</li><li class="leg">도호쿠 신칸센</li><li class="stop">우쓰노미야역</li><li class="leg">JR 닛코선 보통</li><li class="stop">닛코역</li></ol>
 
     <p class="note">갈아타는 시간 빼고 구간 시간만 있어요. 도호쿠 신칸센, JR 닛코선 보통 시간은 확인 못 했어요.</p>
+    <p class="note">2026년 11월 15일 확인</p>
+    <h4>신주쿠역에서</h4>
+    <p class="mode">JR·도부 직통 특급</p>
+    <ol class="steps"><li class="stop">신주쿠역</li><li class="leg">특급 닛코·스페이시아 닛코 1시간 58분</li><li class="stop">도부닛코역</li></ol>
+    <dl class="tiles">
+      <div><dt>도부닛코역까지</dt><dd>1시간 58분</dd></div>
+      <div><dt>하루 2편</dt><dd>첫차 08:03 · 막차 17:02</dd></div>
+    </dl>
+    <p class="note">첫차는 신주쿠역, 돌아오는 막차는 도부닛코역 출발</p>
+    <p class="note">모든 좌석이 지정석이에요.</p>
+    <p class="note">가을 지정일에만 다니는 열차예요. 매일 다니는 첫 편은 09:34예요.</p>
+    <p class="note">17:02 열차도 지정일에만 다녀요. 매일 다니는 마지막 편은 16:38이에요.</p>
+    <p class="note">2026년 11월 15일 확인 · <a href="https://timetables.jreast.co.jp/2611/timetable-v/699d1.html" rel="nofollow">시간표 원문</a></p>
+    <h4>아사쿠사역에서</h4>
+    <ol class="steps"><li class="stop">아사쿠사역</li><li class="leg">도부 특급 스페이시아 X 1시간 49분</li><li class="stop">도부닛코역</li></ol>
+    <dl class="tiles">
+      <div><dt>도부닛코역까지</dt><dd>1시간 49분</dd></div>
+    </dl>
+
     <p class="note">2026년 11월 15일 확인</p>
     <h3>한국에서 직항</h3>
     <dl class="rows">

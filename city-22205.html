@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -270,7 +274,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>도쿄에서 <small>JR 도카이도선</small></h3>
+    <h3>도쿄에서</h3>
+    <p class="mode">JR 도카이도선</p>
     <ol class="steps"><li class="stop">도쿄역</li><li class="leg">JR 도카이도선 보통·쾌속 1시간 50분</li><li class="stop">아타미역</li></ol>
     <dl class="tiles">
       <div><dt>아타미역까지</dt><dd>1시간 50분</dd></div>
@@ -279,6 +284,11 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     </dl>
     <p class="note">첫차는 도쿄역, 돌아오는 막차는 아타미역 출발</p>
     <p class="note">2026년 11월 15일 확인 · <a href="https://timetables.jreast.co.jp/2611/timetable-v/101d1.html" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>도카이도 신칸센 · 아타미역까지 46분, 하루 39편 · 3,740엔(편도, 어른, 자유석). 돌아오는 막차 22:41 아타미역 출발</li>
+      <li>JR 특급 오도리코 · 아타미역까지 1시간 20분, 하루 6편 · 돌아오는 막차 18:00 아타미역 출발</li>
+    </ul>
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>인천에서 시즈오카 공항</dt><dd>제주항공, 하루 2⁠편</dd></div>

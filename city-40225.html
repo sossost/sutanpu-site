@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -172,11 +176,16 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>후쿠오카에서 <small>JR 쾌속·보통, 구루메 환승</small></h3>
+    <h3>후쿠오카에서</h3>
+    <p class="mode">JR 쾌속·보통, 구루메 환승</p>
     <ol class="steps"><li class="stop">하카타역</li><li class="leg">JR 가고시마 본선 쾌속·보통 37분</li><li class="stop">구루메역</li><li class="leg">JR 규다이 본선 34분</li><li class="stop">치쿠고요시이역</li></ol>
 
     <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
     <p class="note">2026년 11월 14일 확인</p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 특급 유후, 직통 · 치쿠고요시이역까지 1시간</li>
+    </ul>
   </section>
 
   <section class="block" aria-labelledby="know">

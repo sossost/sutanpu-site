@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -197,7 +201,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>오사카에서 <small>JR 고베선</small></h3>
+    <h3>오사카에서</h3>
+    <h4>우메다에서</h4>
+    <p class="mode">JR 고베선</p>
     <ol class="steps"><li class="stop">오사카역</li><li class="leg">JR 고베선 29분</li><li class="stop">산노미야역</li></ol>
     <dl class="tiles">
       <div><dt>산노미야역까지</dt><dd>29분</dd></div>
@@ -206,6 +212,45 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     </dl>
     <p class="note">첫차는 오사카역, 돌아오는 막차는 산노미야역 출발</p>
     <p class="note">2026년 11월 16일 확인 · <a href="https://timetable.jr-odekake.net/line-timetable/2234?year=2026&amp;month=11&amp;day=16" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>한큐 고베선 · 고베산노미야역까지 30분, 하루 109편 · 330엔(편도). 돌아오는 막차 23:30 고베산노미야 출발</li>
+      <li>한신 직통특급·특급 · 고베산노미야역까지 32분, 하루 98편 · 330엔(편도, 어른). 돌아오는 막차 23:32 고베산노미야 출발</li>
+    </ul>
+    <h4>신오사카에서</h4>
+    <p class="mode">JR 고베선</p>
+    <ol class="steps"><li class="stop">신오사카역</li><li class="leg">JR 고베선 35분</li><li class="stop">산노미야역</li></ol>
+    <dl class="tiles">
+      <div><dt>산노미야역까지</dt><dd>35분</dd></div>
+      <div><dt>하루 219편</dt><dd>첫차 05:19 · 막차 23:36</dd></div>
+    </dl>
+    <p class="note">첫차는 신오사카역, 돌아오는 막차는 산노미야역 출발</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://timetable.jr-odekake.net/line-timetable/2234?year=2026&amp;month=11&amp;day=16" rel="nofollow">시간표 원문</a></p>
+    <h4>간사이공항에서</h4>
+    <p class="mode">공항 리무진 버스</p>
+    <ol class="steps"><li class="stop">간사이공항 제1터미널</li><li class="leg">공항 리무진 버스 1시간 5분</li><li class="stop">고베산노미야</li></ol>
+    <dl class="tiles">
+      <div><dt>고베산노미야까지</dt><dd>1시간 5분</dd></div>
+      <div><dt>편도, 어른</dt><dd>2,200엔</dd></div>
+      <div><dt>하루 57편</dt><dd>첫차 06:20 · 막차 21:20</dd></div>
+    </dl>
+    <p class="note">첫차는 간사이공항 제1터미널, 돌아오는 막차는 고베산노미야 출발</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.hankyu-kankobus.co.jp/limousine/timetable/KB/" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>베이 셔틀 고속선, 포트라이너 환승 · 포트라이너 산노미야역까지 1시간 8분, 하루 15편 · 1,880엔(배·포트라이너 세트권, 어른). 돌아오는 막차 22:15 포트라이너 산노미야역 출발, 갈아타요</li>
+    </ul>
+    <h4>이타미공항에서</h4>
+    <p class="mode">공항 리무진 버스</p>
+    <ol class="steps"><li class="stop">이타미공항</li><li class="leg">공항 리무진 버스 40분</li><li class="stop">고베산노미야역</li></ol>
+    <dl class="tiles">
+      <div><dt>고베산노미야역까지</dt><dd>40분</dd></div>
+      <div><dt>편도, 어른</dt><dd>1,200엔</dd></div>
+      <div><dt>하루 27편</dt><dd>첫차 07:50 · 막차 19:05</dd></div>
+    </dl>
+    <p class="note">첫차는 이타미공항, 돌아오는 막차는 고베산노미야역 출발</p>
+    <p class="note">예약하지 않고 온 순서대로 타요.</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.hankyu-kankobus.co.jp/limousine/timetable/B/" rel="nofollow">시간표 원문</a></p>
   </section>
 
   <section class="block" aria-labelledby="know">

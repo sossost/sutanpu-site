@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -261,12 +265,38 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>후쿠오카에서 <small>고속버스 유후인호</small></h3>
+    <h3>후쿠오카에서</h3>
+    <h4>하카타역에서</h4>
+    <p class="mode">고속버스 유후인호</p>
     <ol class="steps"><li class="stop">하카타 버스터미널</li><li class="leg">고속버스 1시간 59분</li><li class="stop">유후인 에키마에 버스센터</li></ol>
     <dl class="tiles">
       <div><dt>유후인 에키마에 버스센터까지</dt><dd>1시간 59분</dd></div>
       <div><dt>편도, 어른</dt><dd>3,250엔</dd></div>
       <div><dt>08:48 버스로 가서 17:00 버스로 오면</dt><dd>최대 6시간 1분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 13일 확인 · <a href="https://www.nishitetsu.jp/userfiles/page_contents/41b9de6982234233a188dc633c9e10ef.pdf" rel="nofollow">시간표 원문</a></p>
+    <p class="note">다른 길</p>
+    <ul class="folded">
+      <li>JR 특급 유후·유후인노모리 · 유후인역까지 2시간 19분, 하루 6편 · 5,630엔(지정석, 편도). 돌아오는 막차 19:27 유후인역 출발</li>
+    </ul>
+    <h4>덴진에서</h4>
+    <p class="mode">고속버스 유후인호</p>
+    <ol class="steps"><li class="stop">니시테쓰 덴진 고속버스터미널</li><li class="leg">고속버스 2시간 22분</li><li class="stop">유후인 에키마에 버스센터</li></ol>
+    <dl class="tiles">
+      <div><dt>유후인 에키마에 버스센터까지</dt><dd>2시간 22분</dd></div>
+      <div><dt>편도, 어른</dt><dd>3,250엔</dd></div>
+      <div><dt>08:25 버스로 가서 17:00 버스로 오면</dt><dd>최대 6시간 1분</dd></div>
+    </dl>
+
+    <p class="note">2026년 11월 13일 확인 · <a href="https://www.nishitetsu.jp/userfiles/page_contents/41b9de6982234233a188dc633c9e10ef.pdf" rel="nofollow">시간표 원문</a></p>
+    <h4>공항에서</h4>
+    <p class="mode">고속버스</p>
+    <ol class="steps"><li class="stop">후쿠오카공항 국제선</li><li class="leg">고속버스 1시간 39분</li><li class="stop">유후인 에키마에 버스센터</li></ol>
+    <dl class="tiles">
+      <div><dt>유후인 에키마에 버스센터까지</dt><dd>1시간 39분</dd></div>
+      <div><dt>요금</dt><dd>null</dd></div>
+      <div><dt>09:08 버스로 가서 17:00 버스로 오면</dt><dd>최대 6시간 1분</dd></div>
     </dl>
 
     <p class="note">2026년 11월 13일 확인 · <a href="https://www.nishitetsu.jp/userfiles/page_contents/41b9de6982234233a188dc633c9e10ef.pdf" rel="nofollow">시간표 원문</a></p>

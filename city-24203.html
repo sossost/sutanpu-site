@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -207,7 +211,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
-    <h3>오사카에서 <small>긴테쓰 특급</small></h3>
+    <h3>오사카에서</h3>
+    <h4>난바에서</h4>
+    <p class="mode">긴테쓰 특급</p>
     <ol class="steps"><li class="stop">오사카난바역</li><li class="leg">긴테쓰 특급 1시간 44분</li><li class="stop">이세시역</li></ol>
     <dl class="tiles">
       <div><dt>이세시역까지</dt><dd>1시간 44분</dd></div>
@@ -216,6 +222,26 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <p class="note">첫차는 오사카난바역, 돌아오는 막차는 이세시역 출발</p>
     <p class="note">운임 2,170엔에 특급료 1,340엔을 더 내요. 모든 좌석이 지정석이에요.</p>
     <p class="note">2026년 11월 16일 확인 · <a href="https://eki.kintetsu.co.jp/norikae/T7?sf=5213&amp;tx=1-374&amp;dw=0&amp;time=0600" rel="nofollow">시간표 원문</a></p>
+    <h4>덴노지에서</h4>
+    <p class="mode">JR 오사카 순환선, 쓰루하시역에서 긴테쓰 특급</p>
+    <ol class="steps"><li class="stop">덴노지역</li><li class="leg">JR 오사카 순환선 6분</li><li class="stop">쓰루하시역</li><li class="leg">긴테쓰 특급 1시간 39분</li><li class="stop">이세시역</li></ol>
+    <dl class="tiles">
+      <div><dt>이세시역까지</dt><dd>1시간 54분</dd></div>
+      <div><dt>하루 14편</dt><dd>첫차 05:59</dd></div>
+    </dl>
+    <p class="note">첫차는 덴노지역 출발</p>
+    <p class="note">긴테쓰 특급은 모든 좌석이 지정석이에요. 특급권을 사서 타요.</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://timetable.jr-odekake.net/line-timetable/2861?year=2026&amp;month=11&amp;day=16" rel="nofollow">시간표 원문</a></p>
+    <h4>간사이공항에서</h4>
+    <p class="mode">공항 리무진 버스, 우에혼마치역에서 긴테쓰 특급</p>
+    <ol class="steps"><li class="stop">간사이공항</li><li class="leg">공항 리무진 버스</li><li class="stop">오사카우에혼마치역</li><li class="leg">긴테쓰 특급</li><li class="stop">이세시역</li></ol>
+    <dl class="tiles">
+      <div><dt>이세시역까지</dt><dd>3시간 22분</dd></div>
+      <div><dt>하루 10편</dt><dd>첫차 08:00</dd></div>
+    </dl>
+    <p class="note">첫차는 간사이공항 출발</p>
+    <p class="note">리무진 버스는 1,800엔이고 예약 없이 타요. 긴테쓰 운임과 특급료는 따로 내요.</p>
+    <p class="note">2026년 11월 16일 확인 · <a href="https://www.kate.co.jp/timetable/detail/UH" rel="nofollow">시간표 원문</a></p>
     <h3>한국에서 직항</h3>
     <dl class="rows">
       <div><dt>나고야 공항</dt><dd>인천·김해·청주에서 직항</dd></div>

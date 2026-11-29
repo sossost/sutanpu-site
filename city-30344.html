@@ -80,6 +80,10 @@ h1 small{display:block;margin-top:4px;font-size:16px}
 .place-body p{margin-top:4px;color:var(--ink-soft);font-size:16px}
 .place-body .facts{color:var(--muted);font-size:14px}
 .story{margin:0;padding-left:20px;color:var(--ink-soft)}
+.folded{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:15px}
+.folded li+li{margin-top:4px}
+.mode{margin:8px 0 0;font-weight:700}
+h4{margin:20px 0 0;font-size:16px}
 .story li+li{margin-top:6px}
 .rows{margin:8px 0 20px}
 .rows div{display:grid;grid-template-columns:minmax(8em,40%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -224,9 +228,15 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="block" aria-labelledby="route">
     <h2 id="route">가는 길</h2>
     <h3>오사카에서</h3>
+    <h4>난바에서</h4>
     <ol class="steps"><li class="stop">난바역</li><li class="leg">난카이 특급 고야·린칸 1시간 30분</li><li class="stop">고쿠라쿠바시역</li><li class="leg">고야산 케이블카 5분</li><li class="stop">고야산역</li></ol>
 
     <p class="note">갈아타는 시간 빼고 구간 시간만 있어요.</p>
+
+    <h4>간사이공항에서</h4>
+    <ol class="steps"><li class="stop">간사이공항역</li><li class="leg">난카이 공항선 약 35~42분</li><li class="stop">덴가차야역</li><li class="leg">난카이 특급 고야·린칸</li><li class="stop">고쿠라쿠바시역</li><li class="leg">고야산 케이블카 5분</li><li class="stop">고야산역</li></ol>
+
+    <p class="note">갈아타는 시간 빼고 구간 시간만 있어요. 난카이 특급 고야·린칸 시간은 확인 못 했어요.</p>
 
     <h3>한국에서 직항</h3>
     <dl class="rows">
