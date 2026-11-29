@@ -21,7 +21,7 @@
   const VERCEL_EVENT_PROPERTIES = {
     'web.airport_pick': ['airport', 'ct'],
     'web.route_open': ['airport', 'city'],
-    'web.qr_show': ['ct'],
+    'web.get_jump': ['ct'],
     'web.store_open': ['store', 'ct'],
   };
 

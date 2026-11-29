@@ -30,12 +30,6 @@ html:not([data-device="ios"]) .only-ios,html:not([data-device="android"]) .only-
 html[data-device="ios"] .not-ios,html[data-device="android"] .not-android,
 html[data-device="ios"] .not-phone,html[data-device="android"] .not-phone,
 html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:none!important}
-.qr-pop{position:relative}
-.qr-pop>summary{display:inline-flex;align-items:center;min-height:44px;list-style:none;cursor:pointer;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.qr-pop>summary::-webkit-details-marker{display:none}
-.qr-pop-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:232px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 10px 28px rgba(21,22,26,.14);text-align:center}
-.qr-pop-panel svg{display:block;width:140px;height:140px;margin:0 auto 10px}
-.qr-pop-panel p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.55;font-weight:400}
 .qr-band{display:flex;align-items:center;gap:20px;margin:12px 0 8px;padding:12px 24px 12px 12px;border-radius:16px;background:var(--suki-soft)}
 .qr-band svg{display:block;flex:none;width:104px;height:104px;border-radius:8px}
 .qr-band p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.55}
@@ -46,19 +40,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   var ua = navigator.userAgent;
   var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   document.documentElement.setAttribute('data-device', /Android/.test(ua) ? 'android' : isIos ? 'ios' : 'pc');
-  // PC 머리 '앱 받기' QR 상자: 바깥을 누르거나 Esc를 누르면 닫는다
-  function closeQrPop(except) {
-    document.querySelectorAll('details.qr-pop[open]').forEach(function (pop) {
-      if (pop !== except) pop.open = false;
-    });
-  }
-  document.addEventListener('click', function (event) {
-    var target = event.target instanceof Element ? event.target.closest('details.qr-pop') : null;
-    closeQrPop(target);
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeQrPop(null);
-  });
 })();
 </script>
 </head>
