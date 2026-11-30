@@ -3,36 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>내 공항에서 직항으로 가는 일본 소도시 | 스탄푸</title>
-<meta name="description" content="인천·김해(부산)·청주에서 직항으로 갈 수 있는 일본 소도시. 출발 공항을 고르면 운항편과 일본 공항에서 도시까지 가는 길을 볼 수 있어요.">
+<title>다음 일본 여행지, 가는 길까지 | 스탄푸</title>
+<meta name="description" content="후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교를 골라요. 몇 분 걸리고 얼마인지, 돌아오는 막차까지 나와요.">
 <link rel="canonical" href="https://sutanpu.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스탄푸">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://sutanpu.app/">
-<meta property="og:title" content="내 공항에서 직항으로 가는 일본 소도시 | 스탄푸">
-<meta property="og:description" content="인천·김해(부산)·청주 출발. 직항편과 일본 공항에서 도시까지 가는 길을 확인해요.">
+<meta property="og:title" content="다음 일본 여행지, 가는 길까지 | 스탄푸">
+<meta property="og:description" content="후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교를 골라요. 몇 분 걸리고 얼마인지, 돌아오는 막차까지 나와요.">
 <meta property="og:image" content="https://sutanpu.app/assets/og-landing.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="스탄푸 일본 소도시 직항 가이드와 대표 여행지 사진">
+<meta property="og:image:alt" content="스탄푸 앱의 '후쿠오카에서 더 갈 곳'과 야나가와 가는 길 화면">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/jua-subset.73336d60.woff2" as="font" type="font/woff2" crossorigin>
-<!-- tools/gen-direct-pages.mjs --site로 생성한다. 화면 원본은 앱 저장소의 docs/features/landing-page/source/index.template.html에 있다. -->
+<link rel="preload" href="assets/jua-subset.2da9dac8.woff2" as="font" type="font/woff2" crossorigin>
+<!-- tools/gen-direct-pages.mjs --site로 생성한다. 화면 원본은 앱 저장소의 docs/features/landing-page/source/index.template.html에 있다.
+     구조는 landing-page 결정 22: 첫 화면 → 앱이 해 주는 일을 한 칸에 하나씩 앱 화면으로 → 받기. 폰과 PC가 같은 구조다 -->
 <style>
-@font-face{font-family:Jua;src:url(assets/jua-subset.73336d60.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jua;src:url(assets/jua-subset.2da9dac8.woff2) format('woff2');font-display:swap}
 :root{
   --ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;
   --white:#FFFFFF;--suki-deep:#D81E3F;--suki-soft:#FFF0F2;--link:#1F5FB8;
   --font-body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
   --font-display:Jua,var(--font-body);
-  --outer:clamp(16px,4.6vw,48px);
-  --section-gap:clamp(44px,7vw,88px);
+  --outer:clamp(20px,5vw,48px);
+  --section-gap:clamp(56px,8vw,104px);
   --tap:44px;
+  --screen:min(74vw,300px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -41,73 +43,56 @@ img{display:block;max-width:100%;height:auto}
 a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
 h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-.018em;line-height:1.15}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-.018em;line-height:1.18}
 ul{margin:0;padding:0;list-style:none}
-.wrap{width:min(100%,1240px);margin-inline:auto;padding-inline:var(--outer)}
+.wrap{width:min(100%,1080px);margin-inline:auto;padding-inline:var(--outer)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:9px;font:21px/1 var(--font-display)}
 .brand img{width:36px;height:36px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
 .top-link{display:inline-flex;align-items:center;min-height:var(--tap);font-size:14px;font-weight:700;color:var(--ink-soft)}
+.top .store{display:inline-flex;border-radius:0}
 
-.hero{display:grid;gap:20px;padding-top:10px}
-.intro{min-width:0}
-h1{font-size:clamp(28px,8.6vw,49px);line-height:1.14}
-h1 span{display:block}
-.lead{margin-top:12px;color:var(--ink-soft);font-size:clamp(15px,2vw,18px);line-height:1.55}
-.picker{margin-top:16px}
-.picker-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
-.picker h2{font:700 14px/1.4 var(--font-body);letter-spacing:0}
-.picker-head p{font-size:12px;color:var(--muted)}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.pick{display:grid;align-content:center;gap:3px;min-height:68px;padding:8px 7px;border:1px solid transparent;border-radius:13px;background:var(--suki-soft);color:var(--ink);text-align:center;text-decoration:none}
+/* 앱 화면: 실제 앱 캡처(1206×2622)를 폰 테두리 안에 통째로 보인다. 자르지 않는다 */
+.screen{width:var(--screen);margin-inline:auto}
+.screen img{width:100%;border:7px solid var(--ink);border-radius:36px;background:var(--white);box-shadow:0 18px 44px rgba(21,22,26,.14)}
+.screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px);margin-inline:auto}
+.screen-pair .screen{width:100%}
+.screen-pair .screen img{border-width:5px;border-radius:26px}
+.screen figcaption{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.4;text-align:center}
+
+.hero{display:grid;gap:28px;padding-top:12px}
+.hero h1{font-size:clamp(32px,9vw,58px)}
+.hero h1 span{display:block}
+.lead{margin-top:12px;color:var(--ink-soft);font-size:clamp(16px,2vw,19px);line-height:1.6}
+.hero-get{display:grid;gap:6px;margin-top:18px}
+.hero-get > .store{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:14px;background:var(--suki-deep);color:var(--white);font-size:17px;font-weight:800;text-decoration:none}
+.hero-get p{color:var(--muted);font-size:13px;text-align:center}
+.hero-get .qr{margin-top:6px}
+
+.feature{display:grid;gap:22px;margin-top:var(--section-gap)}
+.feature h2{font-size:clamp(28px,6.4vw,42px)}
+.feature p{margin-top:10px;color:var(--ink-soft);font-size:clamp(16px,1.9vw,18px);line-height:1.65}
+.picks-label{margin-top:18px;color:var(--ink);font-size:14px;font-weight:700}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pick{display:grid;align-content:center;gap:2px;min-height:56px;padding:8px 6px;border:1px solid var(--line);border-radius:13px;background:var(--white);color:var(--ink);text-align:center;text-decoration:none}
 .pick:hover{border-color:var(--suki-deep)}
 .pick:active{background:var(--white);border-color:var(--suki-deep)}
-.pick-name{font-size:clamp(13px,3.7vw,20px);font-weight:800;line-height:1.3;color:var(--suki-deep)}
+.pick-name{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}
 .pick-sub{color:var(--ink-soft);font-size:12px;line-height:1.4}
-.season{margin-top:6px;padding-bottom:20px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.6}
 
-.destination{display:flex;min-width:0;flex-direction:column}
-.destination-photo{position:relative;border-radius:16px;overflow:hidden;background:var(--cloud)}
-.destination-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.destination--featured .destination-photo img{aspect-ratio:1.12}
-.destination-photo figcaption{position:absolute;right:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--white);font-size:12px;line-height:1.45}
-.destination-body{min-width:0;padding-top:12px}
-.destination h2,.destination h3{font-size:clamp(27px,5vw,36px)}
-.why{margin-top:5px;font-size:16px;color:var(--ink-soft);line-height:1.5}
-.destination-route{margin-top:10px}
-.route-airport{font-size:13px;font-weight:700;color:var(--muted)}
-.route-time{margin-top:1px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
-.route-label{margin-top:10px;font-size:13px;font-weight:700;color:var(--ink)}
-.route-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.route-link{display:inline-flex;align-items:center;gap:7px;min-height:var(--tap);padding:4px 8px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}
-.route-link::after{content:"";width:6px;height:6px;margin-right:1px;border-top:1.5px solid var(--suki-deep);border-right:1.5px solid var(--suki-deep);transform:rotate(45deg)}
-.route-link small{display:block;font-size:11px;font-weight:500;line-height:1.2;color:var(--muted)}
-.route-link:hover,.route-link:active{border-color:var(--suki-deep);background:var(--suki-soft)}
-
-.destination-section{margin-top:var(--section-gap)}
-.section-title{font-size:clamp(28px,6.2vw,39px)}
-.destination-grid{display:grid;gap:30px;margin-top:16px}
-
-.app{display:grid;overflow:hidden;margin-top:var(--section-gap);border-radius:22px;background:var(--suki-soft);scroll-margin-top:16px}
-.app-body{padding:24px 16px}
-.app h2{font-size:clamp(27px,5vw,36px)}
-.app-copy{margin-top:10px;color:var(--ink-soft)}
-.app-note{margin-top:10px;font-size:13px;color:var(--ink-soft)}
-/* 배지 줄과 QR 줄을 나눈다. QR 줄에는 QR과 그 설명만 (landing-page 결정 17) */
-.get{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px}
-.badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.app{margin-top:var(--section-gap);padding:28px 20px;border-radius:24px;background:var(--suki-soft);text-align:center;scroll-margin-top:16px}
+.app h2{font-size:clamp(27px,5.4vw,38px)}
+.app-note{margin-top:10px;color:var(--ink-soft);font-size:14px}
+.get{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:18px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
 .store{display:inline-block;border-radius:8px}
 .store img{height:44px;width:auto}
 .store.play img{height:57px;margin:-7px 0}
-.top .store{display:inline-flex;border-radius:0}
-/* PC용 QR: 받기 칸과 첫 화면 카드. 기기 판별(gen:device)이 pc일 때만 보인다 (결정 14) */
-.qr{display:flex;align-items:center;gap:10px}
+/* PC용 QR. 기기 판별(gen:device)이 pc일 때만 보인다 (결정 14) */
+.qr{display:flex;align-items:center;gap:12px}
 .qr svg{display:block;flex:none;border-radius:8px}
-.qr p{max-width:12em;color:var(--ink-soft);font-size:13px;line-height:1.5}
-.app-preview{display:none}
-/* QR은 앱 소개·화면 사진과 한 줄에 두지 않고 칸 맨 아래 자기 줄에 (landing-page 결정 18) */
-.app-qr{grid-column:1/-1}
-.app-qr .qr{padding:20px 32px;border-top:1px solid rgba(21,22,26,.08)}
+.qr p{max-width:13em;color:var(--ink-soft);font-size:13px;line-height:1.5;text-align:left}
+
 footer{margin-top:var(--section-gap);padding:23px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.65}
 footer nav{display:flex;flex-wrap:wrap;gap:0 16px}
 footer nav a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-soft);text-decoration:none}
@@ -118,52 +103,26 @@ footer ul{display:grid;gap:7px;margin-bottom:12px}
 footer details a{color:var(--muted)}
 .legal{margin-top:14px}
 
-@media (min-width:600px){
-  .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .destination--featured .destination-photo img{aspect-ratio:16/10}
-  .destination-grid .destination-body{display:flex;flex:1;flex-direction:column}
-  .destination-grid .destination-route{flex:1}
-  .app{grid-template-columns:minmax(0,1fr) minmax(180px,.48fr)}
-  .app-body{padding:32px}
-  .app-preview{display:flex;align-items:flex-end;justify-content:center;max-height:100%;overflow:hidden}
-  .app-preview img{width:185px;height:260px;align-self:flex-end;object-fit:cover;object-position:top;border:3px solid var(--white);border-bottom:0;border-radius:21px 21px 0 0}
-}
 @media (min-width:900px){
+  :root{--screen:340px}
+  .feature p{font-size:20px}
+  .hero-get .badges{justify-content:flex-start}
   .top{padding-block:17px;border-bottom:1px solid var(--line)}
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);grid-template-rows:auto 1fr;align-items:start;gap:16px clamp(34px,5vw,68px);padding-top:44px}
-  .intro{padding-top:clamp(15px,3vw,40px)}
-  h1{font-size:clamp(39px,4.6vw,59px)}
-  .lead{margin-top:18px}
-  .picker{margin-top:32px}
-  .picker h2{font-size:16px}
-  .picks{gap:10px}
-  .pick{min-height:86px;padding:10px}
-  .pick-sub{font-size:14px}
-  .destination-photo{border-radius:19px}
-  .destination--featured{grid-area:1/2/3/3}
-  .destination--featured .destination-photo img{aspect-ratio:4/3}
-  .destination-body{padding-top:18px}
-  .route-link{padding-inline:12px}
-  .season{margin:0;padding:0;border:0}
-  .destination-grid{gap:24px;margin-top:20px}
-  .app-body{padding:36px}
-  .app-preview img{width:215px;height:280px}
+  .hero{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:72px;padding-top:56px}
+  .hero-get{justify-items:start;margin-top:28px}
+  .hero-get p{text-align:left}
+  /* 글과 화면을 한 칸씩 번갈아 좌우로 둔다 */
+  .feature{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:72px}
+  .feature:nth-of-type(odd){grid-template-columns:auto minmax(0,1fr)}
+  .feature:nth-of-type(odd) .feature-text{order:2}
+  .feature:has(.screen-pair){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .feature:nth-of-type(odd):has(.screen-pair){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .feature-text{max-width:30em}
+  .picks{max-width:440px}
+  .app{padding:48px 32px}
 }
-/* 폰 첫 화면: 앱 먼저 (landing-page 결정 20). 광고·프로필로 온 폰 방문자가 앱 화면을 먼저 본다. PC는 그대로 */
-.app-first{padding-top:18px}
-.app-first h1{font-size:clamp(30px,8.6vw,44px);line-height:1.18}
-.app-first .lead{margin:10px 0 16px}
-.app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.app-shots img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 8px 20px rgba(21,22,26,.08)}
-.app-shots figcaption{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.4;text-align:center}
-.app-first-get{display:grid;gap:6px;margin-top:16px}
-.app-first-get .store{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--suki-deep);color:var(--white);font-size:17px;font-weight:800;text-decoration:none}
-.app-first-get p{color:var(--muted);font-size:13px;text-align:center}
-html[data-device="ios"] .app-first + .hero,html[data-device="android"] .app-first + .hero{margin-top:var(--section-gap)}
-html[data-device="ios"] #title,html[data-device="android"] #title{font-size:clamp(23px,6.4vw,32px)}
-/* 앱 먼저 칸의 받기 단추가 보이는 동안은 아래 띠를 숨긴다. 같은 단추가 두 번 보이지 않게 */
-html.app-first-visible .get-bar{display:none}
-html.app-first-visible body{padding-bottom:0}
+/* 첫 화면 받기 단추나 맨 아래 받기 칸이 보이는 동안은 아래 띠를 숨긴다. 같은 단추가 두 번 보이지 않게 */
+html.get-visible .get-bar{display:none}
 </style>
 <!--gen:device-->
 <style>
@@ -191,116 +150,87 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <div class="top-get"><!--gen:top-get--><a class="top-link not-phone" href="#get" data-track="web.get_jump">앱 받기</a><a class="top-link store only-ios" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="top">앱 받기</a><a class="top-link store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="top">앱 받기</a><!--/gen:top-get--></div>
 </header>
 <main class="wrap">
-  <!--gen:qr-band--><aside class="qr-band only-pc" aria-label="폰으로 스탄푸 받기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><div><p class="qr-band-title">폰으로 스탄푸 받기</p><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div></aside><!--/gen:qr-band-->
-  <section class="app-first only-phone" aria-labelledby="app-first-title" data-view="app-first">
-    <h1 id="app-first-title"><span>다음 일본 여행지,</span> <span>가는 길까지</span></h1>
-    <p class="lead">후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교를 골라요. 몇 분 걸리고 얼마인지, 돌아오는 막차까지 나와요.</p>
-    <div class="app-shots">
-      <figure><img src="assets/screens/app-hub-fukuoka.webp" width="600" height="1194" fetchpriority="high" alt="스탄푸 '후쿠오카에서 더 갈 곳' 화면. 다케오·유후인·벳푸·다자이후 카드에 가는 시간이 붙어 있다"><figcaption>후쿠오카에서 더 갈 곳</figcaption></figure>
-      <figure><img src="assets/screens/app-route-yanagawa.webp" width="600" height="1194" fetchpriority="high" alt="스탄푸 야나가와 뱃놀이 가는 길 화면. 덴진에서 54분, 960엔, 첫차 06:30·막차 22:42"><figcaption>야나가와 가는 길</figcaption></figure>
+  <section class="hero" aria-labelledby="title" data-view="hero">
+    <div class="hero-text">
+      <h1 id="title"><span>다음 일본 여행지,</span> <span>가는 길까지</span></h1>
+      <p class="lead">후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교가 모여 있어요. 덴진에서 야나가와 뱃놀이까지 54분, 960엔. 돌아오는 막차 시각까지 나와요.</p>
+      <div class="hero-get">
+        <a class="store only-ios" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="hero">스탄푸 무료로 받기</a>
+        <a class="store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="hero">스탄푸 무료로 받기</a>
+        <div class="only-pc"><!--gen:store-badges--><div class="badges"><a class="store not-android" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store"><img src="assets/app-store-badge-ko.svg" width="130" height="40" alt="App Store에서 다운로드"></a><a class="store play not-ios" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play"><img src="assets/google-play-badge-ko.png" width="646" height="250" alt="Google Play에서 다운로드"></a></div><!--/gen:store-badges--></div>
+        <!--gen:store-qr--><div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div><!--/gen:store-qr-->
+        <p>로그인 없이 둘러볼 수 있어요. 광고는 없어요.</p>
+      </div>
     </div>
-    <div class="app-first-get">
-      <a class="store only-ios" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="hero">스탄푸 무료로 받기</a>
-      <a class="store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="hero">스탄푸 무료로 받기</a>
-      <p>로그인 없이 둘러볼 수 있어요. 광고는 없어요.</p>
-    </div>
-  </section>
-  <section class="hero" aria-labelledby="title" data-view="direct">
-    <div class="intro">
-      <h1 id="title"><span>내 공항에서 직항으로</span> <span>가는 일본 소도시</span></h1>
-      <p class="lead">어디에 갈 수 있는지, 공항에 내려서 어떻게 가는지 모았어요.</p>
-      <nav class="picker" aria-labelledby="pick-heading">
-        <div class="picker-head">
-          <h2 id="pick-heading">출발 공항</h2>
-          <p>겨울 시간표 기준</p>
-        </div>
-        <ul class="picks"><!--gen:picker-->
-            <li><a class="pick" href="direct-icn.html" data-track="web.airport_pick" data-airport="icn"><span class="pick-name">인천</span><span class="pick-sub">소도시 40곳</span></a></li>
-            <li><a class="pick" href="direct-pus.html" data-track="web.airport_pick" data-airport="pus"><span class="pick-name">김해(부산)</span><span class="pick-sub">소도시 13곳</span></a></li>
-            <li><a class="pick" href="direct-cjj.html" data-track="web.airport_pick" data-airport="cjj"><span class="pick-name">청주</span><span class="pick-sub">소도시 9곳</span></a></li>
-    <!--/gen:picker--></ul>
-      </nav>
-    </div>
-    <!--gen:featured-->
-      <article class="destination destination--featured" aria-labelledby="preview-matsuyama">
-        <figure class="destination-photo">
-          <img src="assets/cities/matsuyama.aaf3fff4.webp" width="800" height="450" fetchpriority="high" alt="">
-          <figcaption>도고 온천 본관</figcaption>
-        </figure>
-        <div class="destination-body">
-          <h2 id="preview-matsuyama">마쓰야마</h2>
-          <p class="why">일본에서 가장 오래됐다는 도고 온천</p>
-          <div class="destination-route">
-            <p class="route-airport">마쓰야마공항에서</p>
-            <p class="route-time">공항버스로 마쓰야마역까지 15분, 도고 온천까지 40분</p>
-          </div>
-          <p class="route-label">운항편과 가는 길</p>
-          <ul class="route-links">
-            <li><a class="route-link" href="direct-icn.html#city-matsuyama" aria-label="인천 출발, 마쓰야마 운항편과 가는 길" data-track="web.route_open" data-airport="icn" data-city="matsuyama"><span>인천 출발</span></a></li>
-            <li><a class="route-link" href="direct-pus.html#city-matsuyama" aria-label="김해(부산) 출발, 마쓰야마 운항편과 가는 길" data-track="web.route_open" data-airport="pus" data-city="matsuyama"><span>김해(부산) 출발</span></a></li>
-            <li><a class="route-link" href="direct-cjj.html#city-matsuyama" aria-label="청주 출발, 1월 2일부터, 마쓰야마 운항편과 가는 길" data-track="web.route_open" data-airport="cjj" data-city="matsuyama"><span>청주 출발<small>1월 2일부터</small></span></a></li>
-          </ul>
-        </div>
-      </article>
-    <!--/gen:featured-->
-    <p class="season"><!--gen:season-->2026년 11월 1일에 확인한 겨울 시간표(10월 25일⁠~⁠3월 27일) 기준이에요.<!--/gen:season--> 출발 전 항공사에서 다시 확인해 주세요.</p>
+    <figure class="screen"><img src="assets/screens/yanagawa-place-tenjin.webp" width="640" height="1391" fetchpriority="high" alt="스탄푸 야나가와 뱃놀이 가는 길 화면. 덴진에서 쇼게쓰 승선장까지 54분, 열차 960엔, 하루 39편, 첫차 06:30·막차 22:42, 쓸 수 있는 패스 다자이후·야나가와 관광 티켓"></figure>
   </section>
 
-  <section class="destination-section" aria-labelledby="near" data-view="near">
-    <h2 class="section-title" id="near">공항에서 가까운 다른 소도시</h2>
-    <div class="destination-grid"><!--gen:teaser-->
-      <article class="destination" aria-labelledby="preview-kagoshima">
-        <figure class="destination-photo">
-          <img src="assets/cities/kagoshima.1196eff7.webp" width="800" height="450" loading="lazy" alt="">
-          <figcaption>센간엔에서 본 사쿠라지마</figcaption>
-        </figure>
-        <div class="destination-body">
-          <h3 id="preview-kagoshima">가고시마·이부스키</h3>
-          <p class="why">시내에서 페리로 15분 가는 사쿠라지마</p>
-          <div class="destination-route">
-            <p class="route-airport">가고시마공항에서</p>
-            <p class="route-time">공항버스 직행으로 가고시마주오역까지 약 40분. 이부스키는 공항에서 직행 버스로 약 1시간 45분</p>
-          </div>
-          <p class="route-label">운항편과 가는 길</p>
-          <ul class="route-links">
-            <li><a class="route-link" href="direct-icn.html#city-kagoshima" aria-label="인천 출발, 가고시마·이부스키 운항편과 가는 길" data-track="web.route_open" data-airport="icn" data-city="kagoshima"><span>인천 출발</span></a></li>
-            <li><a class="route-link" href="direct-pus.html#city-kagoshima" aria-label="김해(부산) 출발, 2월 28일까지, 가고시마·이부스키 운항편과 가는 길" data-track="web.route_open" data-airport="pus" data-city="kagoshima"><span>김해(부산) 출발<small>2월 28일까지</small></span></a></li>
-          </ul>
-        </div>
-      </article>
-      <article class="destination" aria-labelledby="preview-takamatsu">
-        <figure class="destination-photo">
-          <img src="assets/cities/takamatsu.0eb6eed0.webp" width="800" height="450" loading="lazy" alt="">
-          <figcaption>리쓰린 공원 남호</figcaption>
-        </figure>
-        <div class="destination-body">
-          <h3 id="preview-takamatsu">다카마쓰</h3>
-          <p class="why">스스로 ‘우동현’이라 부르는 가가와 우동</p>
-          <div class="destination-route">
-            <p class="route-airport">다카마쓰공항에서</p>
-            <p class="route-time">공항버스로 다카마쓰역까지 약 45분</p>
-          </div>
-          <p class="route-label">운항편과 가는 길</p>
-          <ul class="route-links">
-            <li><a class="route-link" href="direct-icn.html#city-takamatsu" aria-label="인천 출발, 다카마쓰 운항편과 가는 길" data-track="web.route_open" data-airport="icn" data-city="takamatsu"><span>인천 출발</span></a></li>
-            <li><a class="route-link" href="direct-pus.html#city-takamatsu" aria-label="김해(부산) 출발, 다카마쓰 운항편과 가는 길" data-track="web.route_open" data-airport="pus" data-city="takamatsu"><span>김해(부산) 출발</span></a></li>
-          </ul>
-        </div>
-      </article>
-    <!--/gen:teaser--></div>
+  <section class="feature" aria-labelledby="f-hubs" data-view="hubs">
+    <div class="feature-text">
+      <h2 id="f-hubs">큰 도시마다 하루 다녀올 곳</h2>
+      <p>후쿠오카에서만 유후인·벳푸·다자이후까지 12곳이에요. 곳마다 얼마나 걸리는지 바로 보여요. 오사카·도쿄·삿포로·나고야·히로시마에서 다녀올 곳도 있어요.</p>
+    </div>
+    <figure class="screen"><img src="assets/screens/hub-fukuoka.webp" width="640" height="1391" loading="lazy" alt="스탄푸 '후쿠오카에서 더 갈 곳' 화면. 여행지 12곳 중 유후인(고속버스 1시간 59분), 벳푸(열차 2시간 12분), 다자이후(버스 45분), 기타큐슈(신칸센 15분) 카드"></figure>
+  </section>
+
+  <section class="feature" aria-labelledby="f-see" data-view="see">
+    <div class="feature-text">
+      <h2 id="f-see">가서 볼 것은 사진으로</h2>
+      <p>비에이에 가면 무엇을 보는지 사진으로 먼저 봐요. 차 없이 다니기 어려운 곳은 그렇다고 알려 줘요.</p>
+    </div>
+    <figure class="screen"><img src="assets/screens/biei-city-see.webp" width="640" height="1391" loading="lazy" alt="스탄푸 비에이 도시 페이지. 눈 덮인 들판의 나무 사진, 소개 단락, 삿포로에서 특급 1시간 25분 가는 길, 볼 것 첫 카드 청의 호수"></figure>
+  </section>
+
+  <section class="feature" aria-labelledby="f-direct" data-view="direct">
+    <div class="feature-text">
+      <h2 id="f-direct">직항으로 바로 가는 소도시</h2>
+      <p>어느 일본 공항으로 어느 항공사가 뜨는지, 내려서 도시까지 얼마나 걸리는지 나와요.</p>
+      <nav aria-labelledby="picks-label">
+        <p class="picks-label" id="picks-label">출발 공항별로 보기</p>
+        <ul class="picks"><!--gen:picker-->
+          <li><a class="pick" href="direct-icn.html" data-track="web.airport_pick" data-airport="icn"><span class="pick-name">인천</span><span class="pick-sub">소도시 40곳</span></a></li>
+          <li><a class="pick" href="direct-pus.html" data-track="web.airport_pick" data-airport="pus"><span class="pick-name">김해(부산)</span><span class="pick-sub">소도시 13곳</span></a></li>
+          <li><a class="pick" href="direct-cjj.html" data-track="web.airport_pick" data-airport="cjj"><span class="pick-name">청주</span><span class="pick-sub">소도시 9곳</span></a></li>
+        <!--/gen:picker--></ul>
+      </nav>
+    </div>
+    <figure class="screen"><img src="assets/screens/city-beppu-route.webp" width="640" height="1391" loading="lazy" alt="스탄푸 벳푸 도시 페이지 가는 길 탭. 인천에서 오이타 공항 직항(대한항공·제주항공), 벳푸역까지 공항버스 55분"></figure>
+  </section>
+
+  <section class="feature" aria-labelledby="f-quiz" data-view="quiz">
+    <div class="feature-text">
+      <h2 id="f-quiz">질문 7개로 찾는 다음 여행지</h2>
+      <p>온천, 옛 골목, 성·절·정원처럼 하고 싶은 걸 고르면 가 본 곳은 빼고 세 곳을 골라 드려요.</p>
+    </div>
+    <figure class="screen"><img src="assets/screens/quiz.webp" width="640" height="1391" loading="lazy" alt="스탄푸 취향 질문 첫 장 '이번 일본 여행에서 하고 싶은 걸 골라요'. 온천, 술·양조장, 옛 골목, 미술관·건축 같은 칸"></figure>
+  </section>
+
+  <section class="feature" aria-labelledby="f-stamp" data-view="stamp">
+    <div class="feature-text">
+      <h2 id="f-stamp">다녀오면 도장을 찍어요</h2>
+      <p>도시 1,719곳 중 다녀온 곳에 찍으면 지도가 칠해져요. 여행 사진을 고르면 사진에 남은 위치로 다녀온 도시를 찾아 줘요.</p>
+    </div>
+    <div class="screen-pair">
+      <figure class="screen"><img src="assets/screens/home-stamps.webp" width="640" height="1391" loading="lazy" alt="스탄푸 도장 탭. 가 본 도시 35곳, 47개 현 중 21곳이 칠해진 일본 지도"><figcaption>도장 지도</figcaption></figure>
+      <figure class="screen"><img src="assets/screens/photo-stamps-found.webp" width="640" height="1391" loading="lazy" alt="스탄푸 사진으로 찾기 결과. 사진 17장에서 가라쓰·다케오·벳푸 세 도시를 찾았다"><figcaption>사진으로 찾기</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="f-phrases" data-view="phrases">
+    <div class="feature-text">
+      <h2 id="f-phrases">여행 가서도 꺼내 쓰는 일본어</h2>
+      <p>식당, 교통, 아플 때 쓰는 말을 눌러서 들어요.</p>
+    </div>
+    <figure class="screen"><img src="assets/screens/tips-phrases.webp" width="640" height="1391" loading="lazy" alt="스탄푸 여행 일본어 식당 편. '몇 분이세요?'와 '한 명이에요' 같은 문장에 소리 단추"></figure>
   </section>
 
   <section class="app" id="get" aria-labelledby="app" data-view="get">
-    <div class="app-body">
-      <h2 id="app">마음에 든 소도시는 스탄푸에</h2>
-      <p class="app-copy">추천 소도시 <!--gen:cities-->56<!--/gen:cities-->곳에서 가고 싶은 곳을 모아 둬요. 다녀온 도시에 도장을 찍으면 내 일본 지도가 채워져요.</p>
-      <div class="get">
-        <!--gen:store-badges--><div class="badges"><a class="store not-android" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store"><img src="assets/app-store-badge-ko.svg" width="130" height="40" alt="App Store에서 다운로드"></a><a class="store play not-ios" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play"><img src="assets/google-play-badge-ko.png" width="646" height="250" alt="Google Play에서 다운로드"></a></div><!--/gen:store-badges-->
-      </div>
-      <p class="app-note">로그인 없이 둘러볼 수 있어요. 광고는 없어요.</p>
+    <h2 id="app">다음 일본 여행지, 스탄푸에서 찾아요</h2>
+    <div class="get">
+      <!--gen:store-badges--><div class="badges"><a class="store not-android" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store"><img src="assets/app-store-badge-ko.svg" width="130" height="40" alt="App Store에서 다운로드"></a><a class="store play not-ios" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play"><img src="assets/google-play-badge-ko.png" width="646" height="250" alt="Google Play에서 다운로드"></a></div><!--/gen:store-badges-->
+      <!--gen:store-qr--><div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div><!--/gen:store-qr-->
     </div>
-    <figure class="app-preview"><img src="assets/screens/want.webp" width="750" height="1631" loading="lazy" alt="스탄푸 벳푸 화면의 온천 사진과 가고 싶어요 버튼"></figure>
-    <div class="app-qr"><!--gen:store-qr--><div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div><!--/gen:store-qr--></div>
+    <p class="app-note">로그인 없이 둘러볼 수 있어요. 광고는 없어요.</p>
   </section>
 </main>
 <footer>
@@ -313,21 +243,23 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <a href="delete-account.html">계정 삭제</a>
     </nav>
     <details>
-      <summary>사진 출처</summary>
-      <ul>
-        <!--gen:teaser-credits-->
-    <li>도고 온천 본관 사진(마쓰야마 카드): Japanexperterna.se, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Dogo_onsen_honkan_long_exposure.jpg">위키미디어 공용</a></li>
-    <li>센간엔에서 본 사쿠라지마 사진(가고시마·이부스키 카드): Hiroaki Kikuchi, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Isoteien-sakurajima2.jpg">위키미디어 공용</a></li>
-    <li>리쓰린 공원 남호 사진(다카마쓰 카드): ブルーノ・プラス, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Ritsurin_garden_kangetsu_bridge.jpg">위키미디어 공용</a></li>
-    <!--/gen:teaser-credits-->
-        <li>'후쿠오카에서 더 갈 곳' 앱 화면 속 사진(아래 넷)이 CC BY-SA 4.0이라 그 화면 그림도 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>으로 내놓아요.</li>
-        <li>다자이후 덴만구 본전 사진: Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg">위키미디어 공용</a></li>
-        <li>미후네야마 라쿠엔(다케오) 사진: STA3816, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mifuneyama-rakuen_01.jpg">위키미디어 공용</a></li>
-        <li>긴린코(유후인) 사진: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mount_Tateishiyama_and_Lake_Kinrinko_from_southwest_lakeside_1.JPG">위키미디어 공용</a></li>
-        <li>간나와 온천(벳푸) 사진: 松岡明芳, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:2020-02-24_Kannawa_Onsen_%E9%89%84%E8%BC%AA%E6%B8%A9%E6%B3%89%E5%85%A8%E6%99%AF_DSCF8631.jpg">위키미디어 공용</a></li>
-        <li>벳푸 우미지고쿠 사진: 663highland, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>, <a href="https://commons.wikimedia.org/wiki/File:Beppu_Umi-jigoku04n4272.jpg">위키미디어 공용</a></li>
-      </ul>
-      <p>여행지 사진과 앱 화면은 배치에 맞춰 잘랐어요.</p>
+      <summary>앱 화면 속 사진 출처</summary>
+      <ul><!--gen:screen-credits-->
+        <li>유후인 긴린코: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mount_Tateishiyama_and_Lake_Kinrinko_from_southwest_lakeside_1.JPG">원본</a></li>
+        <li>벳푸 간나와 온천: 松岡明芳, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:2020-02-24_Kannawa_Onsen_鉄輪温泉全景_DSCF8631.jpg">원본</a></li>
+        <li>다자이후 덴만구: Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg">원본</a></li>
+        <li>고쿠라성: gtknj, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/8319346@N08/3394778520">원본</a></li>
+        <li>이토시마 부부바위: flickr - yuki5287, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Futamigaura_in_Itoshima,_Fukuoka.jpg">원본</a></li>
+        <li>야나가와 뱃놀이: 663highland, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>, <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_Yanagawa03bs3200.jpg">원본</a></li>
+        <li>비에이 해 질 녘 눈 덮인 들판의 크리스마스트리 나무: Soumei Baba, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/43302713@N04/23490802821">원본</a></li>
+        <li>청의 호수: Syuzo Tsushima, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/62061761@N03/9613987798">원본</a></li>
+        <li>일본 지도: Victor Cazanave (@svg-maps/japan), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/japan">원본</a></li>
+        <li>가라쓰 요부코 아침 시장: nesnad, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Yobuko_asaichi_-_Nov_2017.jpg">원본</a></li>
+        <li>다케오 미후네야마 라쿠엔 철쭉 골짜기: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Azalea_Valley_in_Mifuneyama_Garden_and_Mount_Mifuneyama_3.jpg">원본</a></li>
+        <li>벳푸 로프웨이 승강장: JKT-c, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Beppu_Ropeway.JPG">원본</a></li>
+        <li>앱 화면 그림은 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>으로 쓸 수 있어요. '스탄푸' 이름과 로고는 상표라 포함되지 않아요.</li>
+      <!--/gen:screen-credits--></ul>
+      <p>사진은 앱 화면에 맞춰 잘라 썼어요.</p>
     </details>
     <p class="legal">Apple, Apple 로고, iPhone, App Store는 미국과 그 밖의 나라에 등록된 Apple Inc.의 상표예요. Google Play와 Google Play 로고는 Google LLC의 상표예요.</p>
   </div>
@@ -350,13 +282,19 @@ html[data-device="ios"] body,html[data-device="android"] body{padding-bottom:cal
 </div>
 <!--/gen:get-bar-->
 <script>
-// 앱 먼저 칸의 받기 단추가 화면에 있으면 아래 띠를 숨긴다(결정 20). 폰에서만 칸이 보인다
+// 첫 화면 받기 단추나 맨 아래 받기 칸이 화면에 있으면 아래 띠를 숨긴다(결정 20). 같은 단추가 두 번 보이지 않게
 (function () {
-  var cta = document.querySelector('.app-first-get');
-  if (cta == null || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (entries) {
-    document.documentElement.classList.toggle('app-first-visible', entries[0].isIntersecting);
-  }).observe(cta);
+  var targets = document.querySelectorAll('.hero-get, #get');
+  if (targets.length === 0 || !('IntersectionObserver' in window)) return;
+  var visible = new Set();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    document.documentElement.classList.toggle('get-visible', visible.size > 0);
+  });
+  targets.forEach(function (target) { observer.observe(target); });
 })();
 </script>
 <script src="assets/store-ct.js" defer></script>
