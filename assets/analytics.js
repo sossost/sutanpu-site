@@ -166,6 +166,21 @@
   });
   window.posthog.capture('web.page_view');
 
+  // 어디까지 내려 봤는지: data-view가 붙은 칸이 화면에 처음 들어오면 한 번 센다(web.section_view, place = 칸 이름).
+  // 첫 화면만 보고 나간 사람과 아래까지 본 사람을 가르려고(landing-page 결정 20). 숨은 칸(display:none)은 들어오지 않아 세지 않는다
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        seen.unobserve(entry.target);
+        window.posthog.capture('web.section_view', { place: entry.target.getAttribute('data-view') });
+      });
+    });
+    document.querySelectorAll('[data-view]').forEach(function (section) {
+      seen.observe(section);
+    });
+  }
+
   // 누르면 바로 다른 페이지로 넘어가니 줄 세우지 않고 sendBeacon으로 바로 보낸다(문서 'Sending events before a page unload')
   document.addEventListener(
     'click',
