@@ -54,7 +54,8 @@ ul{margin:0;padding:0;list-style:none}
 
 /* 앱 화면: 실제 앱 캡처(1206×2622)를 폰 테두리 안에 통째로 보인다. 자르지 않는다 */
 .screen{width:var(--screen);margin-inline:auto}
-.screen img{width:100%;border:7px solid var(--ink);border-radius:36px;background:var(--white);box-shadow:0 18px 44px rgba(21,22,26,.14)}
+.screen img,.screen video{width:100%;border:7px solid var(--ink);border-radius:36px;background:var(--white);box-shadow:0 18px 44px rgba(21,22,26,.14)}
+.screen video{display:block;height:auto;aspect-ratio:640/1392}
 .screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px);margin-inline:auto}
 .screen-pair .screen{width:100%}
 .screen-pair .screen img{border-width:5px;border-radius:26px}
@@ -153,7 +154,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <section class="hero" aria-labelledby="title" data-view="hero">
     <div class="hero-text">
       <h1 id="title"><span>다음 일본 여행지,</span> <span>가는 길까지</span></h1>
-      <p class="lead">후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교가 모여 있어요. 덴진에서 야나가와 뱃놀이까지 54분, 960엔. 돌아오는 막차 시각까지 나와요.</p>
+      <p class="lead">후쿠오카·오사카 같은 큰 도시에서 하루 다녀올 근교가 모여 있어요. 덴진에서 유후인까지 고속버스 2시간 22분, 3,250엔. 돌아오는 마지막 버스 시각까지 나와요.</p>
       <div class="hero-get">
         <a class="store only-ios" href="https://apps.apple.com/kr/app/id6829795097?ppid=a7ad763e-4950-4c58-9a47-dbc565b640f0&amp;pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="hero">스탄푸 무료로 받기</a>
         <a class="store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="hero">스탄푸 무료로 받기</a>
@@ -162,7 +163,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
         <p>로그인 없이 둘러볼 수 있어요. 광고는 없어요.</p>
       </div>
     </div>
-    <figure class="screen"><img src="assets/screens/yanagawa-place-tenjin.webp" width="640" height="1391" fetchpriority="high" alt="스탄푸 야나가와 뱃놀이 가는 길 화면. 덴진에서 쇼게쓰 승선장까지 54분, 열차 960엔, 하루 39편, 첫차 06:30·막차 22:42, 쓸 수 있는 패스 다자이후·야나가와 관광 티켓"></figure>
+    <figure class="screen"><video src="assets/screens/yufuin-city-walk.mp4" poster="assets/screens/yufuin-city-walk.webp" width="640" height="1392" autoplay muted loop playsinline preload="auto" aria-label="스탄푸 유후인 도시 페이지를 위에서부터 넘겨 보는 영상. 긴린코 사진과 소개, 볼 것의 긴린코·유후다케·관광 마차·사기리다이, 가는 길 탭에서 덴진 고속버스 2시간 22분·3,250엔·유후인 출발 마지막 17:00·최대 6시간 1분"></video></figure>
   </section>
 
   <section class="feature" aria-labelledby="f-hubs" data-view="hubs">
@@ -245,6 +246,12 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <details>
       <summary>앱 화면 속 사진 출처</summary>
       <ul><!--gen:screen-credits-->
+        <li>유후인 긴린코: Suicasmo, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Lake_Kinrin_20221022-2.jpg">원본</a></li>
+        <li>긴린코: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Lake_Kinrinko_from_northwest_lakeside.JPG">원본</a></li>
+        <li>유후다케: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mount_Yufudake_from_Yunotsubodori_Street_4.JPG">원본</a></li>
+        <li>유후인 관광 마차: R34SkylineGT-R V-SpecⅡNür, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Tsujibasya_Yufuin_Sta.jpg">원본</a></li>
+        <li>유후인역 아트홀: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Yufuin_Station_20141229-1.JPG">원본</a></li>
+        <li>사기리다이: Koda6029, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:%E7%8B%AD%E9%9C%A7%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E6%B9%AF%E5%B8%83%E9%99%A2.jpg">원본</a></li>
         <li>유후인 긴린코: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mount_Tateishiyama_and_Lake_Kinrinko_from_southwest_lakeside_1.JPG">원본</a></li>
         <li>벳푸 간나와 온천: 松岡明芳, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:2020-02-24_Kannawa_Onsen_鉄輪温泉全景_DSCF8631.jpg">원본</a></li>
         <li>다자이후 덴만구: Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg">원본</a></li>
@@ -282,6 +289,14 @@ html[data-device="ios"] body,html[data-device="android"] body{padding-bottom:cal
 </div>
 <!--/gen:get-bar-->
 <script>
+// 움직임 줄이기를 켠 사람에게는 첫 화면 영상을 멈추고 포스터(맨 위 화면)만 보인다(결정 23)
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero video').forEach(function (video) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  });
+})();
 // 첫 화면 받기 단추나 맨 아래 받기 칸이 화면에 있으면 아래 띠를 숨긴다(결정 20). 같은 단추가 두 번 보이지 않게
 (function () {
   var targets = document.querySelectorAll('.hero-get, #get');
