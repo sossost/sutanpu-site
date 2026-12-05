@@ -22,11 +22,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/store/01-near-hub.webp" fetchpriority="high">
-<link rel="preload" href="assets/jua-subset.770f8928.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/jua-subset.f50d150b.woff2" as="font" type="font/woff2" crossorigin>
 <!-- tools/gen-direct-pages.mjs --site로 생성한다. 화면 원본은 앱 저장소의 docs/features/landing-page/source/index.template.html에 있다.
      구조는 landing-page 결정 22·26: 첫 화면(스토어 첫 두 장) → 앱이 해 주는 일을 한 칸에 하나씩 앱 화면으로 → 받기. 폰과 PC가 같은 구조다 -->
 <style>
-@font-face{font-family:Jua;src:url(assets/jua-subset.770f8928.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jua;src:url(assets/jua-subset.f50d150b.woff2) format('woff2');font-display:swap}
 :root{
   --ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;
   --white:#FFFFFF;--suki-deep:#D81E3F;--suki-soft:#FFF0F2;--link:#1F5FB8;
@@ -71,6 +71,7 @@ ul{margin:0;padding:0;list-style:none}
 .shot{flex:none;width:min(78vw,320px);height:min(calc(min(78vw,320px) * 2622 / 1206),max(380px,calc(100svh - 230px)));overflow:hidden;border-radius:22px;background:var(--cloud);scroll-snap-align:center}
 .shot img{width:100%;height:auto}
 .hubs-line{margin-top:12px;color:var(--ink-soft);font-size:14px;line-height:1.5}
+.ad-lead .hubs-line{display:none}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero h1 span{display:block}
 .lead{margin-top:8px;color:var(--ink-soft);font-size:clamp(16px,2vw,19px);line-height:1.6}
@@ -168,26 +169,36 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <div class="shots" role="group" aria-label="스탄푸 앱스토어 스크린샷 두 장, 옆으로 넘겨요">
       <figure class="shot"><img src="assets/store/01-near-hub.webp" width="720" height="1565" fetchpriority="high" alt="큰 도시에서 하루 다녀올 근교. 곳마다 몇 분 걸리는지 적었어요. 앱 '후쿠오카에서 더 갈 곳' 화면: 여행지 12곳 중 유후인(고속버스 1시간 59분), 벳푸(열차 2시간 12분), 다자이후(버스 45분), 기타큐슈(신칸센 15분)"></figure>
       <figure class="shot"><img src="assets/store/02-near-route.webp" width="720" height="1565" loading="lazy" alt="가는 시간, 요금, 막차까지. 쓸 수 있는 패스도 나와요. 앱 야나가와 뱃놀이 가는 길 화면: 덴진에서 쇼게쓰 승선장까지 54분, 열차 960엔, 첫차 06:30 막차 22:42"></figure>
+      <figure class="shot" data-shot="06-stamp" hidden><img src="assets/store/06-stamp.webp" width="720" height="1565" loading="lazy" alt="다녀오면 도장을 찍어요. 도시 1,719곳 중 다녀온 곳에 찍으면 지도가 칠해져요. 앱 도장 탭 화면: 가 본 도시 35곳, 47개 현 중 21곳이 칠해진 일본 지도"></figure>
       <figure class="shot" data-shot="08-photo-stamps" hidden><img src="assets/store/08-photo-stamps.webp" width="720" height="1565" loading="lazy" alt="여행 사진으로 도장을 한 번에. 사진에 남은 위치로 다녀온 도시를 찾아 줘요. 앱 사진으로 찾기 결과 화면: 사진 17장에서 가라쓰·다케오·벳푸 세 도시를 찾았다"></figure>
     </div>
     <script>
-    // 광고마다 그 광고가 약속한 장을 첫 장으로 둔다(결정 27). 주소의 ct가 표의 앞머리로 시작하면 그 장을 맨 앞에 꺼낸다.
-    // 표에 없는 ct와 ct 없는 방문은 근교 → 가는 길 그대로다. 그리기 전에 돌도록 칸 바로 뒤에 둔다
+    // 광고마다 그 광고가 약속한 장들을 앞에 둔다(결정 27). 주소의 ct가 표의 앞머리로 시작하면 그 장들을 순서대로 맨 앞에 꺼낸다.
+    // 표의 광고는 근교 광고가 아니므로 근교 한 줄(hubs-line)은 숨긴다. 표에 없는 ct와 ct 없는 방문은 근교 → 가는 길 그대로다.
+    // 그리기 전에 돌도록 칸 바로 뒤에 둔다
     (function () {
-      var FIRST_SHOT_BY_AD = [
-        { ctPrefix: 'ig-photo-', shot: '08-photo-stamps' },
+      var LEAD_SHOTS_BY_AD = [
+        { ctPrefix: 'ig-photo-', shots: ['06-stamp', '08-photo-stamps'] },
       ];
       var ct = new URLSearchParams(window.location.search).get('ct');
       if (ct == null || !/^[a-z0-9-]{1,40}$/.test(ct)) return;
-      var rule = FIRST_SHOT_BY_AD.find(function (candidate) { return ct.indexOf(candidate.ctPrefix) === 0; });
+      var rule = LEAD_SHOTS_BY_AD.find(function (candidate) { return ct.indexOf(candidate.ctPrefix) === 0; });
       if (rule == null) return;
-      var shot = document.querySelector('.shots [data-shot="' + rule.shot + '"]');
-      if (shot == null) return;
-      shot.hidden = false;
-      var image = shot.querySelector('img');
-      image.loading = 'eager';
-      image.setAttribute('fetchpriority', 'high');
-      shot.parentNode.insertBefore(shot, shot.parentNode.firstElementChild);
+      var strip = document.querySelector('.shots');
+      var shots = rule.shots
+        .map(function (id) { return strip.querySelector('[data-shot="' + id + '"]'); })
+        .filter(function (shot) { return shot != null; });
+      if (shots.length === 0) return;
+      shots.forEach(function (shot, index) {
+        shot.hidden = false;
+        if (index === 0) {
+          var image = shot.querySelector('img');
+          image.loading = 'eager';
+          image.setAttribute('fetchpriority', 'high');
+        }
+      });
+      shots.slice().reverse().forEach(function (shot) { strip.insertBefore(shot, strip.firstElementChild); });
+      document.documentElement.classList.add('ad-lead');
     })();
     </script>
     <div class="hero-text">
@@ -289,6 +300,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
         <li>고쿠라성: gtknj, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/8319346@N08/3394778520">원본</a></li>
         <li>이토시마 부부바위: flickr - yuki5287, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Futamigaura_in_Itoshima,_Fukuoka.jpg">원본</a></li>
         <li>야나가와 뱃놀이: 663highland, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>, <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_Yanagawa03bs3200.jpg">원본</a></li>
+        <li>일본 지도: Victor Cazanave (@svg-maps/japan), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/japan">원본</a></li>
         <li>가라쓰 요부코 아침 시장: nesnad, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Yobuko_asaichi_-_Nov_2017.jpg">원본</a></li>
         <li>다케오 미후네야마 라쿠엔 철쭉 골짜기: そらみみ, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Azalea_Valley_in_Mifuneyama_Garden_and_Mount_Mifuneyama_3.jpg">원본</a></li>
         <li>벳푸 로프웨이 승강장: JKT-c, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Beppu_Ropeway.JPG">원본</a></li>
@@ -300,7 +312,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
         <li>사기리다이: Koda6029, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:%E7%8B%AD%E9%9C%A7%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E6%B9%AF%E5%B8%83%E9%99%A2.jpg">원본</a></li>
         <li>비에이 해 질 녘 눈 덮인 들판의 크리스마스트리 나무: Soumei Baba, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/43302713@N04/23490802821">원본</a></li>
         <li>청의 호수: Syuzo Tsushima, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/62061761@N03/9613987798">원본</a></li>
-        <li>일본 지도: Victor Cazanave (@svg-maps/japan), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/japan">원본</a></li>
         <li>앱 화면 그림은 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>으로 쓸 수 있어요. '스탄푸' 이름과 로고는 상표라 포함되지 않아요.</li>
       <!--/gen:screen-credits--></ul>
       <p>사진은 화면에 맞춰 잘라 썼어요.</p>
