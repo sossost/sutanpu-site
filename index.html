@@ -22,11 +22,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/store/01-near-hub.webp" fetchpriority="high">
-<link rel="preload" href="assets/jua-subset.f50d150b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/jua-subset.770f8928.woff2" as="font" type="font/woff2" crossorigin>
 <!-- tools/gen-direct-pages.mjs --site로 생성한다. 화면 원본은 앱 저장소의 docs/features/landing-page/source/index.template.html에 있다.
      구조는 landing-page 결정 22·26: 첫 화면(스토어 첫 두 장) → 앱이 해 주는 일을 한 칸에 하나씩 앱 화면으로 → 받기. 폰과 PC가 같은 구조다 -->
 <style>
-@font-face{font-family:Jua;src:url(assets/jua-subset.f50d150b.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jua;src:url(assets/jua-subset.770f8928.woff2) format('woff2');font-display:swap}
 :root{
   --ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;
   --white:#FFFFFF;--suki-deep:#D81E3F;--suki-soft:#FFF0F2;--link:#1F5FB8;
@@ -68,8 +68,8 @@ ul{margin:0;padding:0;list-style:none}
    받기 단추까지 첫 화면에 들게 높이를 화면 높이에서 빼고, 낮은 화면에서는 장의 아래쪽을 자른다(위의 큰 문구와 앱 화면 머리가 남는다) */
 .shots{display:flex;gap:10px;margin-inline:calc(-1 * var(--outer));padding-inline:var(--outer);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .shots::-webkit-scrollbar{display:none}
-.shot{flex:none;width:min(78vw,320px);height:min(calc(min(78vw,320px) * 2622 / 1206),max(380px,calc(100svh - 230px)));overflow:hidden;border-radius:22px;background:var(--cloud);scroll-snap-align:center}
-.shot img{width:100%;height:auto}
+.shot{flex:none;height:min(calc(min(78vw,320px) * 2622 / 1206),max(380px,calc(100svh - 230px)));aspect-ratio:1206/2622;overflow:hidden;border-radius:22px;background:var(--cloud);scroll-snap-align:center}
+.shot img{display:block;width:100%;height:100%}
 .hubs-line{margin-top:12px;color:var(--ink-soft);font-size:14px;line-height:1.5}
 .ad-lead .hubs-line{display:none}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
