@@ -20,7 +20,7 @@
 <!-- tools/gen-direct-pages.mjs가 만든 파일이다. 손으로 고치지 않고 src/data를 고친 뒤 다시 만든다 -->
 <style>
 /* 색은 앱 토큰(src/ui/theme.ts), 간격·글꼴은 공개 사이트 첫 화면(index.html)을 따른다 */
-@font-face{font-family:'Jua';src:url(assets/jua-direct.57c5aa79.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Jua';src:url(assets/jua-direct.3fac63da.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
   --suki-deep:#D81E3F;--suki-soft:#FFF0F2;--ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;--link:#1F5FB8;--white:#FFFFFF;
   --font-display:'Jua',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -156,7 +156,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <tbody>
         <tr><th scope="row"><a href="#myj">마쓰야마<small>에히메현</small></a></th><td>제주항공, 하루 2편</td></tr>
         <tr><th scope="row"><a href="#tak">다카마쓰<small>가가와현</small></a></th><td>에어서울, 진에어, 하루 2편</td></tr>
-        <tr><th scope="row"><a href="#tks">도쿠시마<small>도쿠시마현</small></a></th><td>이스타항공, 주 3편</td></tr>
+        <tr><th scope="row"><a href="#tks">도쿠시마<small>도쿠시마현</small></a></th><td>이스타항공 1월 1일까지, 주 3편</td></tr>
         <tr><th scope="row"><a href="#okj">오카야마<small>오카야마현</small></a></th><td>대한항공</td></tr>
         <tr><th scope="row"><a href="#hij">히로시마<small>히로시마현</small></a></th><td>제주항공 하루 2편, 대한항공 12월 23일부터 하루 1편</td></tr>
         <tr><th scope="row"><a href="#ygj">요나고<small>돗토리현</small></a></th><td>에어서울, 주 5편(12월 26일부터 하루 1편)</td></tr>
@@ -221,14 +221,20 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
         <p class="why">썰물 때만 바닷길이 열려 걸어서 건너는 엔젤 로드가 있어요.</p>
         <p class="more"><b>가는 길</b>다카마쓰항까지 버스 45분, 도노쇼항까지 페리 1시간</p>
       </article>
+      <p class="sub">다른 공항이 더 가까운 곳</p>
+      <article class="city city--plain">
+        <div class="city-head"><h3>도쿠시마·나루토</h3><span class="time">공항에서 약 1시간 55분</span></div>
+        <p class="more"><b>가는 길</b>다카마쓰역까지 버스 45분, 특급 우즈시오 1시간 10분</p>
+        <p class="more"><a href="#city-tokushima">도쿠시마공항에서 가는 길</a> · 약 30분</p>
+      </article>
     </section>
 
     <section class="airport" id="tks">
       <h2>도쿠시마공항<small>도쿠시마현</small></h2>
-      <p class="flight">이스타항공, 주 3편</p>
+      <p class="flight">이스타항공 1월 1일까지, 주 3편</p>
       <article class="city" id="city-tokushima" tabindex="-1">
         <div class="city-head"><h3>도쿠시마·나루토</h3><span class="time">공항에서 약 30분</span></div>
-        <p class="target-flight"><strong>인천 → 도쿠시마공항</strong> <span>이스타항공, 주 3편</span></p>
+        <p class="target-flight"><strong>인천 → 도쿠시마공항</strong> <span>이스타항공 1월 1일까지, 주 3편</span></p>
         <p class="why">나루토 해협 소용돌이를 관광선 위에서 내려다봐요. 물살이 가장 빠른 때 앞뒤 1시간 반이 잘 보여 조류 시간표를 보고 가요.</p>
         <p class="more"><b>가는 길</b>공항버스 30분</p>
       </article>
@@ -380,7 +386,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
         <div class="city-head"><h3>모리오카·히라이즈미</h3><span class="time">공항에서 약 1시간 48분</span></div>
         <p class="target-flight"><strong>인천 → 센다이공항</strong> <span>아시아나항공 12월 16일까지, 대한항공 12월 18일부터 하루 1편, 제주항공 1월 8일부터 주 3편</span></p>
         <p class="why">모리오카 냉면은 1954년 평양 출신 사람이 본고장 맛을 바꿔 처음 만들었어요.</p>
-        <p class="more"><b>가는 길</b>센다이역까지 전철 25분, 모리오카는 신칸센 42분, 히라이즈미는 이치노세키에서 갈아타 1시간 7분</p>
+        <p class="more"><b>가는 길</b>센다이역까지 전철 25분, 모리오카는 신칸센 44분, 히라이즈미는 이치노세키에서 갈아타 1시간 7분</p>
       </article>
       <article class="city city--plain" id="city-kakunodate" tabindex="-1">
         <div class="city-head"><h3>가쿠노다테·뉴토 온천</h3><span class="time">공항에서 약 2시간 10분</span></div>
