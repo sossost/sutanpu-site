@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sossost.sutanpu",
+      "sha256_cert_fingerprints": ["9B:2E:FC:3D:7C:11:19:A5:EF:CD:1C:58:BE:5A:25:B5:99:6F:FA:A2:88:23:46:6E:6B:FC:B2:DA:5F:0B:D7:21"]
+    }
+  }
+]

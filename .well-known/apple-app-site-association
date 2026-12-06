@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6M5HA34CH4.com.sossost.sutanpu"],
+        "components": [{ "/": "/city-*", "comment": "도시 페이지만 앱으로 연다. 첫 화면·목록·약관은 사이트 그대로" }]
+      }
+    ]
+  }
+}
