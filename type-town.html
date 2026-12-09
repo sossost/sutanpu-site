@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!-- tools/gen-type-test.mjs가 만든 파일이다. 손으로 고치지 않고 src/data/typeTest.ts를 고친 뒤 다시 만든다 -->
 <style>
-@font-face{font-family:'Jua';src:url(assets/jua-type.8b5030b0.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Jua';src:url(assets/jua-type.129c9158.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
   --suki-deep:#D81E3F;--suki-soft:#FFF0F2;--ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;--link:#1F5FB8;--white:#FFFFFF;
   --font-display:'Jua',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -51,12 +51,17 @@ button{font:inherit;cursor:pointer;border:0}
 .seal.xs{width:26px;height:26px;font-size:13px;border-width:1.5px;margin-right:6px;transform:rotate(-6deg)}
 .band{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--suki-soft);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
 .band b{color:var(--suki-deep)}
-.start{padding-top:56px}
+.start{padding-top:32px}
 .start h1{font-size:38px;line-height:1.25;margin-top:10px}
-.marks{display:flex;gap:6px;margin-top:28px;flex-wrap:wrap}
-.lead{margin-top:28px;color:var(--ink-soft)}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}
-.strip img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#FBF6EE}
+.lead{margin-top:28px;color:var(--ink-soft);text-wrap:balance}
+.types{margin-top:40px}
+.types h2{font-size:20px}
+.types-row{display:flex;gap:10px;margin:12px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
+.types-row::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 68%;max-width:260px;scroll-snap-align:start;border-radius:16px;background:var(--suki-soft);overflow:hidden}
+.tcard img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tcard .tbody{display:flex;align-items:center;gap:2px;padding:10px 12px 0;font-weight:700;font-size:16px}
+.tcard p{margin:4px 12px 12px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
 .caption{margin-top:6px;font-size:13px;color:var(--muted)}
 .q{padding-top:28px}
 .progress{height:6px;border-radius:3px;background:var(--cloud);overflow:hidden}
