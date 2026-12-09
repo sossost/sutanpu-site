@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나는 미술관·성지순례파 | 일본 여행 유형 테스트</title>
+<meta name="description" content="좋아하는 작품이 있는 곳이면 멀어도 가요. 비 오는 날이 오히려 반가워요. 나는 어떤 일본 여행자인지 질문 8개로 알아봐요.">
+<link rel="canonical" href="https://sutanpu.app/type-art.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스탄푸">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sutanpu.app/type-art.html">
+<meta property="og:title" content="나는 미술관·성지순례파 | 일본 여행 유형 테스트">
+<meta property="og:description" content="좋아하는 작품이 있는 곳이면 멀어도 가요. 비 오는 날이 오히려 반가워요. 나는 어떤 일본 여행자인지 질문 8개로 알아봐요.">
+<meta property="og:image" content="https://sutanpu.app/assets/type/art-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- tools/gen-type-test.mjs가 만든 파일이다. 손으로 고치지 않고 src/data/typeTest.ts를 고친 뒤 다시 만든다 -->
+<style>
+@font-face{font-family:'Jua';src:url(assets/jua-type.d738216c.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --suki-deep:#D81E3F;--suki-soft:#FFF0F2;--ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;--link:#1F5FB8;--white:#FFFFFF;
+  --font-display:'Jua',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--font-body);word-break:keep-all;overflow-wrap:break-word;padding-bottom:104px}
+p{margin:0}img{display:block;max-width:100%}
+h1,h2{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;margin:0}
+a{color:var(--link)}
+.wrap{max-width:480px;margin-inline:auto;padding-inline:20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:16px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
+.brand span{font-family:var(--font-display);font-size:19px}
+button{font:inherit;cursor:pointer;border:0}
+.primary,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border-radius:14px;font-weight:700;text-decoration:none}
+.primary{background:var(--suki-deep);color:var(--white)}
+.ghost{background:var(--cloud);color:var(--ink)}
+.big{width:100%;font-size:18px;margin-top:28px}
+.eyebrow{color:var(--muted);font-size:15px;font-weight:600}
+.note{margin-top:10px;text-align:center;color:var(--muted);font-size:14px}
+.seal{display:inline-grid;place-items:center;border:2.5px solid var(--suki-deep);border-radius:50%;color:var(--suki-deep);font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK KR','Noto Serif JP',serif;font-weight:700;transform:rotate(-8deg);flex:none;background:var(--white)}
+.seal.sm{width:40px;height:40px;font-size:19px}
+.seal.lg{width:84px;height:84px;font-size:44px;border-width:3.5px}
+.seal.xs{width:26px;height:26px;font-size:13px;border-width:1.5px;margin-right:6px;transform:rotate(-6deg)}
+.band{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--suki-soft);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.band b{color:var(--suki-deep)}
+.start{padding-top:56px}
+.start h1{font-size:38px;line-height:1.25;margin-top:10px}
+.marks{display:flex;gap:6px;margin-top:28px;flex-wrap:wrap}
+.lead{margin-top:28px;color:var(--ink-soft)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}
+.strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.caption{margin-top:6px;font-size:13px;color:var(--muted)}
+.q{padding-top:28px}
+.progress{height:6px;border-radius:3px;background:var(--cloud);overflow:hidden}
+.progress span{display:block;height:100%;background:var(--suki-deep);transition:width .2s}
+.step{margin-top:12px;color:var(--muted);font-size:14px;font-weight:600}
+.qtitle{font-size:28px;line-height:1.35;margin-top:24px}
+.opts{display:grid;gap:10px;margin-top:32px}
+.opt{text-align:left;padding:16px 18px;min-height:58px;border-radius:14px;background:var(--white);border:1.5px solid var(--line);font-size:17px;font-weight:600;color:var(--ink)}
+@media (hover:hover){.opt:hover{border-color:var(--suki-deep)}}
+.opt:focus-visible{border-color:var(--suki-deep);outline:none}
+.card{margin-top:20px;padding:28px 20px 20px;border-radius:22px;background:var(--suki-soft);text-align:center}
+.card .seal{margin:0 auto 14px}
+.tname{font-size:34px;line-height:1.25;margin-top:2px}
+.desc{margin-top:12px;color:var(--ink-soft);font-size:16px}
+.cardphoto{margin-top:20px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.pair{display:grid;gap:8px;margin-top:16px}
+.pair div{display:flex;align-items:center;gap:4px;padding:12px 14px;border-radius:14px;background:var(--cloud);font-size:15px}
+.plabel{color:var(--muted);width:7.2em;flex:none}
+.block{margin-top:40px}
+.block h2{font-size:23px;line-height:1.35;margin-bottom:6px}
+.origins{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.origins button{min-height:40px;padding:0 14px;border-radius:999px;background:var(--cloud);color:var(--ink);font-size:15px;font-weight:600}
+.origins button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.city-list[hidden]{display:none}
+.city{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.city h3{margin:0;font-size:18px;line-height:1.35}
+.city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.city .route{margin-top:6px;font-size:13px;color:var(--muted)}
+.cta{margin-top:36px;padding:24px 20px;border-radius:22px;background:var(--cloud)}
+.cta h2{font-size:21px}
+.cta p{margin-top:6px;color:var(--ink-soft);font-size:15px}
+.badges{display:flex;gap:10px;align-items:center;margin-top:16px}
+.badges a{display:block}
+.badges img{height:44px;width:auto}
+.badges .play img{height:57px;margin:-7px 0}
+.qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
+.again{margin-top:24px;text-align:center;font-size:15px}
+.again a{color:var(--muted)}
+.credits{margin-top:48px;font-size:13px;color:var(--muted)}
+.credits h2{font-size:16px}
+.credits ul{margin:4px 0 0;padding-left:18px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--white) 30%)}
+.sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
+.sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted)}
+</style>
+<style>
+html:not([data-device="ios"]) .only-ios,html:not([data-device="android"]) .only-android,html:not([data-device="pc"]) .only-pc,
+html[data-device="ios"] .not-ios,html[data-device="android"] .not-android,
+html[data-device="ios"] .not-phone,html[data-device="android"] .not-phone,
+html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:none!important}
+.qr-band{display:flex;align-items:center;gap:20px;margin:12px 0 8px;padding:12px 24px 12px 12px;border-radius:16px;background:var(--suki-soft)}
+.qr-band svg{display:block;flex:none;width:104px;height:104px;border-radius:8px}
+.qr-band p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.55}
+.qr-band .qr-band-title{margin-bottom:2px;color:var(--ink);font-size:17px;font-weight:700}
+</style>
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.documentElement.setAttribute('data-device', /Android/.test(ua) ? 'android' : isIos ? 'ios' : 'pc');
+})();
+</script>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="./"><img src="assets/icon-192.png" width="192" height="192" alt=""><span>스탄푸</span></a></header>
+<main class="wrap">
+<a class="band" id="friend" href="type-test.html?from=art">친구는 <b>미술관·성지순례파</b>가 나왔어요. 나는 뭐가 나올까요?</a>
+<section class="card">
+  <span class="seal lg" aria-hidden="true">美</span>
+  <p class="eyebrow" id="who">일본 여행 유형</p>
+  <h1 class="tname">미술관·성지순례파</h1>
+  <p class="desc">좋아하는 작품이 있는 곳이면 멀어도 가요.<br>비 오는 날이 오히려 반가워요.</p>
+  <img class="cardphoto" src="https://sutanpu-photos.sossost.workers.dev/eeeff7d13e33b1a1c847.webp" width="1600" height="1200" alt="눈 쌓인 둑 사이 오타루 운하에 촛불이 뜬 저녁">
+  <p class="caption">오타루 운하</p>
+</section>
+<section class="pair" aria-label="다른 유형과 궁합">
+  <div><span class="plabel">같이 가면 좋은</span><span class="seal xs" aria-hidden="true">町</span><a href="type-town.html"><b>옛 골목 산책파</b></a></div>
+  <div><span class="plabel">싸우기 쉬운</span><span class="seal xs" aria-hidden="true">名</span><a href="type-landmark.html"><b>명소 도장깨기파</b></a></div>
+</section>
+<section class="block" aria-labelledby="cities">
+  <h2 id="cities">서울에서 가기 좋은<br>미술관·영화 속 장소 소도시 3곳</h2>
+  <div class="origins" role="group" aria-label="출발 공항"><button type="button" data-origin="SEL" aria-pressed="true">서울</button><button type="button" data-origin="PUS" aria-pressed="false">부산</button><button type="button" data-origin="CJJ" aria-pressed="false">청주</button><button type="button" data-origin="TAE" aria-pressed="false">대구</button></div>
+  <div class="city-list" data-origin="SEL">
+    <a class="city" href="city-17201.html?ct=test-art" data-track="web.test_city_open" data-city="17201" data-type="art"><span class="num">1</span><div>
+      <h3>가나자와</h3><p>21세기 미술관 수영장 작품은 물 아래에 사람이 서 있는 것처럼 보이고, 아래로 들어가려면 따로 예약해요. 2027년 5월 6일부터 2028년 3월까지는 공사로 문을 닫아요.</p><p class="route">서울에서 고마쓰 직항 · 내려서 40분</p></div></a>
+    <a class="city" href="city-02201.html?ct=test-art" data-track="web.test_city_open" data-city="02201" data-type="art"><span class="num">2</span><div>
+      <h3>아오모리·히로사키</h3><p>아오모리 현립미술관에 나라 요시토모의 8.5m 흰 개 아오모리견이 서 있어요. 가까이 가는 바깥 통로는 겨울에 닫아요.</p><p class="route">서울에서 아오모리 직항 · 내려서 35분</p></div></a>
+    <a class="city" href="city-01203.html?ct=test-art" data-track="web.test_city_open" data-city="01203" data-type="art"><span class="num">3</span><div>
+      <h3>오타루</h3><p>영화 『러브레터』를 찍은 동네예요.</p><p class="route">서울에서 삿포로 직항 · 내려서 1시간 15분</p></div></a>
+  </div>
+  <div class="city-list" data-origin="PUS" hidden>
+    <a class="city" href="city-01203.html?ct=test-art" data-track="web.test_city_open" data-city="01203" data-type="art"><span class="num">1</span><div>
+      <h3>오타루</h3><p>영화 『러브레터』를 찍은 동네예요.</p><p class="route">부산에서 삿포로 직항 · 내려서 1시간 15분</p></div></a>
+    <a class="city" href="city-17201.html?ct=test-art" data-track="web.test_city_open" data-city="17201" data-type="art"><span class="num">2</span><div>
+      <h3>가나자와</h3><p>21세기 미술관 수영장 작품은 물 아래에 사람이 서 있는 것처럼 보이고, 아래로 들어가려면 따로 예약해요. 2027년 5월 6일부터 2028년 3월까지는 공사로 문을 닫아요.</p><p class="route">부산 직항 없음, 인천에서 고마쓰 직항 · 내려서 40분</p></div></a>
+    <a class="city" href="city-02201.html?ct=test-art" data-track="web.test_city_open" data-city="02201" data-type="art"><span class="num">3</span><div>
+      <h3>아오모리·히로사키</h3><p>아오모리 현립미술관에 나라 요시토모의 8.5m 흰 개 아오모리견이 서 있어요. 가까이 가는 바깥 통로는 겨울에 닫아요.</p><p class="route">부산 직항 없음, 인천에서 아오모리 직항 · 내려서 35분</p></div></a>
+  </div>
+  <div class="city-list" data-origin="CJJ" hidden>
+    <a class="city" href="city-01203.html?ct=test-art" data-track="web.test_city_open" data-city="01203" data-type="art"><span class="num">1</span><div>
+      <h3>오타루</h3><p>영화 『러브레터』를 찍은 동네예요.</p><p class="route">청주에서 삿포로 직항 · 내려서 1시간 15분</p></div></a>
+    <a class="city" href="city-17201.html?ct=test-art" data-track="web.test_city_open" data-city="17201" data-type="art"><span class="num">2</span><div>
+      <h3>가나자와</h3><p>21세기 미술관 수영장 작품은 물 아래에 사람이 서 있는 것처럼 보이고, 아래로 들어가려면 따로 예약해요. 2027년 5월 6일부터 2028년 3월까지는 공사로 문을 닫아요.</p><p class="route">청주 직항 없음, 인천에서 고마쓰 직항 · 내려서 40분</p></div></a>
+    <a class="city" href="city-02201.html?ct=test-art" data-track="web.test_city_open" data-city="02201" data-type="art"><span class="num">3</span><div>
+      <h3>아오모리·히로사키</h3><p>아오모리 현립미술관에 나라 요시토모의 8.5m 흰 개 아오모리견이 서 있어요. 가까이 가는 바깥 통로는 겨울에 닫아요.</p><p class="route">청주 직항 없음, 인천에서 아오모리 직항 · 내려서 35분</p></div></a>
+  </div>
+  <div class="city-list" data-origin="TAE" hidden>
+    <a class="city" href="city-01203.html?ct=test-art" data-track="web.test_city_open" data-city="01203" data-type="art"><span class="num">1</span><div>
+      <h3>오타루</h3><p>영화 『러브레터』를 찍은 동네예요.</p><p class="route">대구에서 삿포로 직항 · 내려서 1시간 15분</p></div></a>
+    <a class="city" href="city-17201.html?ct=test-art" data-track="web.test_city_open" data-city="17201" data-type="art"><span class="num">2</span><div>
+      <h3>가나자와</h3><p>21세기 미술관 수영장 작품은 물 아래에 사람이 서 있는 것처럼 보이고, 아래로 들어가려면 따로 예약해요. 2027년 5월 6일부터 2028년 3월까지는 공사로 문을 닫아요.</p><p class="route">대구 직항 없음, 인천에서 고마쓰 직항 · 내려서 40분</p></div></a>
+    <a class="city" href="city-02201.html?ct=test-art" data-track="web.test_city_open" data-city="02201" data-type="art"><span class="num">3</span><div>
+      <h3>아오모리·히로사키</h3><p>아오모리 현립미술관에 나라 요시토모의 8.5m 흰 개 아오모리견이 서 있어요. 가까이 가는 바깥 통로는 겨울에 닫아요.</p><p class="route">대구 직항 없음, 인천에서 아오모리 직항 · 내려서 35분</p></div></a>
+  </div>
+</section>
+<section class="cta" id="get">
+  <h2>세 곳을 앱에 담아 두세요</h2>
+  <p>가는 길과 볼거리는 스탄푸 앱에서 이어서 봐요. '가고 싶어요'를 눌러 두면 다음 여행 일정 짤 때 바로 꺼내요.</p>
+  <div class="badges"><a class="store not-android" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=test-art&amp;mt=8" data-track="web.store_open" data-store="app_store"><img src="assets/app-store-badge-ko.svg" width="130" height="40" alt="App Store에서 다운로드"></a><a class="store play not-ios" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dtest-art%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play"><img src="assets/google-play-badge-ko.png" width="646" height="250" alt="Google Play에서 다운로드"></a></div>
+  <div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div>
+</section>
+<p class="again"><a href="type-test.html" id="again">테스트 다시 하기</a></p>
+<section class="credits" aria-labelledby="credits">
+  <h2 id="credits">사진 출처</h2>
+  <ul>
+    <li>눈 쌓인 둑 사이 오타루 운하에 촛불이 뜬 저녁: SteFou!, <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/41614647@N04/6081153345" rel="nofollow">원본</a></li>
+  </ul>
+</section>
+<div class="sticky" data-mode="visitor"><div class="wrap">
+  <button class="primary mine" id="share" type="button">친구에게 보내기</button>
+  <button class="ghost mine" id="save" type="button">이미지 저장</button>
+  <a class="primary visitor" id="try" href="type-test.html?from=art">나도 테스트 해 보기</a>
+</div></div>
+</main>
+<footer><div class="wrap"><nav aria-label="안내 페이지"><a href="./">스탄푸 소개</a><a href="support.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+const params = new URLSearchParams(location.search);
+const CAMPAIGN = /^[a-z0-9-]{1,40}$/.test(params.get('ct') || '') ? params.get('ct') : null;
+function withCampaign(href) { return CAMPAIGN == null ? href : href + (href.includes('?') ? '&' : '?') + 'ct=' + CAMPAIGN; }
+function track(name, properties) {
+  if (window.posthog == null || typeof window.posthog.capture !== 'function') return;
+  window.posthog.capture(name, properties, { transport: 'sendBeacon', send_instantly: true });
+}
+function toast(text) {
+  const box = document.querySelector('.toast');
+  box.textContent = text;
+  box.classList.add('on');
+  setTimeout(function () { box.classList.remove('on'); }, 2000);
+}
+const TYPE = 'art';
+const NAME = "미술관·성지순례파";
+const ORIGIN_NAMES = {"SEL":"서울","PUS":"부산","CJJ":"청주","TAE":"대구"};
+const KIND = "미술관·영화 속 장소";
+const SHARE_URL = 'https://sutanpu.app/type-art.html?from=share';
+const STORY = 'assets/type/art-story.jpg';
+const isMine = params.get('r') === '1';
+const sticky = document.querySelector('.sticky');
+sticky.dataset.mode = isMine ? 'mine' : 'visitor';
+if (isMine) document.getElementById('who').textContent = '나는';
+// 아직 안 푼 사람에게는 '다시 하기'가 맞지 않는다. 아래 막대의 '나도 테스트 해 보기'가 같은 곳으로 간다
+if (!isMine) document.querySelector('.again').hidden = true;
+if (params.get('from') === 'share') document.getElementById('friend').style.display = 'block';
+['friend', 'try', 'again'].forEach(function (id) {
+  const link = document.getElementById(id);
+  link.href = withCampaign(link.getAttribute('href'));
+});
+document.querySelectorAll('.city').forEach(function (link) {
+  if (CAMPAIGN != null) link.href = link.getAttribute('href').replace(/ct=[a-z0-9-]+/, 'ct=' + CAMPAIGN);
+});
+function showOrigin(origin) {
+  document.getElementById('cities').innerHTML = ORIGIN_NAMES[origin] + '에서 가기 좋은<br>' + KIND + ' 소도시 3곳';
+  document.querySelectorAll('.origins button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.origin === origin)); });
+  document.querySelectorAll('.city-list').forEach(function (list) { list.hidden = list.dataset.origin !== origin; });
+}
+const startOrigin = params.get('o');
+if (ORIGIN_NAMES[startOrigin] != null) showOrigin(startOrigin);
+document.querySelectorAll('.origins button').forEach(function (button) {
+  button.addEventListener('click', function () {
+    showOrigin(button.dataset.origin);
+    track('web.test_origin', { type: TYPE, origin: button.dataset.origin });
+  });
+});
+document.getElementById('share').addEventListener('click', async function () {
+  const text = '나는 ' + NAME + '. 일본 여행 유형 테스트 해 보세요.';
+  if (navigator.share != null) {
+    try {
+      await navigator.share({ title: NAME, text: text, url: SHARE_URL });
+      track('web.test_share', { type: TYPE, method: 'share' });
+    } catch (error) {
+      if (error.name !== 'AbortError') toast('보내지 못했어요. 다시 눌러 주세요.');
+    }
+    return;
+  }
+  await navigator.clipboard.writeText(text + ' ' + SHARE_URL);
+  toast('링크를 복사했어요');
+  track('web.test_share', { type: TYPE, method: 'copy' });
+});
+document.getElementById('save').addEventListener('click', async function () {
+  const blob = await (await fetch(STORY)).blob();
+  const file = new File([blob], 'sutanpu-' + TYPE + '.jpg', { type: 'image/jpeg' });
+  if (navigator.canShare != null && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      track('web.test_share', { type: TYPE, method: 'image_share' });
+    } catch (error) {
+      if (error.name !== 'AbortError') toast('저장하지 못했어요. 다시 눌러 주세요.');
+    }
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = file.name;
+  link.click();
+  URL.revokeObjectURL(link.href);
+  track('web.test_share', { type: TYPE, method: 'image_save' });
+});
+</script>
+<script src="assets/store-ct.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>
