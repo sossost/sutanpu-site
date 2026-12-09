@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나는 온천 순례파 | 일본 여행 유형 테스트</title>
-<meta name="description" content="일정은 탕 시간에 맞춰 짜요. 저녁 전에 한 번, 자기 전에 한 번, 아침에 또 한 번. 나는 어떤 일본 여행자인지 질문 8개로 알아봐요.">
+<meta name="description" content="일정은 탕 시간에 맞춰 짜요. 저녁 전에 한 번, 자기 전에 한 번, 아침에 또 한 번. 나는 어떤 일본 여행자인지 질문 7개로 알아봐요.">
 <link rel="canonical" href="https://sutanpu.app/type-onsen.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스탄푸">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://sutanpu.app/type-onsen.html">
 <meta property="og:title" content="나는 온천 순례파 | 일본 여행 유형 테스트">
-<meta property="og:description" content="일정은 탕 시간에 맞춰 짜요. 저녁 전에 한 번, 자기 전에 한 번, 아침에 또 한 번. 나는 어떤 일본 여행자인지 질문 8개로 알아봐요.">
+<meta property="og:description" content="일정은 탕 시간에 맞춰 짜요. 저녁 전에 한 번, 자기 전에 한 번, 아침에 또 한 번. 나는 어떤 일본 여행자인지 질문 7개로 알아봐요.">
 <meta property="og:image" content="https://sutanpu.app/assets/type/onsen-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!-- tools/gen-type-test.mjs가 만든 파일이다. 손으로 고치지 않고 src/data/typeTest.ts를 고친 뒤 다시 만든다 -->
 <style>
-@font-face{font-family:'Jua';src:url(assets/jua-type.ce851801.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Jua';src:url(assets/jua-type.8b5030b0.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
   --suki-deep:#D81E3F;--suki-soft:#FFF0F2;--ink:#15161A;--ink-soft:#36383D;--muted:#6A6C72;--line:#ECEEF2;--cloud:#F1F3F6;--link:#1F5FB8;--white:#FFFFFF;
   --font-display:'Jua',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -77,15 +77,11 @@ button{font:inherit;cursor:pointer;border:0}
 .plabel{color:var(--muted);width:7.2em;flex:none}
 .block{margin-top:40px}
 .block h2{font-size:23px;line-height:1.35;margin-bottom:6px}
-.origins{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
-.origins button{min-height:40px;padding:0 14px;border-radius:999px;background:var(--cloud);color:var(--ink);font-size:15px;font-weight:600}
-.origins button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 .city-list[hidden]{display:none}
 .city{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .city h3{margin:0;font-size:18px;line-height:1.35}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
-.city .route{margin-top:6px;font-size:13px;color:var(--muted)}
 .cta{margin-top:36px;padding:24px 20px;border-radius:22px;background:var(--cloud)}
 .cta h2{font-size:21px}
 .cta p{margin-top:6px;color:var(--ink-soft);font-size:15px}
@@ -154,39 +150,14 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <div><span class="plabel">싸우기 쉬운</span><span class="seal xs" aria-hidden="true">買</span><a href="type-shopping.html"><b>쇼핑 원정파</b></a></div>
 </section>
 <section class="block" aria-labelledby="cities">
-  <h2 id="cities">서울에서 가기 좋은<br>온천 소도시 3곳</h2>
-  <div class="origins" role="group" aria-label="출발 공항"><button type="button" data-origin="SEL" aria-pressed="true">서울</button><button type="button" data-origin="PUS" aria-pressed="false">부산</button><button type="button" data-origin="CJJ" aria-pressed="false">청주</button><button type="button" data-origin="TAE" aria-pressed="false">대구</button></div>
-  <div class="city-list" data-origin="SEL">
+  <h2 id="cities">온천 순례파에게 맞는<br>일본 소도시 3곳</h2>
+  <div class="city-list">
     <a class="city" href="city-05215.html?ct=test-onsen" data-track="web.test_city_open" data-city="05215" data-type="onsen"><span class="num">1</span><div>
-      <h3>가쿠노다테·뉴토 온천</h3><p>뉴토 온천 쓰루노유는 우윳빛 혼욕 노천탕이에요.</p><p class="route">서울에서 센다이 직항, 12월 17일만 없음 · 내려서 2시간 10분</p></div></a>
+      <h3>가쿠노다테·뉴토 온천</h3><p>뉴토 온천 쓰루노유는 우윳빛 혼욕 노천탕이에요.</p></div></a>
     <a class="city" href="city-41206.html?ct=test-onsen" data-track="web.test_city_open" data-city="41206" data-type="onsen"><span class="num">2</span><div>
-      <h3>다케오·우레시노</h3><p>우레시노 온천물에 두부를 끓이면 녹아서 크림처럼 돼요.</p><p class="route">서울에서 나가사키 직항 · 내려서 1시간 10분</p></div></a>
+      <h3>다케오·우레시노</h3><p>우레시노 온천물에 두부를 끓이면 녹아서 크림처럼 돼요.</p></div></a>
     <a class="city" href="city-20561.html?ct=test-onsen" data-track="web.test_city_open" data-city="20561" data-type="onsen"><span class="num">3</span><div>
-      <h3>지고쿠다니·시부 온천</h3><p>시부 온천 숙박객은 열쇠 하나로 공중탕 아홉 곳을 돌아요.</p><p class="route">서울에서 도쿄 직항 · 내려서 3시간</p></div></a>
-  </div>
-  <div class="city-list" data-origin="PUS" hidden>
-    <a class="city" href="city-41206.html?ct=test-onsen" data-track="web.test_city_open" data-city="41206" data-type="onsen"><span class="num">1</span><div>
-      <h3>다케오·우레시노</h3><p>우레시노 온천물에 두부를 끓이면 녹아서 크림처럼 돼요.</p><p class="route">부산에서 나가사키 직항, 1월 5일⁠~⁠2월 28일 · 내려서 1시간 10분</p></div></a>
-    <a class="city" href="city-20561.html?ct=test-onsen" data-track="web.test_city_open" data-city="20561" data-type="onsen"><span class="num">2</span><div>
-      <h3>지고쿠다니·시부 온천</h3><p>시부 온천 숙박객은 열쇠 하나로 공중탕 아홉 곳을 돌아요.</p><p class="route">부산에서 도쿄 직항 · 내려서 3시간</p></div></a>
-    <a class="city" href="city-38201.html?ct=test-onsen" data-track="web.test_city_open" data-city="38201" data-type="onsen"><span class="num">3</span><div>
-      <h3>마쓰야마</h3><p>1894년에 지은 목조 공중탕 도고 온천 본관에 들어가요.</p><p class="route">부산에서 마쓰야마 직항 · 내려서 15분</p></div></a>
-  </div>
-  <div class="city-list" data-origin="CJJ" hidden>
-    <a class="city" href="city-41206.html?ct=test-onsen" data-track="web.test_city_open" data-city="41206" data-type="onsen"><span class="num">1</span><div>
-      <h3>다케오·우레시노</h3><p>우레시노 온천물에 두부를 끓이면 녹아서 크림처럼 돼요.</p><p class="route">청주에서 후쿠오카 직항 · 내려서 1시간 20분</p></div></a>
-    <a class="city" href="city-20561.html?ct=test-onsen" data-track="web.test_city_open" data-city="20561" data-type="onsen"><span class="num">2</span><div>
-      <h3>지고쿠다니·시부 온천</h3><p>시부 온천 숙박객은 열쇠 하나로 공중탕 아홉 곳을 돌아요.</p><p class="route">청주에서 도쿄 직항 · 내려서 3시간</p></div></a>
-    <a class="city" href="city-38201.html?ct=test-onsen" data-track="web.test_city_open" data-city="38201" data-type="onsen"><span class="num">3</span><div>
-      <h3>마쓰야마</h3><p>1894년에 지은 목조 공중탕 도고 온천 본관에 들어가요.</p><p class="route">청주에서 마쓰야마 직항, 1월 2일부터 · 내려서 15분</p></div></a>
-  </div>
-  <div class="city-list" data-origin="TAE" hidden>
-    <a class="city" href="city-41206.html?ct=test-onsen" data-track="web.test_city_open" data-city="41206" data-type="onsen"><span class="num">1</span><div>
-      <h3>다케오·우레시노</h3><p>우레시노 온천물에 두부를 끓이면 녹아서 크림처럼 돼요.</p><p class="route">대구에서 후쿠오카 직항 · 내려서 1시간 20분</p></div></a>
-    <a class="city" href="city-20561.html?ct=test-onsen" data-track="web.test_city_open" data-city="20561" data-type="onsen"><span class="num">2</span><div>
-      <h3>지고쿠다니·시부 온천</h3><p>시부 온천 숙박객은 열쇠 하나로 공중탕 아홉 곳을 돌아요.</p><p class="route">대구에서 도쿄 직항 · 내려서 3시간</p></div></a>
-    <a class="city" href="city-14382.html?ct=test-onsen" data-track="web.test_city_open" data-city="14382" data-type="onsen"><span class="num">3</span><div>
-      <h3>하코네</h3><p>골짜기마다 온천이 솟아 유모토·고라 같은 온천 마을이 이어져요.</p><p class="route">대구에서 도쿄 직항 · 내려서 2시간 20분</p></div></a>
+      <h3>지고쿠다니·시부 온천</h3><p>시부 온천 숙박객은 열쇠 하나로 공중탕 아홉 곳을 돌아요.</p></div></a>
   </div>
 </section>
 <section class="cta" id="get">
@@ -236,8 +207,6 @@ function toast(text) {
 }
 const TYPE = 'onsen';
 const NAME = "온천 순례파";
-const ORIGIN_NAMES = {"SEL":"서울","PUS":"부산","CJJ":"청주","TAE":"대구"};
-const KIND = "온천";
 const SHARE_URL = 'https://sutanpu.app/type-onsen.html?from=share';
 const STORY = 'assets/type/onsen-story.jpg';
 const isMine = params.get('r') === '1';
@@ -253,19 +222,6 @@ if (params.get('from') === 'share') document.getElementById('friend').style.disp
 });
 document.querySelectorAll('.city').forEach(function (link) {
   if (CAMPAIGN != null) link.href = link.getAttribute('href').replace(/ct=[a-z0-9-]+/, 'ct=' + CAMPAIGN);
-});
-function showOrigin(origin) {
-  document.getElementById('cities').innerHTML = ORIGIN_NAMES[origin] + '에서 가기 좋은<br>' + KIND + ' 소도시 3곳';
-  document.querySelectorAll('.origins button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.origin === origin)); });
-  document.querySelectorAll('.city-list').forEach(function (list) { list.hidden = list.dataset.origin !== origin; });
-}
-const startOrigin = params.get('o');
-if (ORIGIN_NAMES[startOrigin] != null) showOrigin(startOrigin);
-document.querySelectorAll('.origins button').forEach(function (button) {
-  button.addEventListener('click', function () {
-    showOrigin(button.dataset.origin);
-    track('web.test_origin', { type: TYPE, origin: button.dataset.origin });
-  });
 });
 // 공유 창 → 클립보드 → 주소를 띄워 직접 복사. 카카오톡 같은 앱 안 브라우저는 앞의 둘이 다 막히기도 한다
 async function shareBySheet(text) {
