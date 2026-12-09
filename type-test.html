@@ -109,6 +109,12 @@ button{font:inherit;cursor:pointer;border:0}
 .link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
 .link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
 .link-box .ghost{width:100%;margin-top:10px}
+.image-box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82)}
+.image-box[hidden]{display:none}
+.image-box p{margin:0;color:var(--white);font-size:15px;text-align:center}
+.image-box img{max-width:100%;max-height:70vh;border-radius:12px}
+.image-box .actions{display:flex;gap:8px}
+.image-box a,.image-box button{padding:12px 18px;border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;text-decoration:none}
 footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
@@ -225,9 +231,10 @@ document.getElementById('begin').addEventListener('click', function () {
   history.pushState({ step: 0 }, '');
   showStep(0);
 });
-// 브라우저 뒤로가기: 앞 질문으로, 첫 질문에서는 시작 화면으로
+// 브라우저 뒤로가기: 앞 질문으로, 첫 질문에서는 시작 화면으로.
+// 결과에서 돌아와 페이지가 새로 열리면 답이 비어 있다. 그때는 아직 답 없는 첫 질문부터 다시 묻는다(빈 답으로 결과를 내지 않게)
 window.addEventListener('popstate', function (event) {
-  const step = event.state == null ? null : event.state.step;
+  const step = event.state == null ? null : Math.min(event.state.step, answers.length);
   document.getElementById('start').hidden = step != null;
   quiz.hidden = step == null;
   if (step != null) showStep(step);

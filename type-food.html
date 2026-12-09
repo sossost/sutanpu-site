@@ -109,6 +109,12 @@ button{font:inherit;cursor:pointer;border:0}
 .link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
 .link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
 .link-box .ghost{width:100%;margin-top:10px}
+.image-box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82)}
+.image-box[hidden]{display:none}
+.image-box p{margin:0;color:var(--white);font-size:15px;text-align:center}
+.image-box img{max-width:100%;max-height:70vh;border-radius:12px}
+.image-box .actions{display:flex;gap:8px}
+.image-box a,.image-box button{padding:12px 18px;border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;text-decoration:none}
 footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
@@ -170,7 +176,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <a class="city" href="city-15100.html?ct=test-food" data-track="web.test_city_open" data-city="15100" data-type="food"><span class="num">1</span><div>
       <h3>니가타</h3><p>고시히카리 쌀과 동해 생선으로 만든 초밥을 먹어요.</p><p class="route">청주 직항 없음, 인천에서 니가타 직항 · 내려서 25분</p></div></a>
     <a class="city" href="city-39201.html?ct=test-food" data-track="web.test_city_open" data-city="39201" data-type="food"><span class="num">2</span><div>
-      <h3>고치</h3><p>히로메 시장에서 짚불에 바로 구운 가쓰오 다타키를 먹어요.</p><p class="route">청주에서 마쓰야마 직항 · 내려서 3시간 5분</p></div></a>
+      <h3>고치</h3><p>히로메 시장에서 짚불에 바로 구운 가쓰오 다타키를 먹어요.</p><p class="route">청주에서 마쓰야마 직항, 1월 2일부터 · 내려서 3시간 5분</p></div></a>
     <a class="city" href="city-01203.html?ct=test-food" data-track="web.test_city_open" data-city="01203" data-type="food"><span class="num">3</span><div>
       <h3>오타루</h3><p>초밥 거리에서 홋카이도 해산물 초밥을 먹어요.</p><p class="route">청주에서 삿포로 직항 · 내려서 1시간 15분</p></div></a>
   </div>
@@ -201,6 +207,11 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <textarea id="link-text" readonly aria-label="보낼 글"></textarea>
   <button class="ghost" id="link-close" type="button">닫기</button>
 </div></div>
+<div class="image-box" id="image-box" role="dialog" aria-label="결과 이미지 저장" hidden>
+  <p>이미지를 길게 눌러 저장해 주세요.</p>
+  <img id="image-view" alt="나는 현지 맛집 먹방파 결과 이미지">
+  <div class="actions"><a id="image-download" download="sutanpu-food.jpg">파일로 받기</a><button id="image-close" type="button">닫기</button></div>
+</div>
 <div class="sticky" data-mode="visitor"><div class="wrap">
   <button class="primary mine" id="share" type="button">친구에게 보내기</button>
   <button class="ghost mine" id="save" type="button">이미지 저장</button>
@@ -289,6 +300,7 @@ function showLinkBox(message) {
 }
 document.getElementById('link-close').addEventListener('click', function () {
   document.getElementById('link-box').hidden = true;
+  document.getElementById('share').focus();
 });
 document.getElementById('share').addEventListener('click', async function () {
   const text = '나는 ' + NAME + '. 일본 여행 유형 테스트 해 보세요.';
@@ -306,24 +318,40 @@ document.getElementById('share').addEventListener('click', async function () {
   }
   showLinkBox(message);
 });
+// 이미지 저장: 파일 공유 창 → 안 되면 이미지를 띄워 길게 눌러 저장. 앱 안 브라우저는 내려받기(download)를 무시하는 곳이 많다
+async function storyFile() {
+  try {
+    const response = await fetch(STORY);
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    return new File([blob], 'sutanpu-' + TYPE + '.jpg', { type: 'image/jpeg' });
+  } catch (error) {
+    return null;
+  }
+}
+function showImageBox() {
+  document.getElementById('image-view').src = STORY;
+  document.getElementById('image-download').href = STORY;
+  document.getElementById('image-box').hidden = false;
+  document.getElementById('image-close').focus();
+  track('web.test_share', { type: TYPE, method: 'image_box' });
+}
+document.getElementById('image-close').addEventListener('click', function () {
+  document.getElementById('image-box').hidden = true;
+  document.getElementById('save').focus();
+});
 document.getElementById('save').addEventListener('click', async function () {
-  const blob = await (await fetch(STORY)).blob();
-  const file = new File([blob], 'sutanpu-' + TYPE + '.jpg', { type: 'image/jpeg' });
-  if (navigator.canShare != null && navigator.canShare({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      track('web.test_share', { type: TYPE, method: 'image_share' });
-    } catch (error) {
-      if (error.name !== 'AbortError') toast('저장하지 못했어요. 다시 눌러 주세요.');
-    }
+  const file = await storyFile();
+  if (file == null || navigator.canShare == null || !navigator.canShare({ files: [file] })) {
+    showImageBox();
     return;
   }
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = file.name;
-  link.click();
-  URL.revokeObjectURL(link.href);
-  track('web.test_share', { type: TYPE, method: 'image_save' });
+  try {
+    await navigator.share({ files: [file] });
+    track('web.test_share', { type: TYPE, method: 'image_share' });
+  } catch (error) {
+    if (error.name !== 'AbortError') showImageBox();
+  }
 });
 </script>
 <script src="assets/store-ct.js" defer></script>
