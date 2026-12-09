@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer;border:0}
 .marks{display:flex;gap:6px;margin-top:28px;flex-wrap:wrap}
 .lead{margin-top:28px;color:var(--ink-soft)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}
-.strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.strip img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#FBF6EE}
 .caption{margin-top:6px;font-size:13px;color:var(--muted)}
 .q{padding-top:28px}
 .progress{height:6px;border-radius:3px;background:var(--cloud);overflow:hidden}
@@ -92,9 +92,6 @@ button{font:inherit;cursor:pointer;border:0}
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}
-.credits{margin-top:48px;font-size:13px;color:var(--muted)}
-.credits h2{font-size:16px}
-.credits ul{margin:4px 0 0;padding-left:18px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--white) 30%)}
 .sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
 .sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
@@ -136,15 +133,15 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 <body>
 <header class="top wrap"><a class="brand" href="./"><img src="assets/icon-192.png" width="192" height="192" alt=""><span>스탄푸</span></a></header>
 <main class="wrap">
-<a class="band" id="friend" href="type-test.html?from=art">친구는 <b>미술관·성지순례파</b>가 나왔어요. 내 유형도 알아볼까요?</a>
+<a class="band" id="friend" href="type-test.html?from=art">친구는 <b>미술관·성지순례파</b>가 나왔어요. 나도 하고 궁합 볼까요?</a>
 <section class="card">
   <span class="seal lg" aria-hidden="true">美</span>
   <p class="eyebrow" id="who">일본 여행 유형</p>
   <h1 class="tname">미술관·성지순례파</h1>
   <p class="desc">좋아하는 작품이 있는 곳이면 멀어도 가요.<br>비 오는 날이 오히려 반가워요.</p>
-  <img class="cardphoto" src="https://sutanpu-photos.sossost.workers.dev/eeeff7d13e33b1a1c847.webp" width="1600" height="1200" alt="눈 쌓인 둑 사이 오타루 운하에 촛불이 뜬 저녁">
-  <p class="caption">오타루 운하</p>
+  <img class="cardphoto" src="assets/type/art-art.jpg" width="1200" height="800" alt="미술관 전시실과 빨간 물방울무늬 조형물을 그린 그림">
 </section>
+<p class="band match" id="match"></p>
 <section class="pair" aria-label="다른 유형과 궁합">
   <div><span class="plabel">같이 가면 좋은</span><span class="seal xs" aria-hidden="true">町</span><a href="type-town.html"><b>옛 골목 산책파</b></a></div>
   <div><span class="plabel">싸우기 쉬운</span><span class="seal xs" aria-hidden="true">名</span><a href="type-landmark.html"><b>명소 도장깨기파</b></a></div>
@@ -167,12 +164,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div>
 </section>
 <p class="again"><a href="type-test.html" id="again">테스트 다시 하기</a></p>
-<section class="credits" aria-labelledby="credits">
-  <h2 id="credits">사진 출처</h2>
-  <ul>
-    <li>눈 쌓인 둑 사이 오타루 운하에 촛불이 뜬 저녁: SteFou!, <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/41614647@N04/6081153345" rel="nofollow">원본</a></li>
-  </ul>
-</section>
 <div class="link-box" id="link-box" hidden><div class="wrap">
   <p>아래 글을 길게 눌러 복사한 뒤 보내 주세요.</p>
   <textarea id="link-text" readonly aria-label="보낼 글"></textarea>
@@ -184,9 +175,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <div class="actions"><a id="image-download" download="sutanpu-art.jpg">파일로 받기</a><button id="image-close" type="button">닫기</button></div>
 </div>
 <div class="sticky" data-mode="visitor"><div class="wrap">
-  <button class="primary mine" id="share" type="button">친구에게 보내기</button>
+  <button class="primary mine" id="share" type="button">친구랑 궁합 보기</button>
   <button class="ghost mine" id="save" type="button">이미지 저장</button>
-  <a class="primary visitor" id="try" href="type-test.html?from=art">나도 테스트 해 보기</a>
+  <a class="primary visitor" id="try" href="type-test.html?from=art">나도 하고 궁합 보기</a>
 </div></div>
 </main>
 <footer><div class="wrap"><nav aria-label="안내 페이지"><a href="./">스탄푸 소개</a><a href="support.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav></div></footer>
@@ -210,6 +201,14 @@ const NAME = "미술관·성지순례파";
 const SHARE_URL = 'https://sutanpu.app/type-art.html?from=share';
 const STORY = 'assets/type/art-story.jpg';
 const isMine = params.get('r') === '1';
+// 친구 공유로 와서 테스트를 마친 사람: 보낸 친구 유형과의 사이
+const MATCHES = {"landmark":"보낸 친구 <b>명소 도장깨기파</b>와는 싸우기 쉬운 사이예요. 일정은 미리 나눠 두세요.","shopping":"보낸 친구 <b>쇼핑 원정파</b>와는 무난한 사이예요.","food":"보낸 친구 <b>현지 맛집 먹방파</b>와는 무난한 사이예요.","onsen":"보낸 친구 <b>온천 순례파</b>와는 무난한 사이예요.","scenery":"보낸 친구 <b>바다·산 풍경파</b>와는 무난한 사이예요.","town":"보낸 친구 <b>옛 골목 산책파</b>와는 같이 가면 좋은 사이예요.","art":"보낸 친구도 <b>미술관·성지순례파</b>예요. 같이 가면 일정 짤 때 싸울 일이 없어요."};
+const withFriend = params.get('with');
+if (isMine && MATCHES[withFriend] != null) {
+  const match = document.getElementById('match');
+  match.innerHTML = MATCHES[withFriend];
+  match.style.display = 'block';
+}
 const sticky = document.querySelector('.sticky');
 sticky.dataset.mode = isMine ? 'mine' : 'visitor';
 if (isMine) document.getElementById('who').textContent = '나는';
@@ -260,7 +259,7 @@ document.getElementById('link-close').addEventListener('click', function () {
 });
 document.getElementById('share').addEventListener('click', async function () {
   // 보내는 사람이 친구에게 하는 말이라 반말이다(화면 문구는 해요체). 받은 친구가 답장하고 싶게 묻는 말로 끝낸다
-  const text = '나 일본 여행 유형 테스트에서 ' + NAME + ' 나왔어. 너는 뭐 나와?';
+  const text = '나 일본 여행 유형 테스트에서 ' + NAME + ' 나왔어. 너는 뭐 나와? 하고 나면 우리 궁합도 나와.';
   const sheet = await shareBySheet(text);
   if (sheet === 'done') {
     track('web.test_share', { type: TYPE, method: 'share' });

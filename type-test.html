@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer;border:0}
 .marks{display:flex;gap:6px;margin-top:28px;flex-wrap:wrap}
 .lead{margin-top:28px;color:var(--ink-soft)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}
-.strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.strip img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#FBF6EE}
 .caption{margin-top:6px;font-size:13px;color:var(--muted)}
 .q{padding-top:28px}
 .progress{height:6px;border-radius:3px;background:var(--cloud);overflow:hidden}
@@ -92,9 +92,6 @@ button{font:inherit;cursor:pointer;border:0}
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}
-.credits{margin-top:48px;font-size:13px;color:var(--muted)}
-.credits h2{font-size:16px}
-.credits ul{margin:4px 0 0;padding-left:18px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--white) 30%)}
 .sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
 .sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
@@ -144,8 +141,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <p class="lead">질문 7개, 1분이면 끝나요.<br>끝나면 나한테 맞는 일본 소도시 3곳도 알려 드려요.</p>
   <button class="primary big" id="begin" type="button">테스트 시작하기</button>
   <p class="note">로그인 없이 바로 해요.</p>
-  <div class="strip"><img src="https://sutanpu-photos.sossost.workers.dev/b3c07d71f3202da095f1.webp" width="1280" height="960" alt="겐로쿠엔 고토지 석등"><img src="https://sutanpu-photos.sossost.workers.dev/9f179bbbcd56b5baafc5.webp" width="1280" height="853" alt="가쿠노다테 무가 저택 거리의 단풍"><img src="https://sutanpu-photos.sossost.workers.dev/49ddc214f5a093ca4f48.webp" width="1280" height="960" alt="시나노강 반다이바시"></div>
-  <p class="caption">결과에 나오는 도시 예: 가나자와 · 가쿠노다테·뉴토 온천 · 니가타</p>
+  <div class="strip"><img src="assets/type/onsen-art.jpg" width="1200" height="800" alt="눈 덮인 노천탕과 개어 둔 수건을 그린 그림"><img src="assets/type/shopping-art.jpg" width="1200" height="800" alt="쇼핑백과 화장품으로 가득 찬 캐리어를 그린 그림"><img src="assets/type/art-art.jpg" width="1200" height="800" alt="미술관 전시실과 빨간 물방울무늬 조형물을 그린 그림"></div>
+  <p class="caption">온천 순례파 · 쇼핑 원정파 · 미술관·성지순례파 그리고 네 가지 더</p>
 </section>
 <section class="q" id="quiz" hidden>
   <div class="progress"><span></span></div>
@@ -180,7 +177,7 @@ const quiz = document.getElementById('quiz');
 const friend = params.get('from');
 if (TYPES.includes(friend)) {
   const band = document.getElementById('friend');
-  band.innerHTML = '친구는 <b>' + TYPE_NAMES[friend] + '</b>가 나왔어요. 내 유형도 알아볼까요?';
+  band.innerHTML = '친구는 <b>' + TYPE_NAMES[friend] + '</b>가 나왔어요. 나도 하고 궁합 볼까요?';
   band.href = withCampaign('type-' + friend + '.html');
   band.style.display = 'block';
 }
@@ -216,7 +213,9 @@ function answer(step, index) {
   }
   const type = resultType();
   track('web.test_result', { type: type });
-  location.href = withCampaign('type-' + type + '.html?r=1');
+  // 공유받아 온 사람이면 결과에서 보낸 친구와의 궁합을 보여 준다
+  const withFriend = TYPES.includes(friend) ? '&with=' + friend : '';
+  location.href = withCampaign('type-' + type + '.html?r=1' + withFriend);
 }
 document.getElementById('begin').addEventListener('click', function () {
   track('web.test_start', { from: TYPES.includes(friend) ? friend : null });
