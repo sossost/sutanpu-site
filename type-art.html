@@ -105,6 +105,10 @@ button{font:inherit;cursor:pointer;border:0}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.link-box{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:20px 0 calc(20px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
+.link-box .ghost{width:100%;margin-top:10px}
 footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
@@ -192,6 +196,11 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <li>눈 쌓인 둑 사이 오타루 운하에 촛불이 뜬 저녁: SteFou!, <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow">CC BY 2.0</a>, <a href="https://www.flickr.com/photos/41614647@N04/6081153345" rel="nofollow">원본</a></li>
   </ul>
 </section>
+<div class="link-box" id="link-box" hidden><div class="wrap">
+  <p>아래 글을 길게 눌러 복사한 뒤 보내 주세요.</p>
+  <textarea id="link-text" readonly aria-label="보낼 글"></textarea>
+  <button class="ghost" id="link-close" type="button">닫기</button>
+</div></div>
 <div class="sticky" data-mode="visitor"><div class="wrap">
   <button class="primary mine" id="share" type="button">친구에게 보내기</button>
   <button class="ghost mine" id="save" type="button">이미지 저장</button>
@@ -247,20 +256,55 @@ document.querySelectorAll('.origins button').forEach(function (button) {
     track('web.test_origin', { type: TYPE, origin: button.dataset.origin });
   });
 });
+// 공유 창 → 클립보드 → 주소를 띄워 직접 복사. 카카오톡 같은 앱 안 브라우저는 앞의 둘이 다 막히기도 한다
+async function shareBySheet(text) {
+  if (navigator.share == null) return 'unavailable';
+  try {
+    await navigator.share({ title: NAME, text: text, url: SHARE_URL });
+    return 'done';
+  } catch (error) {
+    return error.name === 'AbortError' ? 'cancelled' : 'unavailable';
+  }
+}
+async function copyToClipboard(message) {
+  if (navigator.clipboard == null || typeof navigator.clipboard.writeText !== 'function') return false;
+  try {
+    await navigator.clipboard.writeText(message);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+function showLinkBox(message) {
+  const box = document.getElementById('link-box');
+  const field = document.getElementById('link-text');
+  field.value = message;
+  box.hidden = false;
+  field.focus();
+  field.select();
+  // 옛 방식 복사: 클립보드 API가 막힌 브라우저에서도 되는 곳이 있다
+  const isCopied = document.execCommand != null && document.execCommand('copy');
+  if (isCopied) toast('링크를 복사했어요');
+  track('web.test_share', { type: TYPE, method: isCopied ? 'copy' : 'link_box' });
+}
+document.getElementById('link-close').addEventListener('click', function () {
+  document.getElementById('link-box').hidden = true;
+});
 document.getElementById('share').addEventListener('click', async function () {
   const text = '나는 ' + NAME + '. 일본 여행 유형 테스트 해 보세요.';
-  if (navigator.share != null) {
-    try {
-      await navigator.share({ title: NAME, text: text, url: SHARE_URL });
-      track('web.test_share', { type: TYPE, method: 'share' });
-    } catch (error) {
-      if (error.name !== 'AbortError') toast('보내지 못했어요. 다시 눌러 주세요.');
-    }
+  const sheet = await shareBySheet(text);
+  if (sheet === 'done') {
+    track('web.test_share', { type: TYPE, method: 'share' });
     return;
   }
-  await navigator.clipboard.writeText(text + ' ' + SHARE_URL);
-  toast('링크를 복사했어요');
-  track('web.test_share', { type: TYPE, method: 'copy' });
+  if (sheet === 'cancelled') return;
+  const message = text + ' ' + SHARE_URL;
+  if (await copyToClipboard(message)) {
+    toast('링크를 복사했어요');
+    track('web.test_share', { type: TYPE, method: 'copy' });
+    return;
+  }
+  showLinkBox(message);
 });
 document.getElementById('save').addEventListener('click', async function () {
   const blob = await (await fetch(STORY)).blob();

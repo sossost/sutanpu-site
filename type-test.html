@@ -105,6 +105,10 @@ button{font:inherit;cursor:pointer;border:0}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.link-box{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:20px 0 calc(20px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
+.link-box .ghost{width:100%;margin-top:10px}
 footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
