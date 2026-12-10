@@ -49,8 +49,6 @@ button{font:inherit;cursor:pointer;border:0}
 .seal.sm{width:40px;height:40px;font-size:19px}
 .seal.lg{width:84px;height:84px;font-size:44px;border-width:3.5px}
 .seal.xs{width:26px;height:26px;font-size:13px;border-width:1.5px;margin-right:6px;transform:rotate(-6deg)}
-.band{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--suki-soft);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
-.band b{color:var(--suki-deep)}
 .start{padding-top:16px}
 .start h1{font-size:38px;line-height:1.25;margin-top:10px}
 .lead{margin-top:28px;color:var(--ink-soft);text-wrap:balance}
@@ -92,7 +90,6 @@ button{font:inherit;cursor:pointer;border:0}
 .tname{font-size:30px;margin-top:0}
 .desc{margin-top:6px;font-size:15px;line-height:1.5}
 .cardphoto{margin-top:10px;aspect-ratio:auto;height:clamp(96px,calc(100vh - 515px),200px)}
-.band.match{margin-top:10px;padding:10px 14px}
 .block{margin-top:20px}
 }
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
@@ -102,11 +99,11 @@ button{font:inherit;cursor:pointer;border:0}
 .sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
 .sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;z-index:40;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .link-box{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:20px 0 calc(20px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
 .link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
-.link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
+.link-box textarea{width:100%;box-sizing:border-box;height:96px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
 .link-box .ghost{width:100%;margin-top:10px}
 .image-box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82)}
 .image-box[hidden]{display:none}
@@ -143,7 +140,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <img class="cover" src="assets/type/cover.jpg" width="1200" height="800" alt="여러 갈래 여행길을 그린 표지 그림">
   <p class="eyebrow">일본 여행 유형 테스트</p>
   <h1>나는 어떤<br>일본 여행자일까?</h1>
-  <a class="band" id="friend" href="#"></a>
   <p class="lead">질문 7개, 1분이면 끝나요.<br>끝나면 나한테 맞는 소도시 3곳도 알려 드려요.</p>
   <button class="primary big" id="begin" type="button">테스트 시작하기</button>
   <p class="note">로그인 없이 바로 해요.</p>
@@ -182,13 +178,7 @@ const LOOKUP_DIGITS = 2;
 const TIE_TITLE = "마지막 하나만 더!<br>이번 여행에서 딱 하나만 한다면?";
 const answers = [];
 const quiz = document.getElementById('quiz');
-const friend = params.get('from');
-if (TYPES.includes(friend)) {
-  const band = document.getElementById('friend');
-  band.innerHTML = '친구는 <b>' + TYPE_NAMES[friend] + '</b>가 나왔어요. 나도 하고 궁합 볼까요?';
-  band.href = withCampaign('type-' + friend + '.html');
-  band.style.display = 'block';
-}
+const sharedType = params.get('from');
 function showStep(step) {
   if (step === QUESTIONS.length) { showTie(); return; }
   const question = QUESTIONS[step];
@@ -229,9 +219,7 @@ function showTie() {
 }
 function finish(type, tiedCount) {
   track('web.test_result', { type: type, tied: tiedCount });
-  // 공유받아 온 사람이면 결과에서 보낸 친구와의 궁합을 보여 준다
-  const withFriend = TYPES.includes(friend) ? '&with=' + friend : '';
-  location.href = withCampaign('type-' + type + '.html?r=1' + withFriend);
+  location.href = withCampaign('type-' + type + '.html?r=1');
 }
 function answer(step, index) {
   answers.length = step;
@@ -248,7 +236,7 @@ function answer(step, index) {
   showTie();
 }
 document.getElementById('begin').addEventListener('click', function () {
-  track('web.test_start', { from: TYPES.includes(friend) ? friend : null });
+  track('web.test_start', { from: TYPES.includes(sharedType) ? sharedType : null });
   document.getElementById('start').hidden = true;
   quiz.hidden = false;
   history.pushState({ step: 0 }, '');

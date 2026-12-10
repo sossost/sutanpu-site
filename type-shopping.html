@@ -49,8 +49,6 @@ button{font:inherit;cursor:pointer;border:0}
 .seal.sm{width:40px;height:40px;font-size:19px}
 .seal.lg{width:84px;height:84px;font-size:44px;border-width:3.5px}
 .seal.xs{width:26px;height:26px;font-size:13px;border-width:1.5px;margin-right:6px;transform:rotate(-6deg)}
-.band{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--suki-soft);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
-.band b{color:var(--suki-deep)}
 .start{padding-top:16px}
 .start h1{font-size:38px;line-height:1.25;margin-top:10px}
 .lead{margin-top:28px;color:var(--ink-soft);text-wrap:balance}
@@ -92,7 +90,6 @@ button{font:inherit;cursor:pointer;border:0}
 .tname{font-size:30px;margin-top:0}
 .desc{margin-top:6px;font-size:15px;line-height:1.5}
 .cardphoto{margin-top:10px;aspect-ratio:auto;height:clamp(96px,calc(100vh - 515px),200px)}
-.band.match{margin-top:10px;padding:10px 14px}
 .block{margin-top:20px}
 }
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
@@ -102,11 +99,11 @@ button{font:inherit;cursor:pointer;border:0}
 .sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
 .sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;z-index:40;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .link-box{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:20px 0 calc(20px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
 .link-box p{margin:0 0 10px;font-size:15px;color:var(--ink)}
-.link-box textarea{width:100%;box-sizing:border-box;height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
+.link-box textarea{width:100%;box-sizing:border-box;height:96px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--cloud);resize:none}
 .link-box .ghost{width:100%;margin-top:10px}
 .image-box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82)}
 .image-box[hidden]{display:none}
@@ -139,7 +136,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 <body>
 <header class="top wrap"><a class="brand" href="./"><img src="assets/icon-192.png" width="192" height="192" alt=""><span>스탄푸</span></a></header>
 <main class="wrap">
-<a class="band" id="friend" href="type-test.html?from=shopping">친구는 <b>쇼핑 원정파</b>가 나왔어요. 나도 하고 궁합 볼까요?</a>
 <section class="card">
   <span class="seal lg" aria-hidden="true">買</span>
   <p class="eyebrow" id="who">일본 여행 유형</p>
@@ -147,7 +143,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <p class="desc">캐리어 반은 비워서 가요.<br>상점가 하나는 끝에서 끝까지 걸어야 직성이 풀려요.</p>
   <img class="cardphoto" src="assets/type/shopping-art.jpg" width="1200" height="800" alt="쇼핑백과 화장품으로 가득 찬 캐리어를 그린 그림">
 </section>
-<p class="band match" id="match"></p>
 <section class="block" aria-labelledby="cities" data-view="cities">
   <h2 id="cities">쇼핑 원정파에게 맞는<br>일본 소도시 3곳</h2>
   <div class="city-list">
@@ -171,8 +166,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 </section>
 <p class="again"><a href="type-test.html" id="again">테스트 다시 하기</a></p>
 <div class="link-box" id="link-box" hidden><div class="wrap">
-  <p>아래 글을 길게 눌러 복사한 뒤 보내 주세요.</p>
-  <textarea id="link-text" readonly aria-label="보낼 글"></textarea>
+  <p>아래 글을 길게 눌러 복사해 주세요.</p>
+  <textarea id="link-text" readonly aria-label="공유할 글"></textarea>
   <button class="ghost" id="link-close" type="button">닫기</button>
 </div></div>
 <div class="image-box" id="image-box" role="dialog" aria-label="결과 이미지 저장" hidden>
@@ -181,9 +176,9 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <div class="actions"><a id="image-download" download="sutanpu-shopping.jpg">파일로 받기</a><button id="image-close" type="button">닫기</button></div>
 </div>
 <div class="sticky" data-mode="visitor"><div class="wrap">
-  <button class="primary mine" id="share" type="button">친구랑 궁합 보기</button>
+  <button class="primary mine" id="share" type="button">결과 공유하기</button>
   <button class="ghost mine" id="save" type="button">이미지 저장</button>
-  <a class="primary visitor" id="try" href="type-test.html?from=shopping">나도 하고 궁합 보기</a>
+  <a class="primary visitor" id="try" href="type-test.html?from=shopping">나도 테스트하기</a>
 </div></div>
 </main>
 <footer><div class="wrap"><nav aria-label="안내 페이지"><a href="./">스탄푸 소개</a><a href="support.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav></div></footer>
@@ -205,30 +200,29 @@ function toast(text) {
 const TYPE = 'shopping';
 const NAME = "쇼핑 원정파";
 // 공유도 들어오는 길 하나라 캠페인(ct=test-share)으로 싣는다. analytics.js는 주소에서 ct만 남겨서, from=share만으로는
-// 친구가 링크를 열었는지(web.page_view)가 보이지 않았다. ct는 시작·결과·스토어 링크까지 이어져 공유로 온 설치도 갈린다
+// 공유 링크를 누가 열었는지(web.page_view)가 보이지 않았다. ct는 시작·결과·스토어 링크까지 이어져 공유로 온 설치도 갈린다
 const SHARE_URL = 'https://sutanpu.app/type-shopping.html?from=share&ct=test-share';
 const STORY = 'assets/type/shopping-story.jpg';
 const isMine = params.get('r') === '1';
-// 친구 공유로 와서 테스트를 마친 사람: 보낸 친구 유형과의 사이
-const MATCHES = {"landmark":"보낸 친구 <b>명소 도장깨기파</b>와는 같이 가면 좋은 사이예요.","shopping":"보낸 친구도 <b>쇼핑 원정파</b>예요. 같이 가면 일정 짤 때 싸울 일이 없어요.","food":"보낸 친구 <b>현지 맛집 먹방파</b>와는 같이 가면 좋은 사이예요.","onsen":"보낸 친구 <b>온천 순례파</b>와는 싸우기 쉬운 사이예요. 일정은 미리 나눠 두세요.","scenery":"보낸 친구 <b>바다·산 풍경파</b>와는 싸우기 쉬운 사이예요. 일정은 미리 나눠 두세요.","town":"보낸 친구 <b>옛 골목 산책파</b>와는 무난한 사이예요.","art":"보낸 친구 <b>미술관·성지순례파</b>와는 무난한 사이예요."};
-const withFriend = params.get('with');
-if (isMine && MATCHES[withFriend] != null) {
-  const match = document.getElementById('match');
-  match.innerHTML = MATCHES[withFriend];
-  match.style.display = 'block';
-}
+// 테스트를 마치고 궁합 유형을 구경하는 사람(me): 다시 하라고 하지 않고 자기 결과로 돌려보낸다
+const TYPES = ["landmark","shopping","food","onsen","scenery","town","art"];
+const me = isMine ? TYPE : TYPES.includes(params.get('me')) ? params.get('me') : null;
 const sticky = document.querySelector('.sticky');
 sticky.dataset.mode = isMine ? 'mine' : 'visitor';
 if (isMine) document.getElementById('who').textContent = '나는';
-// 아직 안 푼 사람에게는 '다시 하기'가 맞지 않는다. 아래 막대의 '나도 테스트 해 보기'가 같은 곳으로 간다
+// 아직 안 푼 사람에게는 '다시 하기'가 맞지 않는다. 아래 막대의 '나도 테스트하기'가 같은 곳으로 간다
 if (!isMine) document.querySelector('.again').hidden = true;
-if (params.get('from') === 'share') document.getElementById('friend').style.display = 'block';
-['friend', 'try', 'again'].forEach(function (id) {
+const tryLink = document.getElementById('try');
+if (!isMine && me != null) {
+  tryLink.textContent = '내 결과로 돌아가기';
+  tryLink.href = 'type-' + me + '.html?r=1';
+}
+['try', 'again'].forEach(function (id) {
   const link = document.getElementById(id);
   link.href = withCampaign(link.getAttribute('href'));
 });
 // 궁합 유형 페이지로 넘어가도 들어온 길(ct)이 이어지게
-document.querySelectorAll('.pair a').forEach(function (link) { link.href = withCampaign(link.getAttribute('href')); });
+document.querySelectorAll('.pair a').forEach(function (link) { link.href = withCampaign(link.getAttribute('href') + (me == null ? '' : '?me=' + me)); });
 document.querySelectorAll('.city').forEach(function (link) {
   if (CAMPAIGN != null) link.href = link.getAttribute('href').replace(/ct=[a-z0-9-]+/, 'ct=' + CAMPAIGN);
 });
@@ -260,7 +254,9 @@ function showLinkBox(message) {
   field.select();
   // 옛 방식 복사: 클립보드 API가 막힌 브라우저에서도 되는 곳이 있다
   const isCopied = document.execCommand != null && document.execCommand('copy');
-  if (isCopied) toast('링크를 복사했어요');
+  // 복사가 됐으면 '길게 눌러 복사해 주세요' 상자를 남기지 않는다(복사됐는데도 또 누르게 된다)
+  if (isCopied) { box.hidden = true; toast('링크를 복사했어요'); }
+  else field.scrollTop = 0;
   track('web.test_share', { type: TYPE, method: isCopied ? 'copy' : 'link_box' });
 }
 document.getElementById('link-close').addEventListener('click', function () {
@@ -268,8 +264,8 @@ document.getElementById('link-close').addEventListener('click', function () {
   document.getElementById('share').focus();
 });
 document.getElementById('share').addEventListener('click', async function () {
-  // 보내는 사람이 친구에게 하는 말이라 반말이다(화면 문구는 해요체). 받은 친구가 답장하고 싶게 묻는 말로 끝낸다
-  const text = '나 일본 여행 유형 테스트에서 ' + NAME + ' 나왔어. 너는 뭐 나와? 하고 나면 우리 궁합도 나와.';
+  // 누구에게 보내거나 어디에 올려도 말이 되는 한 줄(02-decisions 16)
+  const text = "내 일본 여행 유형은 '" + NAME + "'";
   const sheet = await shareBySheet(text);
   if (sheet === 'done') {
     track('web.test_share', { type: TYPE, method: 'share' });
