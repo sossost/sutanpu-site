@@ -196,7 +196,9 @@ function toast(text) {
 }
 const TYPE = 'landmark';
 const NAME = "명소 도장깨기파";
-const SHARE_URL = 'https://sutanpu.app/type-landmark.html?from=share';
+// 공유도 들어오는 길 하나라 캠페인(ct=test-share)으로 싣는다. analytics.js는 주소에서 ct만 남겨서, from=share만으로는
+// 친구가 링크를 열었는지(web.page_view)가 보이지 않았다. ct는 시작·결과·스토어 링크까지 이어져 공유로 온 설치도 갈린다
+const SHARE_URL = 'https://sutanpu.app/type-landmark.html?from=share&ct=test-share';
 const STORY = 'assets/type/landmark-story.jpg';
 const isMine = params.get('r') === '1';
 // 친구 공유로 와서 테스트를 마친 사람: 보낸 친구 유형과의 사이
@@ -263,7 +265,11 @@ document.getElementById('share').addEventListener('click', async function () {
     track('web.test_share', { type: TYPE, method: 'share' });
     return;
   }
-  if (sheet === 'cancelled') return;
+  if (sheet === 'cancelled') {
+    // 공유 창을 열었다가 닫음. 공유 비율에는 넣지 않고, 눌렀다가 그만둔 사람을 따로 센다
+    track('web.test_share', { type: TYPE, method: 'cancelled' });
+    return;
+  }
   const message = text + ' ' + SHARE_URL;
   if (await copyToClipboard(message)) {
     toast('링크를 복사했어요');
