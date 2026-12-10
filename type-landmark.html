@@ -314,11 +314,16 @@ function showImageBox() {
   document.getElementById('image-view').src = STORY;
   document.getElementById('image-download').href = STORY;
   document.getElementById('image-box').hidden = false;
+  history.pushState({ image: true }, '');
   document.getElementById('image-close').focus();
   track('web.test_share', { type: TYPE, method: 'image_box' });
 }
-document.getElementById('image-close').addEventListener('click', function () {
-  document.getElementById('image-box').hidden = true;
+// 이미지 창에서 뒤로가기를 누르면 결과를 떠나지 않고 창만 닫는다. 닫기 단추도 같은 길로 닫아 기록이 남지 않게 한다
+document.getElementById('image-close').addEventListener('click', function () { history.back(); });
+window.addEventListener('popstate', function () {
+  const box = document.getElementById('image-box');
+  if (box.hidden) return;
+  box.hidden = true;
   document.getElementById('save').focus();
 });
 document.getElementById('save').addEventListener('click', async function () {
