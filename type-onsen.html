@@ -89,15 +89,16 @@ button{font:inherit;cursor:pointer;border:0}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
 .app-get{margin-top:16px;background:var(--ink);gap:10px;padding:0 12px}
 .app-get img{width:28px;height:28px;border-radius:22%}
-/* 인스타 앱 안 브라우저는 화면 높이가 650~710이다(광고로 결과를 본 48명 중 26명). 유형 카드가 첫 화면을 다 차지해 아래 도시 칸이 안 보였다 */
-@media (max-height:760px){
+/* 인스타 앱 안 브라우저는 화면 높이가 650~710이라 폰에서는 카드를 낮춰 아래 도시 칸이 첫 화면에 보이게 한다.
+   크기는 폭으로만 정한다. 화면 높이(vh·max-height)로 정하면 스크롤하며 주소창이 접힐 때마다 그림이 줄었다 커진다 */
+@media (max-width:600px){
 .top{padding-top:10px}
 .card{margin-top:10px;padding:16px 16px 14px}
 .card .seal{width:52px;height:52px;font-size:27px;border-width:2.5px;margin-bottom:6px}
 .card .eyebrow{font-size:14px;line-height:1.4}
 .tname{font-size:30px;margin-top:0}
 .desc{margin-top:6px;font-size:15px;line-height:1.5}
-.cardphoto{margin-top:10px;aspect-ratio:auto;height:clamp(96px,calc(100vh - 515px),200px)}
+.cardphoto{margin-top:10px;aspect-ratio:2/1}
 .block{margin-top:20px}
 }
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
@@ -116,7 +117,7 @@ button{font:inherit;cursor:pointer;border:0}
 .image-box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82)}
 .image-box[hidden]{display:none}
 .image-box p{margin:0;color:var(--white);font-size:15px;text-align:center}
-.image-box img{max-width:100%;max-height:70vh;border-radius:12px}
+.image-box img{max-width:100%;max-height:70svh;border-radius:12px}
 .image-box .actions{display:flex;gap:8px}
 .image-box a,.image-box button{padding:12px 18px;border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;text-decoration:none}
 footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
