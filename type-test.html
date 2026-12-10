@@ -79,8 +79,11 @@ button{font:inherit;cursor:pointer;border:0}
 .city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .city h3{margin:0;font-size:18px;line-height:1.35}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.save{margin:0;text-align:center}
+.save button{min-height:44px;padding:0 16px;border:0;background:none;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .app-get{margin-top:16px;background:var(--ink);gap:10px;padding:0 12px}
 .app-get img{width:28px;height:28px;border-radius:22%}
+.save:not([hidden]) + .block{margin-top:14px}
 /* 인스타 앱 안 브라우저는 화면 높이가 650~710이라 폰에서는 카드를 낮춰 아래 도시 칸이 첫 화면에 보이게 한다.
    크기는 폭으로만 정한다. 화면 높이(vh·max-height)로 정하면 스크롤하며 주소창이 접힐 때마다 그림이 줄었다 커진다 */
 @media (max-width:600px){
@@ -97,8 +100,7 @@ button{font:inherit;cursor:pointer;border:0}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--white) 30%)}
-.sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
-.sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
+.sticky .wrap{display:grid;grid-template-columns:1fr;gap:8px}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
 .toast{position:fixed;z-index:40;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -180,7 +182,9 @@ const TIE_TITLE = "마지막 하나만 더!<br>이번 여행에서 딱 하나만
 const answers = [];
 const quiz = document.getElementById('quiz');
 const sharedType = params.get('from');
+let currentStep = null;
 function showStep(step) {
+  currentStep = step;
   if (step === QUESTIONS.length) { showTie(); return; }
   const question = QUESTIONS[step];
   quiz.querySelector('.progress span').style.width = ((step + 1) / QUESTIONS.length) * 100 + '%';
@@ -204,6 +208,7 @@ function leaders() {
   return TYPES.filter(function (type, bit) { return (mask & (1 << bit)) !== 0; });
 }
 function showTie() {
+  currentStep = QUESTIONS.length;
   const tied = leaders();
   quiz.querySelector('.progress span').style.width = '100%';
   quiz.querySelector('.step').textContent = '마지막 하나';
@@ -222,38 +227,45 @@ function finish(type, tiedCount) {
   // 결과 페이지가 '방금 푼 사람'과 '주소만 받은 사람'을 가르는 표시
   try { sessionStorage.setItem('typeTestResult', type); } catch (error) { /* 저장이 막힌 브라우저 */ }
   track('web.test_result', { type: type, tied: tiedCount });
-  location.href = withCampaign('type-' + type + '.html?r=1');
+  // 질문 화면의 자리를 결과로 바꾼다. 결과에서 뒤로가기 한 번이면 시작 화면이다
+  location.replace(withCampaign('type-' + type + '.html?r=1'));
 }
 function answer(step, index) {
   answers.length = step;
   answers.push(index);
   track('web.test_answer', { step: step + 1 });
   if (step + 1 < QUESTIONS.length) {
-    history.pushState({ step: step + 1 }, '');
     showStep(step + 1);
     return;
   }
   const tied = leaders();
   if (tied.length === 1) { finish(tied[0], 1); return; }
-  history.pushState({ step: QUESTIONS.length }, '');
   showTie();
 }
 document.getElementById('begin').addEventListener('click', function () {
   track('web.test_start', { from: TYPES.includes(sharedType) ? sharedType : null });
   document.getElementById('start').hidden = true;
   quiz.hidden = false;
-  history.pushState({ step: 0 }, '');
+  history.pushState({ quiz: true }, '');
   showStep(0);
 });
-// 브라우저 뒤로가기: 앞 질문으로, 첫 질문에서는 시작 화면으로.
-// 결과에서 돌아와 페이지가 새로 열리면 답이 비어 있다. 그때는 아직 답 없는 첫 질문부터 다시 묻는다(빈 답으로 결과를 내지 않게)
-window.addEventListener('popstate', function (event) {
-  // 동점 질문(step = 질문 수)은 답을 다 고른 뒤에만 돌아온다
-  const step = event.state == null ? null : Math.min(event.state.step, answers.length);
-  document.getElementById('start').hidden = step != null;
-  quiz.hidden = step == null;
-  if (step != null) showStep(step);
+// 브라우저 뒤로가기: 앞 질문으로, 첫 질문에서는 시작 화면으로. 질문마다 기록을 쌓으면 결과에서 돌아올 때
+// 빈 첫 질문이 일곱 번 되풀이된다. 그래서 기록은 시작 → 질문 두 칸만 두고, 앞 질문으로 갈 때 질문 칸을 다시 쌓는다
+function showStart() {
+  currentStep = null;
+  answers.length = 0;
+  document.getElementById('start').hidden = false;
+  quiz.hidden = true;
+  window.scrollTo(0, 0);
+}
+window.addEventListener('popstate', function () {
+  if (currentStep == null) return;
+  if (currentStep === 0) { showStart(); return; }
+  history.pushState({ quiz: true }, '');
+  showStep(currentStep - 1);
 });
+// 결과에서 돌아와 브라우저가 마지막 질문 화면을 그대로 되살리면 시작 화면으로
+window.addEventListener('pageshow', function (event) { if (event.persisted) showStart(); });
 </script>
 <script src="assets/store-ct.js" defer></script>
 <script src="assets/analytics.js" defer></script>

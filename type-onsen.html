@@ -87,8 +87,11 @@ button{font:inherit;cursor:pointer;border:0}
 .city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .city h3{margin:0;font-size:18px;line-height:1.35}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.save{margin:0;text-align:center}
+.save button{min-height:44px;padding:0 16px;border:0;background:none;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .app-get{margin-top:16px;background:var(--ink);gap:10px;padding:0 12px}
 .app-get img{width:28px;height:28px;border-radius:22%}
+.save:not([hidden]) + .block{margin-top:14px}
 /* 인스타 앱 안 브라우저는 화면 높이가 650~710이라 폰에서는 카드를 낮춰 아래 도시 칸이 첫 화면에 보이게 한다.
    크기는 폭으로만 정한다. 화면 높이(vh·max-height)로 정하면 스크롤하며 주소창이 접힐 때마다 그림이 줄었다 커진다 */
 @media (max-width:600px){
@@ -105,8 +108,7 @@ button{font:inherit;cursor:pointer;border:0}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--white) 30%)}
-.sticky .wrap{display:grid;grid-template-columns:1fr auto;gap:8px}
-.sticky[data-mode="visitor"] .wrap{grid-template-columns:1fr}
+.sticky .wrap{display:grid;grid-template-columns:1fr;gap:8px}
 .sticky[data-mode="visitor"] .mine,.sticky[data-mode="mine"] .visitor{display:none}
 .toast{position:fixed;z-index:40;left:50%;bottom:104px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--white);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -152,6 +154,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <p class="desc">일정은 탕 시간에 맞춰 짜요.<br>저녁 전에 한 번, 자기 전에 한 번, 아침에 또 한 번.</p>
   <img class="cardphoto" src="assets/type/onsen-art.jpg" width="1200" height="800" alt="눈 덮인 노천탕과 개어 둔 수건을 그린 그림">
 </section>
+<p class="save" id="save-row" hidden><button id="save" type="button">이미지 저장</button></p>
 <section class="block" aria-labelledby="cities" data-view="cities">
   <h2 id="cities">온천 순례파에게 맞는<br>일본 소도시 3곳</h2>
   <div class="city-list">
@@ -186,7 +189,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 </div>
 <div class="sticky" data-mode="visitor"><div class="wrap">
   <button class="primary mine" id="share" type="button">결과 공유하기</button>
-  <button class="ghost mine" id="save" type="button">이미지 저장</button>
   <a class="primary visitor" id="try" href="type-test.html?from=onsen">나도 테스트하기</a>
 </div></div>
 </main>
@@ -222,7 +224,7 @@ const TYPES = ["landmark","shopping","food","onsen","scenery","town","art"];
 const me = isMine ? TYPE : TYPES.includes(params.get('me')) && params.get('me') !== TYPE ? params.get('me') : null;
 const sticky = document.querySelector('.sticky');
 sticky.dataset.mode = isMine ? 'mine' : 'visitor';
-if (isMine) document.getElementById('who').textContent = '나는';
+if (isMine) { document.getElementById('who').textContent = '나는'; document.getElementById('save-row').hidden = false; }
 // 아직 안 푼 사람에게는 '다시 하기'가 맞지 않는다. 아래 막대의 '나도 테스트하기'가 같은 곳으로 간다
 if (!isMine) document.querySelector('.again').hidden = true;
 const tryLink = document.getElementById('try');
