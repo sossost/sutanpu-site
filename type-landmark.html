@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function () {
+  var query = new URLSearchParams(location.search);
+  if (query.get('from') !== 'share') return;
+  var ct = /^[a-z0-9-]{1,40}$/.test(query.get('ct') || '') ? query.get('ct') : 'test-share';
+  location.replace('type-test.html?from=landmark&ct=' + ct);
+})();
+</script>
 <title>나는 명소 도장깨기파 | 일본 여행 유형 테스트</title>
 <meta name="description" content="처음 가는 곳이면 대표 명소부터 봐요. 사진으로만 보던 그 자리에 서야 왔다는 기분이 들어요. 나는 어떤 일본 여행자인지 질문 7개로 알아봐요.">
 <link rel="canonical" href="https://sutanpu.app/type-landmark.html">

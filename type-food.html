@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function () {
+  var query = new URLSearchParams(location.search);
+  if (query.get('from') !== 'share') return;
+  var ct = /^[a-z0-9-]{1,40}$/.test(query.get('ct') || '') ? query.get('ct') : 'test-share';
+  location.replace('type-test.html?from=food&ct=' + ct);
+})();
+</script>
 <title>나는 현지 맛집 먹방파 | 일본 여행 유형 테스트</title>
 <meta name="description" content="여행지는 먹은 것으로 기억해요. 아침 시장, 점심 정식, 저녁엔 그 동네 술까지가 일정이에요. 나는 어떤 일본 여행자인지 질문 7개로 알아봐요.">
 <link rel="canonical" href="https://sutanpu.app/type-food.html">

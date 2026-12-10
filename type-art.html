@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function () {
+  var query = new URLSearchParams(location.search);
+  if (query.get('from') !== 'share') return;
+  var ct = /^[a-z0-9-]{1,40}$/.test(query.get('ct') || '') ? query.get('ct') : 'test-share';
+  location.replace('type-test.html?from=art&ct=' + ct);
+})();
+</script>
 <title>나는 미술관·성지순례파 | 일본 여행 유형 테스트</title>
 <meta name="description" content="좋아하는 작품이 있는 곳이면 멀어도 가요. 비 오는 날이 오히려 반가워요. 나는 어떤 일본 여행자인지 질문 7개로 알아봐요.">
 <link rel="canonical" href="https://sutanpu.app/type-art.html">
