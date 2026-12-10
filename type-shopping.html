@@ -203,10 +203,14 @@ const NAME = "쇼핑 원정파";
 // 공유 링크를 누가 열었는지(web.page_view)가 보이지 않았다. ct는 시작·결과·스토어 링크까지 이어져 공유로 온 설치도 갈린다
 const SHARE_URL = 'https://sutanpu.app/type-shopping.html?from=share&ct=test-share';
 const STORY = 'assets/type/shopping-story.jpg';
-const isMine = params.get('r') === '1';
+// 결과 주소(?r=1)를 브라우저 메뉴로 복사해 보내면 받은 사람도 r=1로 연다. 이 탭에서 푼 사람만 자기 결과로 본다
+function isSolvedHere() {
+  try { return sessionStorage.getItem('typeTestResult') === TYPE; } catch (error) { return true; }
+}
+const isMine = (params.get('r') === '1' || params.get('me') === TYPE) && isSolvedHere();
 // 테스트를 마치고 궁합 유형을 구경하는 사람(me): 다시 하라고 하지 않고 자기 결과로 돌려보낸다
 const TYPES = ["landmark","shopping","food","onsen","scenery","town","art"];
-const me = isMine ? TYPE : TYPES.includes(params.get('me')) ? params.get('me') : null;
+const me = isMine ? TYPE : TYPES.includes(params.get('me')) && params.get('me') !== TYPE ? params.get('me') : null;
 const sticky = document.querySelector('.sticky');
 sticky.dataset.mode = isMine ? 'mine' : 'visitor';
 if (isMine) document.getElementById('who').textContent = '나는';
