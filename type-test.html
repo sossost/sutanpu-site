@@ -76,11 +76,25 @@ button{font:inherit;cursor:pointer;border:0}
 .block{margin-top:40px}
 .block h2{font-size:23px;line-height:1.35;margin-bottom:6px}
 .city-list[hidden]{display:none}
-.city{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.city::after{content:'›';align-self:center;color:var(--muted);font-size:24px;line-height:1}
+.city{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .city h3{margin:0;font-size:18px;line-height:1.35}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
-.app-get{margin-top:16px;background:var(--ink)}
+.app-get{margin-top:16px;background:var(--ink);gap:10px;padding:0 12px}
+.app-get img{width:28px;height:28px;border-radius:22%}
+/* 인스타 앱 안 브라우저는 화면 높이가 650~710이다(광고로 결과를 본 48명 중 26명). 유형 카드가 첫 화면을 다 차지해 아래 도시 칸이 안 보였다 */
+@media (max-height:760px){
+.top{padding-top:10px}
+.card{margin-top:10px;padding:16px 16px 14px}
+.card .seal{width:52px;height:52px;font-size:27px;border-width:2.5px;margin-bottom:6px}
+.card .eyebrow{font-size:14px;line-height:1.4}
+.tname{font-size:30px;margin-top:0}
+.desc{margin-top:6px;font-size:15px;line-height:1.5}
+.cardphoto{margin-top:10px;aspect-ratio:auto;height:clamp(96px,calc(100vh - 515px),200px)}
+.band.match{margin-top:10px;padding:10px 14px}
+.block{margin-top:20px}
+}
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}

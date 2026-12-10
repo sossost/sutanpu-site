@@ -76,11 +76,25 @@ button{font:inherit;cursor:pointer;border:0}
 .block{margin-top:40px}
 .block h2{font-size:23px;line-height:1.35;margin-bottom:6px}
 .city-list[hidden]{display:none}
-.city{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.city::after{content:'›';align-self:center;color:var(--muted);font-size:24px;line-height:1}
+.city{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .city .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--suki-deep);color:var(--suki-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .city h3{margin:0;font-size:18px;line-height:1.35}
 .city p{margin-top:2px;font-size:15px;color:var(--ink-soft);line-height:1.5}
-.app-get{margin-top:16px;background:var(--ink)}
+.app-get{margin-top:16px;background:var(--ink);gap:10px;padding:0 12px}
+.app-get img{width:28px;height:28px;border-radius:22%}
+/* 인스타 앱 안 브라우저는 화면 높이가 650~710이다(광고로 결과를 본 48명 중 26명). 유형 카드가 첫 화면을 다 차지해 아래 도시 칸이 안 보였다 */
+@media (max-height:760px){
+.top{padding-top:10px}
+.card{margin-top:10px;padding:16px 16px 14px}
+.card .seal{width:52px;height:52px;font-size:27px;border-width:2.5px;margin-bottom:6px}
+.card .eyebrow{font-size:14px;line-height:1.4}
+.tname{font-size:30px;margin-top:0}
+.desc{margin-top:6px;font-size:15px;line-height:1.5}
+.cardphoto{margin-top:10px;aspect-ratio:auto;height:clamp(96px,calc(100vh - 515px),200px)}
+.band.match{margin-top:10px;padding:10px 14px}
+.block{margin-top:20px}
+}
 .qr{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
 .again{margin-top:24px;text-align:center;font-size:15px}
 .again a{color:var(--muted)}
@@ -145,8 +159,8 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <h3>가나자와</h3><p>일본 금박의 약 99%가 나는 도시라 금박 공예품과 기름종이를 골라요.</p></div></a>
   </div>
   <div id="get" data-view="get">
-    <a class="primary big app-get store only-ios" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=test-shopping&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="cities">앱에서 여행지 더 보기</a>
-    <a class="primary big app-get store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dtest-shopping%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="cities">앱에서 여행지 더 보기</a>
+    <a class="primary big app-get store only-ios" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=test-shopping&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="cities"><img src="assets/icon-192.png" width="192" height="192" alt="">스탄푸 앱에서 여행지 더 보기</a>
+    <a class="primary big app-get store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dtest-shopping%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="cities"><img src="assets/icon-192.png" width="192" height="192" alt="">스탄푸 앱에서 여행지 더 보기</a>
     <p class="note only-phone">무료 · 로그인 없이 둘러봐요</p>
     <div class="qr only-pc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="148" height="148" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h1m1 0h1m3 0h1m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m1 0h6m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h3m1 0h1m3 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h1M4 13.5h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m3 0h3m2 0h1m2 0h1M5 14.5h3m2 0h2m4 0h2m4 0h1m2 0h1m1 0h2m1 0h3M4 15.5h1m1 0h1m1 0h1m7 0h1m2 0h3m2 0h4m3 0h1M4 16.5h7m3 0h2m4 0h2m1 0h4m2 0h1m1 0h2M5 17.5h3m4 0h2m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h1M5 18.5h2m1 0h6m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2M5 19.5h3m3 0h1m5 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1M4 20.5h1m2 0h1m2 0h1m1 0h3m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2M5 21.5h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M4 22.5h1m2 0h4m3 0h1m2 0h1m6 0h5m2 0h2M5 23.5h2m1 0h2m2 0h1m1 0h3m2 0h5m5 0h1m1 0h1M4 24.5h1m1 0h2m1 0h2m1 0h4m3 0h1m1 0h1m2 0h5M12 25.5h2m2 0h2m6 0h1m3 0h1m1 0h3M4 26.5h7m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h8m2 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m2 0h1m4 0h1m2 0h4m1 0h1m1 0h1m2 0h1M4 32.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m1 0h2"/></svg><p>폰 카메라로 비추면 iPhone은 App Store, Android는 Google Play가 열려요</p></div>
   </div>
@@ -213,6 +227,8 @@ if (params.get('from') === 'share') document.getElementById('friend').style.disp
   const link = document.getElementById(id);
   link.href = withCampaign(link.getAttribute('href'));
 });
+// 궁합 유형 페이지로 넘어가도 들어온 길(ct)이 이어지게
+document.querySelectorAll('.pair a').forEach(function (link) { link.href = withCampaign(link.getAttribute('href')); });
 document.querySelectorAll('.city').forEach(function (link) {
   if (CAMPAIGN != null) link.href = link.getAttribute('href').replace(/ct=[a-z0-9-]+/, 'ct=' + CAMPAIGN);
 });
