@@ -173,12 +173,13 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <figure class="shot" data-shot="08-photo-stamps" hidden><img src="assets/store/08-photo-stamps.webp" width="720" height="1565" loading="lazy" alt="여행 사진으로 도장을 한 번에. 사진에 남은 위치로 다녀온 도시를 찾아 줘요. 앱 사진으로 찾기 결과 화면: 사진 17장에서 가라쓰·다케오·벳푸 세 도시를 찾았다"></figure>
     </div>
     <script>
-    // 광고마다 그 광고가 약속한 장들을 앞에 둔다(결정 27). 주소의 ct가 표의 앞머리로 시작하면 그 장들을 순서대로 맨 앞에 꺼낸다.
-    // 표의 광고는 근교 광고가 아니므로 근교 한 줄(hubs-line)은 숨긴다. 표에 없는 ct와 ct 없는 방문은 근교 → 가는 길 그대로다.
+    // 광고·공유 링크마다 그 링크가 약속한 장들을 앞에 둔다(결정 27, Refs #59). 주소의 ct가 표의 앞머리로 시작하면 그 장들을 순서대로 맨 앞에 꺼낸다.
+    // 표의 경로는 근교 광고가 아니므로 근교 한 줄(hubs-line)은 숨긴다. 표에 없는 ct와 ct 없는 방문은 근교 → 가는 길 그대로다.
     // 그리기 전에 돌도록 칸 바로 뒤에 둔다
     (function () {
       var LEAD_SHOTS_BY_AD = [
         { ctPrefix: 'ig-photo-', shots: ['06-stamp', '08-photo-stamps'] },
+        { ctPrefix: 'share', shots: ['06-stamp', '08-photo-stamps'] },
       ];
       var ct = new URLSearchParams(window.location.search).get('ct');
       if (ct == null || !/^[a-z0-9-]{1,40}$/.test(ct)) return;
