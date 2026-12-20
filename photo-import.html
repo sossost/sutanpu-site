@@ -53,6 +53,7 @@ footer a{color:var(--muted);text-decoration:none}
 .drop-sub{margin-top:4px;font-size:14px;color:var(--muted)}
 .pick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .pick-actions .primary,.pick-actions .ghost{flex:1 1 200px}
+.pick-actions .text-btn{flex:1 1 100%;margin-top:2px}
 .gps-caveat{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
 .guide{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--white)}
 .guide summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
@@ -124,19 +125,21 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="dropzone" id="dropzone" aria-label="사진 또는 구글포토 파일 올리기">
     <p class="drop-title not-phone">사진 폴더나 구글포토 백업 파일(ZIP)을 여기에 놓으세요</p>
-    <p class="drop-title only-phone">구글포토 백업 파일(ZIP)을 골라 주세요</p>
+    <p class="drop-title only-phone">컴퓨터에서 이 주소를 열어 주세요</p>
     <p class="drop-sub not-phone">폴더가 여러 개거나 백업 파일이 나뉘어 있어도 이어서 넣을 수 있어요.</p>
-    <p class="drop-sub only-phone">백업 파일이 여러 개로 나뉘어 있어도 이어서 넣을 수 있어요.</p>
+    <p class="drop-sub only-phone">폰 사진은 스탄푸 앱에서 바로 찾고, 컴퓨터·구글포토 사진은 PC에서 폴더째 올리면 QR로 옮길 수 있어요.</p>
     <div class="pick-actions">
       <button type="button" class="primary not-phone" id="btn-folder">사진 폴더 고르기</button>
       <button type="button" class="ghost not-phone" id="btn-zip">구글포토 백업 파일 고르기</button>
-      <button type="button" class="primary big only-phone" id="btn-zip-mobile">구글포토 백업 파일(ZIP) 고르기</button>
+      <button type="button" class="primary big only-phone" id="btn-share-page">내게 주소 보내기</button>
+      <button type="button" class="ghost big only-phone" id="btn-copy-page">주소 복사</button>
+      <button type="button" class="text-btn only-phone" id="btn-zip-mobile">이미 폰에 받은 구글포토 백업(ZIP) 고르기</button>
     </div>
     <input type="file" id="input-folder" webkitdirectory directory multiple hidden>
     <input type="file" id="input-zip" accept=".zip,application/zip" multiple hidden>
   </section>
   <p class="gps-caveat not-phone">카메라(DSLR)나 카톡으로 받은 사진처럼 위치가 빠진 사진은 도시를 찾을 수 없어요.</p>
-  <p class="gps-caveat only-phone">폰 브라우저에서는 보안 정책으로 일반 사진의 위치가 빠질 수 있어요. 폰 사진은 스탄푸 앱에서, 컴퓨터 사진은 PC에서 이 페이지를 열어 올려 주세요.</p>
+  <p class="gps-caveat only-phone">폰 브라우저에서는 보안 정책으로 일반 사진의 위치가 빠질 수 있어요. 컴퓨터 사진은 PC에서, 폰 사진은 스탄푸 앱에서 올려 주세요.</p>
 
   <details class="guide">
     <summary><svg class="guide-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>구글포토 사진 내려받는 법</span></summary>
@@ -196,6 +199,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/store-ct.js" defer></script>
 <script src="assets/analytics.js" defer></script>
-<script src="assets/photo-import/app.65e07597.js" defer></script>
+<script src="assets/photo-import/app.6854b7e2.js" defer></script>
 </body>
 </html>
