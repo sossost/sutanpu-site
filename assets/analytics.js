@@ -12,9 +12,9 @@
   const CAMPAIGN_PATTERN = /^[a-z0-9-]{1,40}$/;
   // '$' 없이 남기는 속성: PostHog가 받는 데 필요한 둘과 우리가 붙이는 것. 이 밖(utm_*, fbclid 같은 광고 클릭 ID)은 보내기 전에 버린다
   // type·step·method·from·origin: 유형 테스트(type-test.html, type-<유형>.html)의 결과 유형, 몇 번째 질문, 공유 방법, 친구 결과에서 왔는지, 고른 출발지.
-  // source·cities·photos·device: 웹 사진 도장 가져오기(photo-import.html, import.html)의 입력 종류·찾은 도시와 사진 수·기기 종류.
+  // source·cities·photos·without_location·outside_japan·unreadable_files·non_takeout_zips·device: 웹 사진 도장 가져오기(photo-import.html, import.html)의 입력 종류·찾은 도시/사진 수·실패 원인 카운터·기기 종류.
   // 고른 답이나 도시 코드·좌표는 보내지 않는다(japan-type-test 01-spec, #60)
-  const PLAIN_PROPERTIES = ['token', 'distinct_id', 'platform', 'page', 'ct', 'ct_from', 'airport', 'city', 'store', 'place', 'type', 'step', 'method', 'from', 'origin', 'source', 'cities', 'photos', 'device'];
+  const PLAIN_PROPERTIES = ['token', 'distinct_id', 'platform', 'page', 'ct', 'ct_from', 'airport', 'city', 'store', 'place', 'type', 'step', 'method', 'from', 'origin', 'source', 'cities', 'photos', 'without_location', 'outside_japan', 'unreadable_files', 'non_takeout_zips', 'device'];
   // place: 같은 단추가 페이지 여러 곳에 있을 때 어느 자리인지(top 머리, bar 아래 띠). 없으면 받기 칸
   const TRACKED_DATA = ['airport', 'city', 'store', 'place', 'type'];
   // Vercel 사본에서만 Vercel Web Analytics를 함께 쓴다. github.io에는 /_vercel/insights가 없어 불러오지 않는다
