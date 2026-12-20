@@ -124,22 +124,19 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 
   <section class="dropzone" id="dropzone" aria-label="사진 또는 구글포토 파일 올리기">
     <p class="drop-title not-phone">사진 폴더나 구글포토 백업 파일(ZIP)을 여기에 놓으세요</p>
-    <p class="drop-title only-ios">구글포토 백업 파일(ZIP)이나 사진을 골라 주세요</p>
-    <p class="drop-title only-android">구글포토 백업 파일(ZIP)을 골라 주세요</p>
-    <p class="drop-sub not-android">폴더가 여러 개거나 백업 파일이 나뉘어 있어도 이어서 넣을 수 있어요.</p>
-    <p class="drop-sub only-android">백업 파일이 여러 개로 나뉘어 있어도 이어서 넣을 수 있어요.</p>
+    <p class="drop-title only-phone">구글포토 백업 파일(ZIP)을 골라 주세요</p>
+    <p class="drop-sub not-phone">폴더가 여러 개거나 백업 파일이 나뉘어 있어도 이어서 넣을 수 있어요.</p>
+    <p class="drop-sub only-phone">백업 파일이 여러 개로 나뉘어 있어도 이어서 넣을 수 있어요.</p>
     <div class="pick-actions">
       <button type="button" class="primary not-phone" id="btn-folder">사진 폴더 고르기</button>
       <button type="button" class="ghost not-phone" id="btn-zip">구글포토 백업 파일 고르기</button>
-      <button type="button" class="primary big only-ios" id="btn-phone">사진 · 구글포토 파일 고르기</button>
-      <button type="button" class="primary big only-android" id="btn-zip-android">구글포토 백업 파일(ZIP) 고르기</button>
+      <button type="button" class="primary big only-phone" id="btn-zip-mobile">구글포토 백업 파일(ZIP) 고르기</button>
     </div>
     <input type="file" id="input-folder" webkitdirectory directory multiple hidden>
     <input type="file" id="input-zip" accept=".zip,application/zip" multiple hidden>
-    <input type="file" id="input-phone" accept="image/*,.heic,.heif,.zip,application/zip" multiple hidden>
   </section>
-  <p class="gps-caveat not-android">카메라(DSLR)나 카톡으로 받은 사진처럼 위치가 빠진 사진은 도시를 찾을 수 없어요.</p>
-  <p class="gps-caveat only-android">안드로이드 폰 브라우저에서는 보안 정책으로 일반 사진의 위치가 빠져요. 폰 사진은 스탄푸 앱에서, 컴퓨터 사진은 PC에서 이 페이지를 열어 올려 주세요.</p>
+  <p class="gps-caveat not-phone">카메라(DSLR)나 카톡으로 받은 사진처럼 위치가 빠진 사진은 도시를 찾을 수 없어요.</p>
+  <p class="gps-caveat only-phone">폰 브라우저에서는 보안 정책으로 일반 사진의 위치가 빠질 수 있어요. 폰 사진은 스탄푸 앱에서, 컴퓨터 사진은 PC에서 이 페이지를 열어 올려 주세요.</p>
 
   <details class="guide">
     <summary><svg class="guide-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>구글포토 사진 내려받는 법</span></summary>
@@ -199,6 +196,6 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/store-ct.js" defer></script>
 <script src="assets/analytics.js" defer></script>
-<script src="assets/photo-import/app.19f3f06c.js" defer></script>
+<script src="assets/photo-import/app.65e07597.js" defer></script>
 </body>
 </html>
