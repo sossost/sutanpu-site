@@ -55,8 +55,11 @@ footer a{color:var(--muted);text-decoration:none}
 .pick-actions .primary,.pick-actions .ghost{flex:1 1 200px}
 .gps-caveat{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
 .guide{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--white)}
-.guide summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
-.guide summary::marker{color:var(--ink)}
+.guide summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::marker{content:""}
+.guide-chevron{flex:none;width:16px;height:16px;color:var(--ink);transition:transform .15s}
+.guide[open] .guide-chevron{transform:rotate(90deg)}
 .guide ol{margin:10px 0 0;padding-left:20px;color:var(--ink-soft);font-size:14px;line-height:1.65}
 .guide li+li{margin-top:4px}
 .status-card{margin-top:20px;padding:16px;border-radius:14px;background:var(--cloud)}
@@ -139,7 +142,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <p class="gps-caveat only-android">안드로이드 폰 브라우저에서는 보안 정책으로 일반 사진의 위치가 빠져요. 폰 사진은 스탄푸 앱에서, 컴퓨터 사진은 PC에서 이 페이지를 열어 올려 주세요.</p>
 
   <details class="guide">
-    <summary>구글포토 사진 내려받는 법</summary>
+    <summary><svg class="guide-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>구글포토 사진 내려받는 법</span></summary>
     <ol>
       <li><a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout</a>에서 <strong>모두 선택 해제</strong>를 누른 뒤 <strong>Google 포토</strong>만 고르세요.</li>
       <li>파일 형식은 <strong>.zip</strong>, 파일 크기는 <strong>2GB</strong>(또는 10GB) 그대로 두고 <strong>내보내기 생성</strong>을 누르세요.</li>
