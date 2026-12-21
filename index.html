@@ -158,11 +158,103 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 })();
 </script>
 <!--/gen:device-->
-</head>
+<style id="news-home-style">.top .top-news {
+  margin-left: auto;
+  text-decoration: none;
+}
+.top-get .top-link {
+  color: var(--suki-deep);
+  text-decoration: none;
+}
+.top-news:hover,
+.top-get .top-link:hover {
+  text-decoration: underline;
+}
+.deal-news {
+  margin-top: var(--section-gap);
+}
+.deal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.deal-head h2 {
+  font: 700 clamp(23px, 4vw, 32px) / 1.3 var(--font-body);
+  letter-spacing: -0.04em;
+}
+.deal-head a,
+.deal-list a {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: var(--tap);
+  gap: 16px;
+}
+.deal-head a {
+  font-size: 15px;
+  color: var(--ink-soft);
+  gap: 8px;
+  flex: none;
+}
+.deal-list li {
+  border-top: 1px solid var(--line);
+}
+.deal-list {
+  border-bottom: 1px solid var(--line);
+}
+.deal-list a {
+  padding: 21px 4px;
+  line-height: 1.5;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.deal-list span {
+  font-size: 14px;
+  font-weight: 700;
+  flex: none;
+  color: var(--suki-deep);
+  width: 80px;
+}
+.deal-list a::after,
+.deal-head a::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin: 0 4px 0 auto;
+  color: var(--muted);
+}
+.deal-news a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 650px) {
+  .deal-list a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 14px;
+    font-size: 17px;
+    padding: 16px 0;
+  }
+  .deal-list span {
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .top {
+    gap: 12px;
+  }
+}
+</style></head>
 <body>
 <header class="top wrap">
   <p class="brand"><img src="assets/icon-192.png" width="192" height="192" alt=""><span>스탄푸</span></p>
-  <div class="top-get"><!--gen:top-get--><a class="top-link not-phone" href="#get" data-track="web.get_jump">앱 받기</a><a class="top-link store only-ios" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="top">앱 받기</a><a class="top-link store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="top">앱 받기</a><!--/gen:top-get--></div>
+  <a class="top-link top-news" href="news.html">여행 소식</a><div class="top-get"><!--gen:top-get--><a class="top-link not-phone" href="#get" data-track="web.get_jump">앱 받기</a><a class="top-link store only-ios" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=web&amp;mt=8" data-track="web.store_open" data-store="app_store" data-place="top">앱 받기</a><a class="top-link store only-android" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite" data-track="web.store_open" data-store="google_play" data-place="top">앱 받기</a><!--/gen:top-get--></div>
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="title" data-view="hero">
@@ -249,7 +341,31 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
     <figure class="screen"><img src="assets/screens/city-beppu-route.webp" width="640" height="1391" loading="lazy" alt="스탄푸 벳푸 도시 페이지 가는 길 탭. 인천에서 오이타 공항 직항(대한항공·제주항공), 벳푸역까지 공항버스 55분"></figure>
   </section>
 
-  <section class="feature" aria-labelledby="f-quiz" data-view="quiz">
+  <!--news-home--><aside class="deal-news" aria-labelledby="deal-title"><div class="deal-head"><h2 id="deal-title">항공 특가와 지역 혜택</h2><a href="news.html?group=deals">전체 보기</a></div><ul class="deal-list"><li data-until="1806505200000"><a href="news-31f89151e39d85a55c03.html"><span>지역 혜택</span>서울·청주에서 히로시마로 간다면, 공항에서 HOP 쿠폰 받는 법</a></li><li data-until="1803308400000"><a href="news-4d384ab96779f03d3927.html"><span>지역 혜택</span>구마모토 숙박비 60% 할인, 1월 여행은 어떤 상품을 골라야 할까?</a></li><li data-until="1798210800000"><a href="news-cb8083ee96b10d577123.html"><span>항공 특가</span>인천 → 다카마쓰 편도 총액 89,200원부터</a></li><li data-until="1801321200000" hidden><a href="news-d037a8c6927a8020aafa.html"><span>지역 혜택</span>미야자키 숙박비 최대 30% 할인받는 법</a></li></ul></aside><script>;(() => {
+  const section = document.querySelector('.deal-news')
+  const rows = [...section.querySelectorAll('[data-until]')]
+  let timer
+  function refresh() {
+    const now = Date.now()
+    let shown = 0
+    let next = Infinity
+    for (const row of rows) {
+      const until = Number(row.dataset.until)
+      row.hidden = until <= now || shown >= 3
+      if (!row.hidden) {
+        shown++
+        next = Math.min(next, until)
+      }
+    }
+    section.hidden = shown === 0
+    clearTimeout(timer)
+    if (shown) timer = setTimeout(refresh, Math.min(next - now, 2_147_483_647))
+  }
+  refresh()
+  window.addEventListener('pageshow', refresh)
+  document.addEventListener('visibilitychange', refresh)
+})()
+</script><!--/news-home--><section class="feature" aria-labelledby="f-quiz" data-view="quiz">
     <div class="feature-text">
       <h2 id="f-quiz">질문 7개로 찾는 다음 여행지</h2>
       <p>온천, 옛 골목, 성·절·정원처럼 하고 싶은 걸 고르면 가 본 곳은 빼고 세 곳을 골라 드려요.</p>
