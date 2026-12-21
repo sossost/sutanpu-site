@@ -147,6 +147,100 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
 }
 .archive { margin: 0 0 20px; padding: 14px 16px; border: 0; background: var(--cloud); border-radius: 12px }
 .archive strong { display: block; margin-bottom: 3px }
+</style><style>.news-map {
+  margin: 20px 0 24px;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-body);
+}
+.news-map summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+}
+.news-map summary::-webkit-details-marker {
+  display: none;
+}
+.news-map svg {
+  flex: none;
+  color: var(--suki-deep);
+}
+.news-map summary span {
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.news-map summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid var(--ink-soft);
+  border-width: 0 1.6px 1.6px 0;
+  margin: 0 6px 4px 2px;
+  transform: rotate(45deg);
+  flex: none;
+}
+.news-map[open] summary::after {
+  margin-left: auto;
+  transform: rotate(225deg);
+  margin-block: 5px 0;
+}
+.news-map[open] summary span {
+  display: none;
+}
+.news-map :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.news-map select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #b9bec7;
+  border-radius: 9px;
+  padding: 0 10px;
+  font: 400 16px var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.news-map select[hidden],
+.news-map a[hidden] {
+  display: none;
+}
+.news-map iframe {
+  background: var(--cloud);
+  border: 0;
+  display: block;
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+}
+.news-map a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  margin-right: 12px;
+}
+.news-map .map-note {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+}
+.news-map .map-note a {
+  display: inline;
+  margin: 0;
+}
 </style></head><body class="b"><div class="wrap">
   <header class="top"><a class="brand" href="https://sutanpu.app/"><img src="assets/icon-192.png" alt=""><span>스탄푸</span></a>
   <div class="top-links"><a class="top-link" href="https://sutanpu.app/cities.html">도시 전체</a>
@@ -154,7 +248,7 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
   <main><a class="back" href="news.html">‹ 일본 여행 소식</a>
       <article class="editorial"><div class="label"><b>여행 가이드</b><span>2026.12.21 게시</span></div><h1>다카마쓰공항에서 고토히라까지, 다카마쓰역을 거쳐야 할까?</h1><aside class="archive" data-booking="" data-end="" data-expired="지난 안내" data-closed="신청 기간이 지났어요" data-label="" hidden></aside>
       
-      <p>첫날 숙소가 JR 고토히라역 근처라면 공항 1번 승강장부터 확인하세요. 다카마쓰 시내로 들어가 기차로 갈아탈 필요 없이 버스 한 번에 갈 수 있어요.</p><h2>1번에서 고토히라로 바로 가요</h2><p>공항 안내에서 ‘琴平方面’을 찾으세요. JR 고토히라역까지 약 48분이 걸리고 요금은 성인 2,000엔, 어린이 1,000엔이에요. 항공편에 맞춰 버스 시간이 매달 바뀌니 여행하는 달의 시간표에서 도착 후 탈 수 있는 편이 있는지 먼저 보세요.</p><h2>리쓰린공원이나 다카마쓰역이 먼저라면 2번이에요</h2><p>리쓰린공원 앞까지는 약 23분에 성인 1,000엔, 다카마쓰역과 페리 선착장까지는 약 45분에 성인 1,300엔이에요. 공원을 먼저 둘러볼 계획이라면 ‘栗林公園前’에서 내리세요.</p><h2>현금이 없어도 도착 로비에서 표를 살 수 있어요</h2><p>1층 도착 로비에 있는 버스 매표기는 현금 외에 비자·마스터카드·JCB 등 신용카드와 교통계 IC카드도 받아요. 버스 안에서 쓸 수 있는 결제 수단과는 다를 수 있어요.</p><h2>가와라마치에서 공항으로 돌아갈 때</h2><p>다카마쓰역을 출발하는 공항버스 중에는 가와라마치를 지나지 않는 편도 있어요. 가와라마치에 묵는다면 돌아가는 날 시간표에서 ‘瓦町’ 칸에 출발 시각이 있는 편을 골라 두세요.</p>
+      <p>첫날 숙소가 JR 고토히라역 근처라면 공항 1번 승강장부터 확인하세요. 다카마쓰 시내로 들어가 기차로 갈아탈 필요 없이 버스 한 번에 갈 수 있어요.</p><details class="news-map" open><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>구글 지도<span>장소 4곳</span></summary><select aria-label="지도에서 볼 장소" hidden><option value="다카마쓰공항">다카마쓰공항</option><option value="JR 고토히라역">JR 고토히라역</option><option value="다카마쓰역">다카마쓰역</option><option value="리쓰린공원">리쓰린공원</option></select><div class="map-view"></div><a data-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3299.318104035001!2d134.0147183!3d34.2148952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553eb0326090c09%3A0xce3668e952dafb87!2z64uk7Lm066eI7JOwIOqzte2VrQ!5e0!3m2!1sko!2skr!4v1797865328607!5m2!1sko!2skr" data-place="다카마쓰공항" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E6%9D%BE%E7%A9%BA%E6%B8%AF%20%E9%A6%99%E5%B7%9D%E7%9C%8C" target="_blank" rel="noopener noreferrer">다카마쓰공항 지도에서 열기 ↗</a><a data-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3300.2209364226896!2d133.82130000000004!3d34.19183099999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553d65b1acf66df%3A0x2d179d45bf244a5d!2z6rOg7Yag7Z6I6528IOyXrQ!5e0!3m2!1sko!2skr!4v1797865340815!5m2!1sko!2skr" data-place="JR 고토히라역" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%B4%E5%B9%B3%E9%A7%85%20JR%20%E9%A6%99%E5%B7%9D%E7%9C%8C" target="_blank" rel="noopener noreferrer">JR 고토히라역 지도에서 열기 ↗</a><a data-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1646.9925028556322!2d134.04797305!3d34.3508597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553eb88e9e45dcd%3A0xd60ec44cae2546db!2z64uk7Lm066eI7JOw!5e0!3m2!1sko!2skr!4v1797865418281!5m2!1sko!2skr" data-place="다카마쓰역" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E6%9D%BE%E9%A7%85%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E6%B5%9C%E3%83%8E%E7%94%BA" target="_blank" rel="noopener noreferrer">다카마쓰역 지도에서 열기 ↗</a><a data-embed="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3294.808201825637!2d134.0457696!3d34.32990360000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553ebba2012ce51%3A0xb8bf7d87424c4114!2z66as7JOw66awIOqzteybkA!5e0!3m2!1sko!2skr!4v1797865369749!5m2!1sko!2skr" data-place="리쓰린공원" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%97%E6%9E%97%E5%85%AC%E5%9C%92%20%E9%A6%99%E5%B7%9D%E7%9C%8C" target="_blank" rel="noopener noreferrer">리쓰린공원 지도에서 열기 ↗</a></details><h2>1번에서 고토히라로 바로 가요</h2><p>공항 안내에서 ‘琴平方面’을 찾으세요. JR 고토히라역까지 약 48분이 걸리고 요금은 성인 2,000엔, 어린이 1,000엔이에요. 항공편에 맞춰 버스 시간이 매달 바뀌니 여행하는 달의 시간표에서 도착 후 탈 수 있는 편이 있는지 먼저 보세요.</p><h2>리쓰린공원이나 다카마쓰역이 먼저라면 2번이에요</h2><p>리쓰린공원 앞까지는 약 23분에 성인 1,000엔, 다카마쓰역과 페리 선착장까지는 약 45분에 성인 1,300엔이에요. 공원을 먼저 둘러볼 계획이라면 ‘栗林公園前’에서 내리세요.</p><h2>현금이 없어도 도착 로비에서 표를 살 수 있어요</h2><p>1층 도착 로비에 있는 버스 매표기는 현금 외에 비자·마스터카드·JCB 등 신용카드와 교통계 IC카드도 받아요. 버스 안에서 쓸 수 있는 결제 수단과는 다를 수 있어요.</p><h2>가와라마치에서 공항으로 돌아갈 때</h2><p>다카마쓰역을 출발하는 공항버스 중에는 가와라마치를 지나지 않는 편도 있어요. 가와라마치에 묵는다면 돌아가는 날 시간표에서 ‘瓦町’ 칸에 출발 시각이 있는 편을 골라 두세요.</p>
     <a class="city" data-track="web.news_city_open" data-city="37201" href="https://sutanpu.app/city-37201.html">다카마쓰 여행 정보 보기 <span aria-hidden="true">›</span></a>
     <footer><p class="checked">2026.12.21 자료 확인</p>
     <a data-track="web.news_official_open" href="https://www.takamatsu-airport.com/access/bus/index.php">다카마쓰공항 방면별 버스 요금과 시간표 ↗</a><a data-track="web.news_official_open" href="https://www.takamatsu-airport.com/guide/bus/">다카마쓰공항 버스 매표기 위치와 결제 수단 ↗</a></footer><div data-next></div></article></main>
@@ -200,5 +294,31 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
     row.querySelector('a').search = '?group=' + group
   }
   document.querySelector('.empty').hidden = !!document.querySelector('.feed li:not([hidden])')
+})()
+</script><script>;(() => {
+  const panel = document.querySelector('details.news-map')
+  const select = panel.querySelector('select')
+  const links = [...panel.querySelectorAll('a[data-embed]')]
+  let frame
+  function show() {
+    if (!panel.open) return
+    const current = links[select?.selectedIndex ?? 0]
+    for (const link of links) link.hidden = link !== current
+    if (frame?.src === current.dataset.embed) return
+    if (!frame) {
+      frame = document.createElement('iframe')
+      frame.allowFullscreen = true
+      frame.referrerPolicy = 'strict-origin-when-cross-origin'
+      panel.querySelector('.map-view').append(frame)
+    }
+    frame.title = current.dataset.place + ' 구글 지도'
+    frame.src = current.dataset.embed
+  }
+  if (select) {
+    select.hidden = false
+    select.addEventListener('change', show)
+  }
+  panel.addEventListener('toggle', show)
+  show()
 })()
 </script></body></html>
