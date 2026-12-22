@@ -147,6 +147,178 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
 }
 .archive { margin: 0 0 20px; padding: 14px 16px; border: 0; background: var(--cloud); border-radius: 12px }
 .archive strong { display: block; margin-bottom: 3px }
+</style><style>.news-map {
+  margin: 20px 0 24px;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-body);
+}
+.news-map summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+}
+.news-map summary::-webkit-details-marker {
+  display: none;
+}
+.news-map summary svg {
+  flex: none;
+  color: var(--suki-deep);
+}
+.news-map summary span {
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.news-map summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid var(--ink-soft);
+  border-width: 0 1.6px 1.6px 0;
+  margin: 0 6px 4px 2px;
+  transform: rotate(45deg);
+  flex: none;
+}
+.news-map[open] summary::after {
+  margin-left: auto;
+  transform: rotate(225deg);
+  margin-block: 5px 0;
+}
+.news-map[open] summary span {
+  display: none;
+}
+.news-map :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.news-map select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #b9bec7;
+  border-radius: 9px;
+  padding: 0 10px;
+  font: 400 16px var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.news-map select[hidden],
+.news-map a[hidden] {
+  display: none;
+}
+.news-map .map-view iframe {
+  background: var(--cloud);
+  border: 0;
+  display: block;
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+}
+.news-map > a,
+.news-map .pin-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  margin-right: 12px;
+}
+.news-map .map-note {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+}
+.news-map .map-note a {
+  display: inline;
+  margin: 0;
+}
+.news-map .pin-map {
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--cloud);
+}
+.news-map .pin-point {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  isolation: isolate;
+  font-family: var(--font-body);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  margin: 0;
+}
+.pin-point::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--suki-deep);
+  border: 2px solid white;
+  z-index: -1;
+  box-shadow: 0 1px 4px #2527354d;
+}
+.news-map .pin-point:hover::before,
+.pin-point:focus-visible::before {
+  background: var(--ink);
+}
+.news-map .pin-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  padding: 6px 0;
+}
+.news-map .pin-links a {
+  gap: 6px;
+  margin: 0;
+  text-decoration: none;
+}
+.pin-links b {
+  font-size: 13px;
+  color: var(--suki-deep);
+}
+.news-map .pin-links a:hover {
+  text-decoration: underline;
+}
+
+.news-map .pin-map img { max-width: none }
+.news-map .pin-stem {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 1px);
+  height: 2px;
+  transform-origin: left center;
+  background: var(--suki-deep);
+  box-shadow: 0 0 0 1px white;
+  pointer-events: none;
+  z-index: -2;
+}
+.pin-stem::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--suki-deep);
+  box-shadow: 0 0 0 2px white;
+}
 </style></head><body class="b"><div class="wrap">
   <header class="top"><a class="brand" href="https://sutanpu.app/"><img src="assets/icon-192.png" alt=""><span>스탄푸</span></a>
   <div class="top-links"><a class="top-link" href="https://sutanpu.app/cities.html">도시 전체</a>
@@ -154,10 +326,10 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
   <main><a class="back" href="news.html">‹ 일본 여행 소식</a>
       <article class="editorial"><div class="label"><b>교통 소식</b><span>2026.12.22 게시</span></div><h1>고베 포트루프, 12월 26일부터 신코베역 앞·하버랜드에 서지 않아요</h1><aside class="archive" data-booking="" data-end="1798988400000" data-expired="지난 안내" data-closed="신청 기간이 지났어요" data-label="" hidden></aside>
       
-      <p>2026년 12월 26일부터 2027년 1월 3일까지 고베 포트루프는 신코베역 앞(新神戸駅前)과 하버랜드(ハーバーランド)에 정차하지 않아요. 이 기간에는 두 정류장에서 어느 편도 타거나 내릴 수 없어요.</p><h2>산노미야에서 신코초(新港町) 방면으로 탈 때</h2><p>산노미야역 앞 정류장은 고베 한큐 백화점 북쪽 보행 데크 아래에 있어요. 파란색과 흰색으로 된 ‘Port Loop’ 표지판을 찾으세요. 고베시 공지의 ‘年末年始特別ダイヤ’를 누르면 연말연시 특별 시간표가 열려요.</p><h2>지하철을 이용한다면</h2><p>고베 시영 지하철은 12월 30일부터 1월 3일까지 토요일·휴일 시간표로 운행해요. 고베시의 연말연시 안내에서 ‘時刻表検索’을 눌러 시간을 확인하세요.</p><h2>12월 24일과 25일은 따로 확인하세요</h2><p>이틀 동안은 일부 포트루프 버스의 행선지가 바뀌거나 운행이 취소돼요. 고베시 공지에서 ‘クリスマス期間特別ダイヤ’를 열어 타려는 편을 확인하세요.</p>
+      <p>2026년 12월 26일부터 2027년 1월 3일까지 고베 포트루프는 신코베역 앞(新神戸駅前)과 하버랜드(ハーバーランド)에 정차하지 않아요. 이 기간에는 두 정류장에서 어느 편도 타거나 내릴 수 없어요.</p><details class="news-map" open><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>구글 지도<span>산노미야역 앞 정류장</span></summary><div class="pin-map" aria-label="구글 지도"></div><div class="pin-links"><a data-position="34.69335,135.195058" aria-label="A 산노미야역 앞 정류장 구글 지도에서 열기" href="https://www.google.com/maps/search/?api=1&amp;query=34.69335%2C135.195058" target="_blank" rel="noopener noreferrer"><b>A</b>산노미야역 앞 정류장 ↗</a></div></details><h2>산노미야에서 신코초(新港町) 방면으로 탈 때</h2><p>산노미야역 앞 정류장은 고베 한큐 백화점 북쪽 보행 데크 아래에 있어요. 파란색과 흰색으로 된 ‘Port Loop’ 표지판을 찾으세요. 고베시 공지의 ‘年末年始特別ダイヤ’를 누르면 연말연시 특별 시간표가 열려요.</p><img class="photo" loading="lazy" width="1120" height="747" style="height:auto" src="assets/news-port-loop.webp" alt="고베 포트루프 버스 · 2021년 10월"><p class="checked">고베 포트루프 버스 · 2021년 10월</p><h2>지하철을 이용한다면</h2><p>고베 시영 지하철은 12월 30일부터 1월 3일까지 토요일·휴일 시간표로 운행해요. 고베시의 연말연시 안내에서 ‘時刻表検索’을 눌러 시간을 확인하세요.</p><h2>12월 24일과 25일은 따로 확인하세요</h2><p>이틀 동안은 일부 포트루프 버스의 행선지가 바뀌거나 운행이 취소돼요. 고베시 공지에서 ‘クリスマス期間特別ダイヤ’를 열어 타려는 편을 확인하세요.</p>
     <a class="city" data-track="web.news_city_open" data-city="28100" href="https://sutanpu.app/city-28100.html">고베 여행 정보 보기 <span aria-hidden="true">›</span></a>
     <footer><p class="checked">2026.12.22 자료 확인</p>
-    <a data-track="web.news_official_open" href="https://www.city.kobe.lg.jp/a80014/shise/kekaku/jutakutoshikyoku/sogokotsu/lrtbrt.html">고베시 포트루프 특별 시간표와 정류장 위치 ↗</a><a data-track="web.news_official_open" href="https://faq.city.kobe.lg.jp/faq/show/14770?site_domain=default">고베시 연말연시 지하철 운행 안내 ↗</a></footer><div data-next></div></article></main>
+    <a data-track="web.news_official_open" href="https://www.city.kobe.lg.jp/a80014/shise/kekaku/jutakutoshikyoku/sogokotsu/lrtbrt.html">고베시 포트루프 특별 시간표와 정류장 위치 ↗</a><a data-track="web.news_official_open" href="https://faq.city.kobe.lg.jp/faq/show/14770?site_domain=default">고베시 연말연시 지하철 운행 안내 ↗</a></footer><div data-next></div></article></main><details><summary>사진 출처</summary><ul><li>고베 포트루프 버스 · 2021년 10월: Himeji-Higashi11184, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Port-Loop-10104_(2021-10-18).jpg" rel="nofollow">위키미디어 공용</a> · 크기 조정 및 WebP 변환</li></ul></details>
   <div id="store"><a data-track="web.store_open" data-store="app_store" href="https://apps.apple.com/kr/app/id6829795097?pt=129681187&amp;ct=web&amp;mt=8">App Store ↗</a>
   <a data-track="web.store_open" data-store="google_play" href="https://play.google.com/store/apps/details?id=com.sossost.sutanpu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite">Google Play ↗</a></div></div>
   <script>// 서버가 내려보낸 절대시각을 쓴다. 기기의 시간대에 따라 날짜가 달라지지 않는다.
@@ -201,4 +373,158 @@ nav.sub { justify-content: flex-start; gap: 20px; margin-top: 0 }
   }
   document.querySelector('.empty').hidden = !!document.querySelector('.feed li:not([hidden])')
 })()
+</script><script type="module">const target = 44
+function marker(lonX, latY, width, height, placed, anchors) {
+  // 실제 좌표는 유지한다. 가까운 지점은 빈 방향에 번호만 옮긴다.
+  const inside = (x, y) => x >= target / 2 && x <= width - target / 2 && y >= target / 2 && y <= height - target / 2
+  for (const radius of [25, 48, 70, 98, 125, 150]) {
+    for (const step of [0, -2, 2, -4, 4, -6, 6, 8, -1, 1, -3, 3, -5, 5, -7, 7]) {
+      const angle = (step * Math.PI) / 8
+      const x = Math.round(lonX + radius * Math.sin(angle))
+      const y = Math.round(latY - radius * Math.cos(angle))
+      if (
+        inside(x, y) &&
+        anchors.every(([px, py]) => Math.hypot(px - x, py - y) >= 22) &&
+        placed.every((p) => Math.abs(x - p.x) >= target || Math.abs(y - p.y) >= target)
+      )
+        return { x, y, lonX, latY }
+    }
+  }
+  // 이동 중 화면 밖의 지점이나 빈 공간이 없는 경우에도 원래 위치에 표지를 남긴다.
+  return { x: lonX, y: latY - 25, lonX, latY }
+}
+
+export function layout(anchors, width, height) {
+  const points = []
+  for (const [x, y] of anchors) {
+    const visible = x >= 0 && y >= 0 && x <= width && y <= height
+    points.push(visible ? marker(x, y, width, height - 24, points, anchors) : { x, y: y - 25, lonX: x, latY: y })
+  }
+  return points
+}
+
+/* global layout */
+const panel = document.querySelector('details.news-map')
+const surface = panel.querySelector('.pin-map')
+const links = [...panel.querySelectorAll('a[data-position]')]
+const positions = links.map((a) => {
+  const [lat, lng] = a.dataset.position.split(',').map(Number)
+  return { lat, lng }
+})
+
+function loadGoogle(key) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    const params = new URLSearchParams({
+      key,
+      loading: 'async',
+      callback: 'newsMapsReady',
+      libraries: 'marker',
+      language: 'ko',
+      region: 'JP',
+      auth_referrer_policy: 'origin',
+    })
+    window.newsMapsReady = () => resolve(window.google.maps)
+    script.onerror = reject
+    script.src = 'https://maps.googleapis.com/maps/api/js?' + params
+    document.head.append(script)
+  })
+}
+
+function pin(maps, map, link, position) {
+  const marker = new maps.marker.AdvancedMarkerElement({
+    position,
+    map,
+    title: link.getAttribute('aria-label'),
+    gmpClickable: true,
+    anchorLeft: '-22px',
+    anchorTop: '-47px',
+  })
+  const face = document.createElement('div')
+  face.className = 'pin-point'
+  const stem = document.createElement('span')
+  stem.className = 'pin-stem'
+  face.append(link.querySelector('b').textContent, stem)
+  marker.append(face)
+  marker.addEventListener('gmp-click', () => window.open(link.href, '_blank', 'noopener,noreferrer'))
+  return ({ x, y, lonX, latY }) => {
+    const dx = lonX - x
+    const dy = latY - y
+    marker.anchorLeft = -22 - dx + 'px'
+    marker.anchorTop = -22 - dy + 'px'
+    stem.style.width = Math.hypot(dx, dy) + 'px'
+    stem.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)'
+  }
+}
+
+// 구글이 준 투영 좌표로 가까운 표지만 떨어뜨린다. 지점을 옮기거나 다른 지도 타일을 요청하지 않는다.
+function arrange(map, pins) {
+  const projection = map.getProjection()
+  const center = map.getCenter()
+  const width = surface.clientWidth
+  const height = surface.clientHeight
+  if (!projection || !center || !width || !height) return
+  const origin = projection.fromLatLngToPoint(center)
+  const scale = 2 ** map.getZoom()
+  const anchors = positions.map((position) => {
+    const p = projection.fromLatLngToPoint(position)
+    return [Math.round(width / 2 + (p.x - origin.x) * scale), Math.round(height / 2 + (p.y - origin.y) * scale)]
+  })
+  layout(anchors, width, height).forEach((point, i) => pins[i](point))
+}
+
+async function start() {
+  const fallback = () => {
+    surface.hidden = true
+  }
+  const deadline = setTimeout(fallback, 15000)
+  window.gm_authFailure = fallback
+  try {
+    const response = await fetch('https://sutanpu-news-maps.sossost.workers.dev/config.json', { credentials: 'omit' })
+    if (!response.ok || surface.hidden) return fallback()
+    const { key, mapId } = await response.json()
+    const maps = await loadGoogle(key)
+    if (surface.hidden) return
+    const map = new maps.Map(surface, {
+      mapId,
+      center: positions[0],
+      zoom: positions.length === 1 ? 17 : 12,
+      maxZoom: 19,
+      gestureHandling: 'cooperative',
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: false,
+      clickableIcons: false,
+    })
+    const bounds = new maps.LatLngBounds()
+    const pins = links.map((link, i) => {
+      bounds.extend(positions[i])
+      return pin(maps, map, link, positions[i])
+    })
+    map.addListener('idle', () => arrange(map, pins))
+    maps.event.addListenerOnce(map, 'tilesloaded', () => clearTimeout(deadline))
+    let previous = ''
+    const fit = () => {
+      if (!panel.open || !surface.clientWidth) return
+      const size = [surface.clientWidth, surface.clientHeight].join('x')
+      if (previous === size) return
+      previous = size
+      if (positions.length > 1) map.fitBounds(bounds, { top: 62, bottom: 55, left: 48, right: 64 })
+    }
+    fit()
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(surface)
+    panel.addEventListener('toggle', fit)
+  } catch {
+    fallback()
+  }
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!panel.open || !entries.some((e) => e.isIntersecting)) return
+    observer.disconnect()
+    start()
+  }, { rootMargin: '180px' })
+  observer.observe(surface)
+} else start()
 </script></body></html>
