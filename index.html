@@ -22,17 +22,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/landing/stamps.webp" fetchpriority="high">
-<link rel="preload" href="assets/jua-subset.016caf33.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/jua-subset.fa8b313d.woff2" as="font" type="font/woff2" crossorigin>
 <!-- tools/gen-direct-pages.mjs --site로 생성한다. 화면 원본은 앱 저장소의 docs/features/landing-page/source/index.template.html에 있다.
-     landing-page 결정 29. 사진과 도장 지도 → 내 여행 → 도감 → 다음 여행 → 여행 소식과 직항 → 받기 -->
+     landing-page 결정 30. 사진 도장 → 내 여행과 도감 → 소도시와 일정 → 특가·소식 → 여행 도구 → 받기 -->
 <style>
-@font-face{font-family:Jua;src:url(assets/jua-subset.016caf33.woff2);font-display:swap}
+@font-face{font-family:Jua;src:url(assets/jua-subset.fa8b313d.woff2);font-display:swap}
 :root{
   --font-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --suki-deep:var(--red);--suki-soft:#fff0f2;--white:#fff;--ink-soft:var(--soft);--tap:44px;--section-gap:0px;
   --ink:#242322;--soft:#565554;--muted:#6a6968;--red:#d81e3f;--line:#e9e7e3;
   --paper:#fbf7ef url(assets/landing/paper.svg);
-  --gutter:clamp(20px,5.3vw,64px);--space:clamp(72px,9vw,135px);
+  --gutter:clamp(20px,5.3vw,64px);--space:clamp(62px,8vw,110px);
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -72,7 +72,6 @@ nav a,.brand{display:inline-flex;align-items:center;min-height:44px}
 .imprint{display:block;aspect-ratio:1;background:var(--seal) center/132% auto no-repeat;mix-blend-mode:multiply}
 .tokyo-seal{--seal:url(assets/landing/seal13.webp)}
 .osaka-seal{--seal:url(assets/landing/seal27.webp)}
-.hiroshima-seal{--seal:url(assets/landing/seal34.webp)}
 .print i{position:absolute;width:45%;bottom:83%;mix-blend-mode:normal;border-radius:50%;filter:contrast(1.12)}
 .action{flex-direction:column;gap:10px}
 .primary{width:min(100%,370px);justify-content:center;border-radius:15px;min-height:54px;gap:9px;font-size:17px;font-weight:750;color:white;background:var(--red)}
@@ -101,20 +100,16 @@ nav a,.brand{display:inline-flex;align-items:center;min-height:44px}
 .collection .choices{margin-top:28px}
 .collection p{font-size:15px;margin-top:26px}
 .book{margin:36px auto 0;display:grid;grid-template-columns:repeat(4,1fr);max-width:660px;gap:clamp(7px,2.5vw,42px);font-size:clamp(13px,3vw,17px);font-weight:650}
-.book i,.book span{width:100%;display:grid;place-items:center;aspect-ratio:1;margin-bottom:10px}
+.book i{width:100%;display:grid;place-items:center;aspect-ratio:1;margin-bottom:10px}
 .book li:nth-child(1) i{transform:rotate(-9deg)}
 .book li:nth-child(2) i{transform:rotate(6deg)}
 .book li:nth-child(3) i{transform:rotate(-3deg)}
-.book span{color:#8f5f54;border:2px dashed #ca9388;border-radius:50%;font:650 clamp(17px,4vw,30px) serif}
-.book a{display:block}
-.book a:hover span{color:var(--red);border-color:var(--red)}
 .food i{filter:brightness(0) saturate(100%) invert(18%) sepia(95%) saturate(3596%) hue-rotate(337deg) brightness(87%)}
 .food li:last-child i{filter:opacity(.25)}
 .awards{max-width:650px;aspect-ratio:4.61;overflow:hidden;margin:36px auto 0;mix-blend-mode:multiply}
 .awards img{width:108.75%;transform:translate(-3.16%,-72.1%)}
 .plan .choices{margin:24px 0 0;background:#f1f3f6;box-shadow:none}
-.device-stage{background:#f1f3f6;overflow:hidden;border-radius:22px;display:grid;justify-items:center;padding-top:30px}
-.plan .phone{aspect-ratio:.7;border-bottom:0}
+.device-stage{background:#f1f3f6;overflow:hidden;border-radius:22px;display:grid;justify-items:center}
 .news,.flights,footer.wrap{max-width:1090px}
 .flights{justify-content:space-between;gap:10px;flex-wrap:wrap}
 .flights{padding-block:30px var(--space)}
@@ -146,7 +141,7 @@ footer a:hover,.news a:hover,.flights a:hover{text-decoration:underline}
   .action span{align-self:center;font-size:14px}
   .primary{min-height:58px;width:248px;font-size:18px}
   .art{grid-area:1/2/5/3;margin:0;align-self:center;justify-self:center}
-  .split{grid-template-columns:1fr 1fr;gap:8%}
+  .split{grid-template-columns:1fr 1fr;gap:6%}
   .memories .album{grid-area:1/1}
   .album{padding:19px;border-radius:26px}
   .photos img{border-radius:16px}
@@ -156,11 +151,8 @@ footer a:hover,.news a:hover,.flights a:hover{text-decoration:underline}
   h2{font-size:clamp(33px,3.5vw,48px)}
   p{font-size:clamp(16px,1.5vw,20px);margin-top:22px}
   .collection p{font-size:17px}
-  .device-stage{padding-top:54px}
-  .plan .phone{width:68%}
 }
 
-.next-link{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:700;color:var(--red)}
 .art .phone{
   width:63%;margin:auto;aspect-ratio:.635;border-width:1.4cqw;border-bottom:0;
   border-radius:15% 15% 0 0/9.5% 9.5% 0 0;
@@ -211,6 +203,90 @@ html:is([data-device="ios"],[data-device="android"]) header{position:static}
 html:not(.show-get-bar) .get-bar{display:none}
 footer details a{text-decoration:underline}
 @media(max-width:365px){.news .deal-head a{font-size:13px}}
+
+small{font-size:13px;line-height:1.55;color:var(--muted)}
+.batch{padding-bottom:0}
+.tray,.flight-example{display:grid;justify-items:center;gap:16px;text-align:center}
+.tray{background:var(--paper);border-radius:24px;padding:clamp(17px,4vw,38px) clamp(12px,3vw,26px) 20px}
+.sample{background:white;width:min(100%,352px);border-radius:20px;box-shadow:0 8px 24px #493e2a13;overflow:hidden}
+.scan-result,.stamped{aspect-ratio:402/499;position:relative;overflow:hidden}
+.scan-result img{position:absolute;inset-inline:0;top:-24%}
+.stamped{display:grid;place-content:center;gap:30px;padding:10px}
+.stamped b{font-size:clamp(18px,5.3vw,22px);letter-spacing:-.05em}
+.stamped p{margin:0;font-size:14px}
+.marks{display:flex;justify-content:space-evenly;font-weight:600;font-size:14px}
+.marks i{width:clamp(62px,20vw,93px);aspect-ratio:1;display:block;margin-bottom:8px}
+.seal-osaka,.seal-nara,.seal-kobe{background:url(assets/landing/kansai.webp) no-repeat;background-size:500% auto;mix-blend-mode:multiply}
+.seal-osaka{background-position:92.2% 20.8%}
+.seal-nara{background-position:36% 38.4%}
+.seal-kobe{background-position:7.8% 38.4%}
+.sample small{display:block;margin:4px 8px 12px}
+.try{background:var(--red);color:white;min-height:48px;border-radius:13px;width:90%;font-weight:700;margin:0 auto 5%;font-size:16px}
+.sample:has(#before[hidden]) .try{background:#f2f3f5;color:var(--ink)}
+.discover{padding-top:var(--space);text-align:center}
+.destination{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;text-align:left;color:white;margin-top:32px;aspect-ratio:.93;max-height:520px;background:#45422b}
+.destination img,.destination:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.destination:after{content:"";background:linear-gradient(0deg,#100c08ed 0%,#100c0877 40%,transparent 73%);z-index:-1}
+.destination figcaption{position:absolute;bottom:0;left:0;padding:clamp(21px,4vw,52px);text-shadow:0 1px 5px #1c1409a6}
+.destination span{font-size:clamp(14px,2vw,18px);font-weight:650}
+.destination a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;gap:6px;margin:6px 0 -9px}
+.destination a:hover{text-decoration:underline}
+.destination h3{font-size:clamp(31px,5vw,58px);margin-top:3px}
+.destination p{color:white;margin-top:10px;font-size:clamp(15px,2vw,19px);font-weight:500}
+.want{position:absolute;top:18px;right:18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;background:white;color:var(--ink);border-radius:25px;padding:10px 15px;min-height:44px;box-shadow:0 2px 12px #21160520}
+.want[aria-pressed=true]{background:#1263c4;color:white}
+.want[aria-pressed=true] svg{fill:currentColor}
+.plan .phone{aspect-ratio:auto;border-radius:14% / 6.5%;border:5px solid var(--ink);width:min(70vw,304px)}
+.device-stage{padding-block:28px}
+.plan .phone img{aspect-ratio:1206/2622}
+/* 지도 검증 기기의 상태 막대는 제외하고 일정 카드와 지도 출처는 모두 보인다. */
+.plan .phone img:last-child{clip-path:inset(5.25% 0 0)}
+.plan small{display:block;margin-top:14px}
+.air{background:#f0f6ff;margin-bottom:var(--space)}
+.air .split{padding-block:clamp(50px,7vw,90px)}
+.air strong{color:#2164ae}
+.flight-example{width:100%;gap:12px}
+.notice{background:#fff;border-radius:21px;text-align:left;padding:clamp(18px,4vw,30px);box-shadow:0 12px 36px #17417414;max-width:460px;width:100%}
+.notice-top{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:18px}
+.notice-top img{width:30px;border-radius:23%;box-shadow:0 0 0 1px var(--line)}
+.notice-top span{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+.notice h3{font-size:clamp(16px,4.6vw,22px);font-weight:720;letter-spacing:-.04em}
+.notice p{margin-top:9px;font-size:clamp(14px,3.8vw,17px)}
+.more{max-width:1090px;padding-bottom:var(--space)}
+.more h2{font-size:clamp(22px,6vw,36px);margin-bottom:24px}
+.extras{border-top:1px solid var(--line)}
+.extras details{border-bottom:1px solid var(--line)}
+.extras summary{display:flex;align-items:center;gap:16px;justify-content:space-between;font-size:clamp(17px,3vw,20px);font-weight:650;min-height:68px;list-style:none}
+.extras summary::-webkit-details-marker{display:none}
+.extras summary:after{content:"";width:16px;height:16px;margin-right:5px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
+.extras [open] summary:after{background-size:100% 2px,0 0}
+.extras details p{margin:0;font-size:16px}
+.extras details img{width:min(100%,320px);margin:22px auto 36px;border-radius:19px;box-shadow:0 0 0 1px var(--line),0 8px 22px #231c1810}
+.want-note{display:block;margin-top:12px}
+@media(min-width:800px){
+  .destination{height:clamp(365px,40vw,510px);aspect-ratio:auto}
+  .destination:after{background:linear-gradient(65deg,#160e04e8,transparent 73%)}
+  .destination img{object-position:50% 53%}
+  .want{right:26px;top:26px}
+  .plan .text{grid-area:1/2}
+  .plan .phone{width:min(75%,300px)}
+  .device-stage{padding-block:36px}
+  .discover>p br{display:none}
+}
+@media(max-width:365px){
+  .destination{aspect-ratio:.78}
+  .tray small{font-size:12px}
+  .text h2 br{display:block}
+  .text h2{font-size:26px}
+  .text p,.notice p{font-size:14px}
+  .text p br,.notice br{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .stamped i{animation:stamp .28s ease-out both}
+  .marks div:nth-child(2) i{animation-delay:.12s}
+  .marks div:nth-child(3) i{animation-delay:.24s}
+  @keyframes stamp{from{opacity:0;transform:scale(1.32) rotate(-9deg)}to{opacity:1;transform:scale(1)}}
+}
 </style>
 <!--gen:device-->
 <style>
@@ -231,7 +307,7 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
 })();
 </script>
 <!--/gen:device-->
-<noscript><style>.choices,.dates{display:none}</style></noscript>
+<noscript><style>.choices,.dates,.try,.want,.tray small{display:none}</style></noscript>
 <style id="news-home-style">.top .top-news {
   margin-left: auto;
   text-decoration: none;
@@ -362,21 +438,46 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       </div>
     </div>
   </section>
+  <section class="wrap split batch" data-view="photos">
+    <div class="text">
+      <strong id="photos">사진 도장</strong>
+      <h2>여러 도시의 도장을<br>한 번에 찍어요</h2>
+      <p>사진 17장에 담긴 오사카, 고베, 나라. <br>기록하고 싶은 도시만 골라 찍을 수 있어요.</p>
+    </div>
+    <div class="tray">
+      <div class="sample" aria-live="polite">
+        <div class="scan-result" id="before">
+          <img loading="lazy" src="assets/landing/photos-kansai.webp" alt="사진 17장에서 오사카, 고베, 나라를 찾은 앱 화면 예시">
+        </div>
+        <div class="stamped" id="after" hidden>
+          <b>도시 3곳에 도장을 찍었어요</b>
+          <div class="marks">
+            <div><i class="seal-osaka"></i>오사카</div>
+            <div><i class="seal-nara"></i>나라</div>
+            <div><i class="seal-kobe"></i>고베</div>
+          </div>
+          <p>세 도시의 사진을 날짜별로 모았어요.</p>
+        </div>
+        <small>예시 사진으로 체험해요. 내 사진첩은 열지 않아요.</small>
+        <button class="try" aria-controls="before after">도장 3곳 찍어 보기</button>
+      </div>
+    </div>
+  </section>
   <section class="wrap split memories" data-view="trip">
     <div class="text">
       <strong>내 여행</strong>
       <h2>그날 어디 갔더라?<br>사진으로 다시 봐요</h2>
-      <p>몇 번을 다녀온 도쿄도 여행마다 따로 모여요.<br>날짜를 고르면 그날 찍은 사진을 볼 수 있어요.</p>
+      <p>몇 번을 다녀온 오사카도 여행마다 따로 모여요. <br>날짜를 고르면 그날 찍은 사진을 볼 수 있어요.</p>
     </div>
     <div class="album" data-switch>
       <div class="photos" aria-live="polite">
-        <figure data-panel><img loading="lazy" src="assets/landing/a4559.webp" alt="가미나리몬의 붉은 등롱"><figcaption>아사쿠사</figcaption></figure>
-        <figure data-panel hidden><img loading="lazy" src="assets/landing/a6368.webp" alt="시부야 스크램블 교차로"><figcaption>시부야</figcaption></figure>
-        <figure data-panel hidden><img loading="lazy" src="assets/landing/a8999.webp" alt="신주쿠역 앞 빌딩들"><figcaption>신주쿠</figcaption></figure>
+        <figure data-panel><img loading="lazy" src="assets/landing/osaka.webp" alt="오사카 도톤보리의 간판들"><figcaption>오사카 · 도톤보리</figcaption></figure>
+        <figure data-panel hidden><img loading="lazy" src="assets/landing/nara.webp" alt="나라 공원에 앉은 사슴 두 마리"><figcaption>나라 · 나라 공원</figcaption></figure>
+        <figure data-panel hidden><img loading="lazy" src="assets/landing/kobe.webp" alt="고베 포트 타워와 해양박물관"><figcaption>고베 · 포트 타워</figcaption></figure>
       </div>
-      <div class="album-caption">2022년 봄, 도쿄<small>2박 3일</small></div>
+      <div class="album-caption">2022년 가을, 간사이<small>2박 3일</small></div>
       <div class="dates" role="group" aria-label="예시 여행 날짜">
-        <button aria-pressed="true">4월 2일</button><button aria-pressed="false">4월 3일</button><button aria-pressed="false">4월 4일</button>
+        <button aria-pressed="true">11월 9일</button><button aria-pressed="false">11월 10일</button><button aria-pressed="false">11월 11일</button>
       </div>
     </div>
   </section>
@@ -390,42 +491,80 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
       <div aria-live="polite">
         <div data-panel>
           <ul class="book">
+            <li><i class="seal-osaka"></i>오사카</li>
+            <li><i class="seal-nara"></i>나라</li>
+            <li><i class="seal-kobe"></i>효고</li>
             <li><i class="imprint tokyo-seal"></i>도쿄</li>
-            <li><i class="imprint osaka-seal"></i>오사카</li>
-            <li><i class="imprint hiroshima-seal"></i>히로시마</li>
-            <li><a href="#next"><span>福岡</span>후쿠오카</a></li>
           </ul>
-          <p>47개 현 중 아직 못 가 본 곳이 있나요?<br><a class="next-link" href="#next">후쿠오카 여행 살펴보기 <span aria-hidden="true">→</span></a></p>
+          <p>고베에 도장을 찍으면 효고현 도장도 생겨요.<br>이렇게 일본 47개 현의 도장을 모아요.</p>
         </div>
         <div data-panel hidden>
           <ul class="book food">
-            <li><i><img src="assets/landing/osaka-takoyaki.png" alt=""></i>타코야키</li>
-            <li><i><img src="assets/landing/hiroshima-okonomiyaki.png" alt=""></i>오코노미야키</li>
-            <li><i><img src="assets/landing/sapporo-miso-ramen.png" alt=""></i>미소 라멘</li>
-            <li><i><img src="assets/landing/hakata-ramen.png" alt=""></i>하카타 라멘</li>
+            <li><i><img loading="lazy" src="assets/landing/osaka-takoyaki.png" alt=""></i>타코야키</li>
+            <li><i><img loading="lazy" src="assets/landing/hiroshima-okonomiyaki.png" alt=""></i>오코노미야키</li>
+            <li><i><img loading="lazy" src="assets/landing/sapporo-miso-ramen.png" alt=""></i>미소 라멘</li>
+            <li><i><img loading="lazy" src="assets/landing/hakata-ramen.png" alt=""></i>하카타 라멘</li>
           </ul>
           <p>도시마다 먹어 본 음식을 표시하면 음식 도감에 모여요.</p>
         </div>
         <div data-panel hidden>
-          <div class="awards"><img src="assets/landing/awards.webp" loading="lazy" alt="도장을 찍고 받은 업적 네 가지 예시"></div>
+          <div class="awards"><img loading="lazy" src="assets/landing/awards.webp" alt="도장을 찍고 받은 업적 네 가지 예시"></div>
           <p>가 본 도시가 늘면 새로운 업적을 받아요.</p>
         </div>
       </div>
     </div>
   </section>
-  <section id="next" class="wrap split plan" data-view="route" data-switch>
+  <section class="wrap discover" data-view="discover">
+    <strong id="next">다음 여행</strong>
+    <h2>이번엔 어디로 갈까요?</h2>
+    <p>다녀온 도시에 도장을 찍어 두면 <br>아직 안 가 본 소도시부터 보여 드려요.</p>
+    <figure class="destination">
+      <img loading="lazy" src="assets/landing/dazaifu.webp" alt="나무에 둘러싸인 다자이후 덴만구 본전">
+      <figcaption>
+        <span>후쿠오카 근교</span>
+        <h3>다자이후</h3>
+        <p>덴만구를 둘러보고 참배길에서<br>매화 무늬를 찍어 구운 팥떡을 맛봐요.</p>
+        <a href="city-40221.html" data-track="web.city_open" data-city="40221" target="_blank" rel="noopener">다자이후 볼거리 보기 <span aria-hidden="true">↗</span></a>
+      </figcaption>
+      <button class="want" aria-label="예시 여행지 다자이후에 가고 싶어요" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 5a5.6 5.6 0 0 0-8 .1l-.5.6-.5-.6a5.6 5.6 0 0 0-8-.1c-2 2-2 5.8.1 8L12 21l8.4-8c2.1-2.2 2.1-6 .1-8Z"/></svg>
+        가고 싶어요
+      </button>
+    </figure>
+    <small class="want-note" role="status" hidden>체험용 표시예요. 앱의 ‘가고 싶어요’에 저장되지는 않아요.</small>
+  </section>
+  <section class="wrap split plan" data-view="route" data-switch>
     <div class="text">
-      <strong>다음 여행</strong>
-      <h2>후쿠오카가 비어 있다면,<br>다자이후는 어때요?</h2>
-      <p>가는 길과 돌아오는 막차를 확인하고,<br>들르고 싶은 곳을 하루 일정에 담아요.</p>
+      <strong id="schedule">여행 일정</strong>
+      <h2>다자이후에서 보낼 하루,<br>지도에 담아 봐요</h2>
+      <p>하카타역에서 가는 길과 막차를 확인하고, <br>들를 곳을 일정에 담아 지도에서 살펴봐요.</p>
       <div class="choices" role="group" aria-label="다자이후 여행 준비">
-        <button aria-pressed="true">가는 길</button><button aria-pressed="false">하루 일정</button>
+        <button aria-pressed="true">가는 길</button><button aria-pressed="false">하루 일정</button><button aria-pressed="false">지도</button>
       </div>
     </div>
     <div class="device-stage" aria-live="polite">
       <div class="phone">
-        <img data-panel src="assets/landing/dazaifu-route.webp" loading="lazy" width="1206" height="2622" alt="다자이후 덴만구까지 가는 길의 소요 시간과 첫차, 막차 안내 예시">
-        <img data-panel hidden src="assets/landing/schedule.webp" loading="lazy" width="1206" height="2622" alt="다자이후 덴만구와 규슈 국립박물관 등을 담은 하루 일정 예시">
+        <img loading="lazy" data-panel src="assets/landing/dazaifu-route.webp" alt="다자이후 덴만구까지 가는 길과 첫차, 막차 안내 예시">
+        <img loading="lazy" data-panel hidden src="assets/landing/schedule.webp" alt="덴만구, 규슈 국립박물관, 가마도 신사를 담은 일정 예시">
+        <img loading="lazy" data-panel hidden src="assets/landing/day-map.jpg" alt="다자이후 덴만구를 선택한 하루 지도 예시">
+      </div>
+      <small>각 화면의 여행 날짜와 일정은 예시예요.</small>
+    </div>
+  </section>
+  <section class="air" data-view="alerts">
+    <div class="wrap split">
+      <div class="text">
+        <strong id="alerts">항공권 특가 알림</strong>
+        <h2>가고 싶은 곳에<br>특가가 뜨면 알려드려요</h2>
+        <p>가고 싶은 도시의 항공권 특가만 받거나, <br>내 출발지에서 일본으로 가는 특가를 받아요.</p>
+      </div>
+      <div class="flight-example">
+        <div class="notice">
+          <div class="notice-top"><img loading="lazy" src="assets/icon-192.png" alt="">스탄푸 <span>알림 예시</span></div>
+          <h3>(광고) 인천 → 다카마쓰 항공권 특가</h3>
+          <p>스탄푸 · 에어서울 편도 총액 89,200원부터, <br>12월 25일까지 예매해요.</p>
+        </div>
+        <small>예시 운임이에요. 현재 가격과 다를 수 있어요.</small>
       </div>
     </div>
   </section>
@@ -462,6 +601,31 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
           <li><a class="pick" href="direct-cjj.html" data-track="web.airport_pick" data-airport="cjj"><span class="pick-name">청주</span><span class="pick-sub">소도시 9곳</span></a></li>
         <!--/gen:picker--></ul>
   </section>
+  <section class="wrap more" data-view="more">
+    <h2>여행 전에도, 여행 중에도</h2>
+    <div class="extras">
+      <details name="extra">
+        <summary>여행지 취향 테스트</summary>
+        <p>질문 일곱 개에 답하고 취향에 맞는 여행지를 찾아봐요.</p>
+        <img loading="lazy" src="assets/screens/quiz.webp" alt="이번 일본 여행에서 하고 싶은 일을 고르는 첫 질문">
+      </details>
+      <details name="extra">
+        <summary>여행 일본어</summary>
+        <p>식당에서 쓸 말을 일본어로 듣고 따라 해 봐요.</p>
+        <img loading="lazy" src="assets/screens/tips-phrases.webp" alt="식당에 들어갈 때 주고받는 일본어 문장과 발음">
+      </details>
+      <details name="extra">
+        <summary>여행 꿀팁</summary>
+        <p>입국 준비부터 교통카드, 환전까지 궁금한 것만 골라 봐요.</p>
+        <img loading="lazy" src="assets/landing/travel-tips.webp" alt="여행에 필요한 정보를 주제별로 모아 둔 화면">
+      </details>
+      <details name="extra">
+        <summary>내 일본 카드 공유</summary>
+        <p>다녀온 도시 수와 지도를 한 장에 담아 친구에게 보내요.</p>
+        <img loading="lazy" src="assets/landing/japan-card.webp" alt="도시 25곳의 기록을 담은 공유 카드 예시">
+      </details>
+    </div>
+  </section>
   <section id="get" data-view="get">
     <div class="wrap">
       <img class="app-icon" src="assets/icon-192.png" alt="">
@@ -486,15 +650,18 @@ html:not([data-device="ios"]):not([data-device="android"]) .only-phone{display:n
   <details><summary>사진과 지도 출처</summary>
   <p>여행 예시 사진 · Photock
     <a href="https://photock.jp/photo/tokyo-station-6">도쿄역</a> ·
-    <a href="https://photock.jp/photo/tsutenkaku-shinsekai-3">신세카이</a> ·
-    <a href="https://photock.jp/photo/kaminarimon-of-sensoji-temple">아사쿠사</a> ·
-    <a href="https://photock.jp/photo/shibuya-scramble-crossing-2">시부야</a> ·
-    <a href="https://photock.jp/photo/shinjuku-station-new-south-exit-area-3">신주쿠</a></p>
+    <a href="https://photock.jp/photo/tsutenkaku-shinsekai-3">신세카이</a></p>
+  <p><a href="https://www.flickr.com/photos/31029865@N06/51768237727/">도톤보리 · Dick Thomas Johnson</a> ·
+    <a href="https://www.flickr.com/photos/21822583@N08/39059545085">나라 공원 · Chuck Moravec</a> ·
+    <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Kobe_Kobe_Port_Tower_%26_Maritime_Museum_2.jpg">고베 · Zairon</a> ·
+    <a href="https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg">다자이후 덴만구 · Jakub Hałun</a> ·
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 사진은 화면에 맞춰 잘라 썼어요.</p>
   <p><a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/japan">Map of Japan © Victor Cazanave</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 좌표 단순화, 도서 보정, 오키나와 이동과 색상 변경</p>
   <ul><!--gen:screen-credits-->
 
       <!--/gen:screen-credits--></ul>
-  <p>앱 화면과 여행 기록은 예시예요. 사진은 화면에 맞춰 잘라 썼어요.</p>
+  <p>앱 화면과 여행 기록은 예시예요. 지도 데이터 © Google.</p>
   </details>
   <p class="legal">Apple, Apple 로고, iPhone, App Store는 미국과 그 밖의 나라에 등록된 Apple Inc.의 상표예요. Google Play와 Google Play 로고는 Google LLC의 상표예요.</p>
 </footer>
@@ -516,6 +683,24 @@ html[data-device="ios"] body,html[data-device="android"] body{padding-bottom:cal
 </div>
 <!--/gen:get-bar-->
 <script>
+// 사진첩·계정·알림에 접근하지 않는 페이지 안의 체험이다.
+const tryStamps = document.querySelector('.try')
+const before = document.querySelector('#before')
+const after = document.querySelector('#after')
+tryStamps.addEventListener('click', () => {
+  const showResult = after.hidden
+  before.hidden = showResult
+  after.hidden = !showResult
+  tryStamps.textContent = showResult ? '다시 해 보기' : '도장 3곳 찍어 보기'
+})
+
+const want = document.querySelector('.want')
+want.addEventListener('click', () => {
+  const selected = want.getAttribute('aria-pressed') !== 'true'
+  want.setAttribute('aria-pressed', String(selected))
+  document.querySelector('.want-note').hidden = !selected
+})
+
 document.querySelectorAll('[data-switch]').forEach(section => {
   const buttons = section.querySelectorAll('button')
   const panels = section.querySelectorAll('[data-panel]')
@@ -526,9 +711,9 @@ document.querySelectorAll('[data-switch]').forEach(section => {
     })
   })
 });
-// 첫 화면 받기 단추나 맨 아래 받기 칸이 화면에 있으면 아래 띠를 숨긴다(결정 20). 같은 단추가 두 번 보이지 않게
+// 첫 화면, 도장 체험 단추, 마지막 받기 칸에서는 아래 띠를 숨겨 주 행동을 하나만 보여 준다.
 (function () {
-  var targets = document.querySelectorAll('.hero-get, #get');
+  var targets = document.querySelectorAll('.hero-get, .try, #get');
   if (targets.length === 0 || !('IntersectionObserver' in window)) return;
   var visible = new Set();
   var observer = new IntersectionObserver(function (entries) {
