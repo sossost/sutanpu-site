@@ -14,7 +14,7 @@
   // type·step·method·from·origin: 유형 테스트(type-test.html, type-<유형>.html)의 결과 유형, 몇 번째 질문, 공유 방법, 친구 결과에서 왔는지, 고른 출발지.
   // source·cities·photos·without_location·outside_japan·unreadable_files·non_takeout_zips·device: 웹 사진 도장 가져오기(photo-import.html, import.html)의 입력 종류·찾은 도시/사진 수·실패 원인 카운터·기기 종류.
   // 고른 답이나 도시 코드·좌표는 보내지 않는다(japan-type-test 01-spec, #60)
-  const PLAIN_PROPERTIES = ['token', 'distinct_id', 'platform', 'page', 'ct', 'ct_from', 'airport', 'city', 'store', 'place', 'type', 'step', 'method', 'from', 'origin', 'source', 'cities', 'photos', 'without_location', 'outside_japan', 'unreadable_files', 'non_takeout_zips', 'device'];
+  const PLAIN_PROPERTIES = ['token', 'distinct_id', 'platform', 'page', 'ct', 'ct_from', 'airport', 'city', 'store', 'place', 'demo_stage', 'type', 'step', 'method', 'from', 'origin', 'source', 'cities', 'photos', 'without_location', 'outside_japan', 'unreadable_files', 'non_takeout_zips', 'device'];
   // place: 같은 단추가 페이지 여러 곳에 있을 때 어느 자리인지(top 머리, bar 아래 띠). 없으면 받기 칸
   const TRACKED_DATA = ['airport', 'city', 'store', 'place', 'type'];
   // Vercel 사본에서만 Vercel Web Analytics를 함께 쓴다. github.io에는 /_vercel/insights가 없어 불러오지 않는다
@@ -167,11 +167,60 @@
     ct_from: context.ct_from,
     $geoip_disable: true,
   });
-  window.posthog.capture('web.page_view');
+  // 상태는 이 문서에서만 유지한다. 같은 날 다른 탭에서 누른 스토어 링크와 섞지 않는다.
+  const demoButton = document.querySelector('[data-view="photos"] button.try');
+  const canObserve = typeof window.IntersectionObserver === 'function';
+  let demoStage = canObserve ? 'unseen' : 'unsupported';
+  const demoProperties = () => demoButton == null ? {} : { demo_stage: demoStage };
+  window.posthog.capture('web.page_view', demoProperties());
+
+  function trackStampDemo(button) {
+    const minVisibleRatio = 0.5;
+    const immediate = { transport: 'sendBeacon', send_instantly: true };
+    const observer = canObserve
+      ? new IntersectionObserver(onIntersection, { threshold: minVisibleRatio })
+      : null;
+
+    function stopObserving() {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', refreshObservation);
+    }
+
+    function refreshObservation() {
+      observer.disconnect();
+      if (document.visibilityState === 'visible') observer.observe(button);
+    }
+
+    function onIntersection(entries) {
+      if (demoStage !== 'unseen' || document.visibilityState !== 'visible') return;
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= minVisibleRatio)) return;
+      stopObserving();
+      demoStage = 'viewed';
+      window.posthog.capture('web.stamp_demo_view', demoProperties(), immediate);
+    }
+
+    function recordFirstTry() {
+      stopObserving();
+      demoStage = demoStage === 'viewed' ? 'tried' : 'tried_without_view';
+      window.posthog.capture('web.stamp_demo_try', demoProperties(), immediate);
+    }
+
+    // defer 스크립트가 늦게 도착한 경우 이미 끝낸 체험을 회수한다.
+    if (button.dataset.tried === 'true' || document.querySelector('#after')?.hidden === false) {
+      recordFirstTry();
+      return;
+    }
+    if (observer != null) {
+      document.addEventListener('visibilitychange', refreshObservation);
+      refreshObservation();
+    }
+    button.addEventListener('click', recordFirstTry, { once: true });
+  }
+  if (demoButton != null) trackStampDemo(demoButton);
 
   // 어디까지 내려 봤는지: data-view가 붙은 칸이 화면에 처음 들어오면 한 번 센다(web.section_view, place = 칸 이름).
   // 첫 화면만 보고 나간 사람과 아래까지 본 사람을 가르려고(landing-page 결정 20). 숨은 칸(display:none)은 들어오지 않아 세지 않는다
-  if ('IntersectionObserver' in window) {
+  if (canObserve) {
     const seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -191,7 +240,7 @@
       const target = click.target instanceof Element ? click.target.closest('[data-track]') : null;
       const eventName = target == null ? '' : target.getAttribute('data-track');
       if (eventName == null || eventName === '') return;
-      const properties = {};
+      const properties = eventName === 'web.store_open' ? demoProperties() : {};
       TRACKED_DATA.forEach(function (name) {
         const value = target.getAttribute('data-' + name);
         if (value != null) properties[name] = value;

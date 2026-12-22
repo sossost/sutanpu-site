@@ -689,6 +689,7 @@ const before = document.querySelector('#before')
 const after = document.querySelector('#after')
 tryStamps.addEventListener('click', () => {
   const showResult = after.hidden
+  if (showResult) tryStamps.dataset.tried = 'true'
   before.hidden = showResult
   after.hidden = !showResult
   tryStamps.textContent = showResult ? '다시 해 보기' : '도장 3곳 찍어 보기'
