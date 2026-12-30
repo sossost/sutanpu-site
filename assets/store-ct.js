@@ -3,8 +3,8 @@
 // 앱 공유 글은 ?ct=share로 온다. 값이 없거나 형식이 다르면 생성기가 넣은 기본값(web)을 그대로 둔다.
 (function () {
   const CAMPAIGN_PATTERN = /^[a-z0-9-]{1,40}$/;
-  // 첫 화면(…/ 또는 …/index.html)과 직항·도시 페이지(…/direct-icn.html, …/city-40221.html). 약관·문의 페이지에는 붙이지 않는다
-  const LANDING_PAGE_PATH = /\/(index\.html|direct-[a-z]+\.html|city-[0-9]{5}\.html)?$/;
+  // 첫 화면(…/ 또는 …/index.html)과 직항·도시·연말 결산 페이지. 약관·문의 페이지에는 붙이지 않는다
+  const LANDING_PAGE_PATH = /\/(index\.html|recap-\d{4}\.html|direct-[a-z]+\.html|city-[0-9]{5}\.html)?$/;
   // QR이 연 get.html?ppid=<맞춤 제품 페이지>는 App Store 단추에 같은 ppid를 붙인다(첫 화면 QR, landing-page 결정 22)
   const PRODUCT_PAGE_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   const params = new URLSearchParams(window.location.search);
